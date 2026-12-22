@@ -55,7 +55,8 @@ def linearize(
     graph: DisassemblyGraph,
     depth: DepthSpec,
     traversal: TraversalMode = TraversalMode.STRICT,
-    *, ordering: str = "bfs",
+    *,
+    ordering: str = "bfs",
 ) -> tuple[Step, ...]:
     """
     Produce the ordered tuple of Steps for the given graph and depth choice.
@@ -100,9 +101,7 @@ def linearize(
     # stable DFS order. This reversed() is the classic stack-for-DFS
     # subtlety — without it the branches come out mirrored.
     start_diamonds = _ordered_next_diamonds(graph, root)
-    stack: list[tuple[int, int, int]] = [
-        (d, 0, root) for d in reversed(start_diamonds)
-    ]
+    stack: list[tuple[int, int, int]] = [(d, 0, root) for d in reversed(start_diamonds)]
 
     while stack:
         diamond_id, depth_level, source_id = stack.pop()
@@ -111,8 +110,12 @@ def linearize(
         visited.add(diamond_id)
 
         step, continuations = _build_step(
-            graph, diamond_id, source_id,
-            index=len(steps) + 1, depth=depth, depth_level=depth_level,
+            graph,
+            diamond_id,
+            source_id,
+            index=len(steps) + 1,
+            depth=depth,
+            depth_level=depth_level,
         )
         steps.append(step)
 
@@ -153,10 +156,17 @@ def _breadth_first(graph: DisassemblyGraph, depth: DepthSpec) -> tuple[Step, ...
             producers.setdefault(component.node_id, set()).add(diamond)
     prerequisites = {}
     for diamond in operations:
-        inputs = [comp for comp in graph.inc_adj.get(diamond, ())
-                  if comp in graph.nodes and graph.nodes[comp].type is NodeType.COMPONENT]
-        prerequisites[diamond] = {producer for comp in inputs if comp != root
-                                  for producer in producers.get(comp, ())}
+        inputs = [
+            comp
+            for comp in graph.inc_adj.get(diamond, ())
+            if comp in graph.nodes and graph.nodes[comp].type is NodeType.COMPONENT
+        ]
+        prerequisites[diamond] = {
+            producer
+            for comp in inputs
+            if comp != root
+            for producer in producers.get(comp, ())
+        }
 
     remaining = set(operations)
     completed: set[int] = set()
@@ -177,6 +187,7 @@ def _breadth_first(graph: DisassemblyGraph, depth: DepthSpec) -> tuple[Step, ...
 # =============================================================================
 # STEP CONSTRUCTION
 # =============================================================================
+
 
 def _build_step(
     graph: DisassemblyGraph,
@@ -217,7 +228,9 @@ def _build_step(
     # through its next operation when collecting the current operation's parts.
     output_sources = [diamond_id, *(action.node_id for action in actions)]
     component_children = [
-        child for source in output_sources for child in graph.out_adj.get(source, ())
+        child
+        for source in output_sources
+        for child in graph.out_adj.get(source, ())
         if child in graph.nodes and graph.nodes[child].type is NodeType.COMPONENT
     ]
     component_children = _order_by_identity(graph, component_children)
@@ -238,9 +251,13 @@ def _build_step(
         if should_stop(depth, graph.nodes[comp_id], depth_level + 1):
             # depth cut: keep this sub-assembly whole, count what is hidden inside
             leaf_count = _count_hidden_leaves(graph, comp_id)
-            outputs.append(_to_component(
-                graph.nodes[comp_id], kept_whole=True, contained_leaf_count=leaf_count
-            ))
+            outputs.append(
+                _to_component(
+                    graph.nodes[comp_id],
+                    kept_whole=True,
+                    contained_leaf_count=leaf_count,
+                )
+            )
         else:
             comp = _to_component(graph.nodes[comp_id])
             # EVERY continuing composite is recorded (schema 1.1): before, only
@@ -249,7 +266,9 @@ def _build_step(
             # second sub-assembly continues. The step that opens each entry is
             # the later step whose input.node_id matches comp.node_id.
             continues_as.append(comp)
-            next_diamonds_to_descend.extend((diamond_id, comp_id) for diamond_id in onward_diamonds)
+            next_diamonds_to_descend.extend(
+                (diamond_id, comp_id) for diamond_id in onward_diamonds
+            )
 
     step = Step(
         index=index,
@@ -267,6 +286,7 @@ def _build_step(
 # =============================================================================
 # DEPTH CUT PREDICATE
 # =============================================================================
+
 
 def should_stop(depth: DepthSpec, node: GraphNode, depth_level: int) -> bool:
     """
@@ -295,6 +315,7 @@ def should_stop(depth: DepthSpec, node: GraphNode, depth_level: int) -> bool:
 # GRAPH-WALKING HELPERS  (small, pure, individually testable)
 # =============================================================================
 
+
 def find_roots(graph: DisassemblyGraph) -> list[int]:
     """All candidate roots: nodes with no incoming edge FROM AN EXISTING NODE
     and at least one outgoing edge TO an existing node.
@@ -313,7 +334,8 @@ def find_roots(graph: DisassemblyGraph) -> list[int]:
     how the two halves of the load phase drift apart.
     """
     return [
-        nid for nid in graph.nodes
+        nid
+        for nid in graph.nodes
         if not any(p in graph.nodes for p in graph.inc_adj.get(nid, ()))
         and any(k in graph.nodes for k in graph.out_adj.get(nid, ()))
     ]
@@ -335,7 +357,8 @@ def find_root(graph: DisassemblyGraph) -> int | None:
 def _ordered_next_diamonds(graph: DisassemblyGraph, node_id: int) -> list[int]:
     """Diamonds directly reachable from a node, ordered by stable node identity."""
     diamonds = [
-        k for k in graph.out_adj.get(node_id, ())
+        k
+        for k in graph.out_adj.get(node_id, ())
         if k in graph.nodes and graph.nodes[k].type is NodeType.DIAMOND
     ]
     return _order_by_identity(graph, diamonds)
@@ -364,10 +387,14 @@ def _collect_action_chain(graph: DisassemblyGraph, diamond_id: int) -> list[Acti
     instructions with no warning (observed on Oranfresh: 7 instructions, 1 kept).
     """
     # All action children directly under the diamond, in stable node identity order.
-    heads = _order_by_identity(graph, [
-        k for k in graph.out_adj.get(diamond_id, ())
-        if k in graph.nodes and graph.nodes[k].type is NodeType.ACTION
-    ])
+    heads = _order_by_identity(
+        graph,
+        [
+            k
+            for k in graph.out_adj.get(diamond_id, ())
+            if k in graph.nodes and graph.nodes[k].type is NodeType.ACTION
+        ],
+    )
     if not heads:
         return []
 
@@ -384,10 +411,14 @@ def _collect_action_chain(graph: DisassemblyGraph, diamond_id: int) -> list[Acti
         actions.append(_to_action(graph.nodes[current]))
         # follow any action successors of this action (the chained case), in
         # stable node identity order
-        successors = _order_by_identity(graph, [
-            k for k in graph.out_adj.get(current, ())
-            if k in graph.nodes and graph.nodes[k].type is NodeType.ACTION
-        ])
+        successors = _order_by_identity(
+            graph,
+            [
+                k
+                for k in graph.out_adj.get(current, ())
+                if k in graph.nodes and graph.nodes[k].type is NodeType.ACTION
+            ],
+        )
         for nxt in reversed(successors):
             if nxt not in seen:
                 stack.append(nxt)
@@ -417,8 +448,11 @@ def _count_hidden_leaves(graph: DisassemblyGraph, component_id: int) -> int:
             graph.nodes[k].type in (NodeType.COMPONENT, NodeType.DIAMOND)
             for k in children
         )
-        if graph.nodes[nid].type is NodeType.COMPONENT and not has_onward \
-                and nid != component_id:
+        if (
+            graph.nodes[nid].type is NodeType.COMPONENT
+            and not has_onward
+            and nid != component_id
+        ):
             leaves += 1
         stack.extend(children)
     return leaves
@@ -432,6 +466,7 @@ def _order_by_identity(graph: DisassemblyGraph, node_ids: list[int]) -> list[int
 # =============================================================================
 # GraphNode -> IR translation
 # =============================================================================
+
 
 def _to_component(
     node: GraphNode,
@@ -515,3 +550,13 @@ def _collect_tools(actions: list[Action], diamond: GraphNode) -> tuple[str, ...]
         for tool in _split_tools(diamond.tools):
             seen.setdefault(tool.casefold(), tool)
     return tuple(seen.values())
+
+
+# Canonical policy is shared; legacy grammar above remains independent.
+
+
+def order_separation_processes(tree, included=None):
+    """Canonical compatibility door; lazy import preserves standalone Guide loading."""
+    from ...services.pathways import order_separation_processes as canonical
+
+    return canonical(tree, included)

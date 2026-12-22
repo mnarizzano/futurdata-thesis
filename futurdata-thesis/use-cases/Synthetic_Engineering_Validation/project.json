@@ -1,0 +1,1505 @@
+{
+  "project_id": "SYNTHETIC_Engineering_Validation",
+  "metadata": {
+    "name": "SYNTHETIC engineering validation",
+    "example_kind": "synthetic"
+  },
+  "artifacts": [
+    {
+      "id": "root",
+      "name": "Synthetic 1 kg cable",
+      "artifact_type_id": null,
+      "recovery_classification": null,
+      "mass": {
+        "value": 1000,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "65f3216b-4b15-4a27-be77-6c345ac802c6",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 270,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "06dc82a1-288b-4480-a34d-ba57405c0c5d",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 730,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "manual-sheath",
+      "name": "PVC sheath",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 420,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "a8bea135-9be8-4e11-8725-97ad03d96614",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 420,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "manual-inner",
+      "name": "Insulated conductors",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": 580,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "4ac1be82-5cc9-41a9-82c3-8963b5f8e30d",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 270,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "0074a846-7098-41de-a52c-5750965bf16d",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 310,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "manual-copper",
+      "name": "Copper fraction",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 270,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "33feff80-1a54-44d9-ac2e-ac4fd6e2b865",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 270,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "manual-pvc",
+      "name": "Inner PVC fraction",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 310,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "796d0013-9728-4149-a129-3fd7aabaa974",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 310,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "motor-sheath",
+      "name": "PVC sheath",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 420,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "6e5f79bb-bc4a-4fac-a7af-5d24c6b305f6",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 420,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "motor-inner",
+      "name": "Insulated conductors",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": 580,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "c2815a41-f9f7-48b3-83d8-6049b6dc0aaa",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 270,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "df7fefdf-3382-4347-afa9-68b9aa9299de",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 310,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "motor-copper",
+      "name": "Copper fraction",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 270,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "94a59645-eba0-4d2b-a964-accc6e518c06",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 270,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "motor-pvc",
+      "name": "Inner PVC fraction",
+      "artifact_type_id": null,
+      "recovery_classification": "recovered_material",
+      "mass": {
+        "value": 310,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "1628b963-1cc6-4575-bd49-d244b1db8ec1",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": 310,
+            "unit": "g",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": 0,
+        "unit": "g",
+        "status": "assumed",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": "SYNTHETIC validation data; not a cable measurement",
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    }
+  ],
+  "processes": [
+    {
+      "id": "manual",
+      "code": null,
+      "execution_order": null,
+      "name": "Synthetic manual stripping",
+      "version": null,
+      "method": null,
+      "description": "",
+      "purpose": "",
+      "expected_result": "",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "manual-i1",
+          "target": null,
+          "text": "Synthetic incision",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "manual-i2",
+          "target": null,
+          "text": "Synthetic removal",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 6,
+          "unit": "kg/h",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": 0,
+          "unit": "kWh/kg",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "safety": {
+        "risks": [],
+        "precautions": [],
+        "ppe": [],
+        "equipment": [],
+        "preconditions": []
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 4365,
+            "unit": "EUR/t",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": false,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": false
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": [],
+      "extensions": {}
+    },
+    {
+      "id": "manual-split",
+      "code": null,
+      "execution_order": null,
+      "name": "Synthetic inner separation",
+      "version": null,
+      "method": null,
+      "description": "",
+      "purpose": "",
+      "expected_result": "",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "manual-split-i",
+          "target": null,
+          "text": "Synthetic separate inner PVC and copper",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 58,
+          "unit": "kg/h",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": 0.002,
+          "unit": "kWh",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "safety": {
+        "risks": [],
+        "precautions": [],
+        "ppe": [],
+        "equipment": [],
+        "preconditions": []
+      },
+      "costs": [
+        {
+          "category": "fixed",
+          "basis": null,
+          "amount": {
+            "value": 0.1,
+            "unit": "EUR/execution",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": false,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": true
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": [],
+      "extensions": {}
+    },
+    {
+      "id": "motor",
+      "code": null,
+      "execution_order": null,
+      "name": "Synthetic motor stripping",
+      "version": null,
+      "method": null,
+      "description": "",
+      "purpose": "",
+      "expected_result": "",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "motor-i1",
+          "target": null,
+          "text": "Synthetic incision",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "motor-i2",
+          "target": null,
+          "text": "Synthetic removal",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 80,
+          "unit": "kg/h",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": 0.01,
+          "unit": "kWh/kg",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "safety": {
+        "risks": [],
+        "precautions": [],
+        "ppe": [],
+        "equipment": [],
+        "preconditions": []
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 415,
+            "unit": "EUR/t",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": false,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": false
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": [],
+      "extensions": {}
+    },
+    {
+      "id": "motor-split",
+      "code": null,
+      "execution_order": null,
+      "name": "Synthetic inner separation",
+      "version": null,
+      "method": null,
+      "description": "",
+      "purpose": "",
+      "expected_result": "",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "motor-split-i",
+          "target": null,
+          "text": "Synthetic separate inner PVC and copper",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": null,
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 58,
+          "unit": "kg/h",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": 0.002,
+          "unit": "kWh",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        }
+      ],
+      "safety": {
+        "risks": [],
+        "precautions": [],
+        "ppe": [],
+        "equipment": [],
+        "preconditions": []
+      },
+      "costs": [
+        {
+          "category": "fixed",
+          "basis": null,
+          "amount": {
+            "value": 0.1,
+            "unit": "EUR/execution",
+            "status": "assumed",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "SYNTHETIC validation data; not a cable measurement",
+            "calculation_basis": null
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": 0,
+          "unit": "s",
+          "status": "assumed",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "SYNTHETIC validation data; not a cable measurement",
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": false,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": true
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": [],
+      "extensions": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": "root",
+      "target": "manual",
+      "id": "e-root-manual"
+    },
+    {
+      "source": "manual",
+      "target": "manual-sheath",
+      "id": "e-manual-s"
+    },
+    {
+      "source": "manual",
+      "target": "manual-inner",
+      "id": "e-manual-i"
+    },
+    {
+      "source": "manual-inner",
+      "target": "manual-split",
+      "id": "e-manual-split"
+    },
+    {
+      "source": "manual-split",
+      "target": "manual-copper",
+      "id": "e-manual-cu"
+    },
+    {
+      "source": "manual-split",
+      "target": "manual-pvc",
+      "id": "e-manual-pvc"
+    },
+    {
+      "source": "root",
+      "target": "motor",
+      "id": "e-root-motor"
+    },
+    {
+      "source": "motor",
+      "target": "motor-sheath",
+      "id": "e-motor-s"
+    },
+    {
+      "source": "motor",
+      "target": "motor-inner",
+      "id": "e-motor-i"
+    },
+    {
+      "source": "motor-inner",
+      "target": "motor-split",
+      "id": "e-motor-split"
+    },
+    {
+      "source": "motor-split",
+      "target": "motor-copper",
+      "id": "e-motor-cu"
+    },
+    {
+      "source": "motor-split",
+      "target": "motor-pvc",
+      "id": "e-motor-pvc"
+    }
+  ],
+  "pathways": [
+    {
+      "id": "synthetic-manual",
+      "name": "Synthetic manual",
+      "choices": {
+        "root": "manual"
+      },
+      "invalidations": {}
+    },
+    {
+      "id": "synthetic-motor",
+      "name": "Synthetic motor",
+      "choices": {
+        "root": "motor"
+      },
+      "invalidations": {}
+    }
+  ],
+  "presentation": {
+    "nodes": {
+      "root": {
+        "x": 832.5,
+        "y": 137.5,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual": {
+        "x": 450.0,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual-sheath": {
+        "x": 195.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual-inner": {
+        "x": 577.5,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual-split": {
+        "x": 577.5,
+        "y": 933.0232558139535,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual-copper": {
+        "x": 450.0,
+        "y": 1198.1976744186047,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "manual-pvc": {
+        "x": 705.0,
+        "y": 1198.1976744186047,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor": {
+        "x": 1215.0,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor-sheath": {
+        "x": 960.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor-inner": {
+        "x": 1342.5,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor-split": {
+        "x": 1342.5,
+        "y": 933.0232558139535,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor-copper": {
+        "x": 1215.0,
+        "y": 1198.1976744186047,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "motor-pvc": {
+        "x": 1470.0,
+        "y": 1198.1976744186047,
+        "width": null,
+        "height": null,
+        "fill": null
+      }
+    },
+    "edges": {},
+    "canvas_size": null,
+    "zoom_level": 1.0,
+    "grid_enabled": true,
+    "snap_to_grid": true,
+    "sibling_order": {}
+  },
+  "catalogs": {},
+  "provenance": {
+    "warning": "All engineering values are illustrative test data, not experimental cable measurements."
+  },
+  "format": "ariadne.separation-tree",
+  "schema_version": "3.0"
+}

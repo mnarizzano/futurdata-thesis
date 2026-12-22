@@ -1,5 +1,7 @@
 """Legacy Word entry point, sharing the application's DOCX renderer."""
+
 from pathlib import Path
+
 from ...loader_se.disassembly_loader import build_guide
 from ..document_export_service import DocumentExportService
 

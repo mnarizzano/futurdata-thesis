@@ -1,59 +1,137 @@
-# ARIADNE Disassembly Workflow Builder
+# ARIADNE AND-OR Separation Tree Editor
 
-ARIADNE is a Tkinter desktop application for editing disassembly diagrams,
-managing product/material/tool catalogs, and exporting guides as PowerPoint,
-Word, Markdown, text, HTML, or portable project ZIP files.
+ARIADNE is a Tkinter desktop editor for modelling alternative separation technologies, their joint outputs, internal instructions, engineering data and selected separation pathways.
 
-## Run
+## Install and launch
 
-Use Python 3.10 or newer with Tkinter (cleanup verified on Python 3.11).
-From this directory:
+Python 3.10+ with a working Tkinter installation is required (verified here on Python 3.11).
 
-```sh
+```powershell
 python -m venv .venv
-# Windows PowerShell:
 .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python run_app.py
+python run_app.py --example cable
+python run_app.py --example synthetic
 ```
 
-Pillow handles images; python-pptx and python-docx provide Office exports.
-Application data is stored in `~/.disassembly_diagram/ariadne_data.json`, with
-images under `~/.disassembly_diagram/images/`. No database server or new
-environment-variable configuration is required.
+On Linux/macOS activate with `source .venv/bin/activate`; install the operating system's Tkinter package if necessary. Pillow handles images, jsonschema validates projects, and python-pptx/python-docx generate Office documents. Ruff and pytest are development dependencies. A separate `--legacy` entry point retains the former editor for compatibility work.
 
-## Structure
+## Basic workflow
 
-- `src/main/models/`: diagram, shape, and connection state.
-- `src/main/views/`: Tkinter widgets and UI presentation.
-- `src/main/controllers/`: editing workflows and catalog access.
-- `src/main/repositories/`: JSON persistence.
-- `src/main/services/`: ZIP and document export services.
-- `src/main/loader_se/disassembly_loader/`: graph validation and guide generation.
-- `src/main/utils/`: commands, geometry, serialization, and image handling.
-- `src/tests/`: unit and integration tests.
-- `use-cases/` and `docs/`: sample inputs, manuals, and project references.
+1. Create **Artifact** and **Process** nodes in Shapes; choose Connection to connect them.
+2. Artifact → Process means **OR** (alternative technologies). Process → Artifact means **AND** (all jointly produced outputs). AND/OR markers are derived; they are not editable domain nodes.
+3. Select a node and progressively enrich its Properties. Most engineering fields are optional. Materials are a collection; instructions are ordered records inside a Process.
+4. Use **Apply properties**, Undo and Redo. Engineering settings, energy ranges, factors and batch parameters are under Process → Engineering → Analysis.
+5. In **Pathways**, create named configurations and choose one Process at each encountered OR branch. Sole alternatives are followed automatically; AND outputs cannot be deselected independently.
+6. Switch Complete tree / Selected pathway to highlight included nodes while retaining other alternatives. Navigator hierarchy follows connections, not drawing coordinates.
+7. Open **Analysis** for balances, costs, durations, energy, recovery, emissions, missing data and comparison. Ctrl/Shift-select named routes in Comparison. Analysis does not modify the diagram.
+8. Save/Save As or Export Project ZIP, then use **File → Import Project** to reopen. ZIP is the portable editable format with referenced images and project-scoped catalog definitions.
+9. Use **File → Export Document** for complete-tree documentation, a selected executable pathway guide, or a named-pathway comparison. All modes support HTML, PPTX, DOCX, Markdown and TXT. Export uses current unsaved data.
 
-See [MVC_ARCHITECTURE.md](MVC_ARCHITECTURE.md) for dependency boundaries and
-[ARCHITECTURE.md](ARCHITECTURE.md) for persistence/export details.
+A structurally valid draft is saveable. An unresolved or structurally incomplete pathway cannot be exported as a complete executable guide. Engineering reports can contain explicitly labelled unknown values and partial subtotals.
+
+## Complete reference case and reproducibility
+
+The full source-transcribed case is [UC1 Cavo Tripolare Complete](use-cases/UC1_Cavo_Tripolare_Complete/project.ariadne.zip), with [JSON](use-cases/UC1_Cavo_Tripolare_Complete/project.json) and [all-format exports and reports](use-cases/UC1_Cavo_Tripolare_Complete/index.html). Use File → Import Project to open it. It contains 73 Artifacts, 34 Processes, 35 source-supported instructions, 106 connections and five named pathways. Source contradictions and missing inner-process measurements remain explicit. The `--example cable` shortcut and older links below intentionally retain the early fixture.
+
+## Earlier examples and reproducibility
+
+- [Source-based UC1 cable project](use-cases/UC1_Three_Core_Cable/project.ariadne.zip)
+- [Source-based JSON](use-cases/UC1_Three_Core_Cable/project.json)
+- [Separate synthetic engineering project](use-cases/Synthetic_Engineering_Validation/project.ariadne.zip)
+- [Complete-tree HTML](use-cases/export-restoration/UC1/complete.html)
+- [Selected motorized guide](use-cases/export-restoration/UC1/selected.html)
+- [Engineering comparison](use-cases/export-restoration/UC1/comparison.html)
+- [Synthetic comparison with known test quantities](use-cases/export-restoration/Synthetic/comparison.html)
+
+```powershell
+python scripts/validate_phase8910.py
+python scripts/capture_phase8910.py
+```
+
+The first script regenerates the JSON schema, editable examples and actual exporter outputs, verifies the explicit 1 kg initial-Process reference exercise, audits legacy ZIP hashes and benchmarks a 721-node tree. The second requires a visible desktop and captures real Tk screenshots plus repeated-render metrics. Export documents are generated by application services, not hand-authored.
+
+The source UC1 project contains supported initial P0–P3 operations. Its original masses remain unknown; unreadable downstream labels are documented and no complete copper/PVC recovery pathway is invented. The synthetic example uses deliberately assumed masses (270 g copper, 730 g PVC), costs and energy to verify calculations. It is not experimental cable data. The older `UC1_AND_OR` fixture retains explicitly illustrative nested branches for graph regression tests.
+
+## Scientific boundaries
+
+A complete tree contains every alternative. A selected pathway contains one chosen Process per encountered OR branch and every AND output. An individual Process analysis uses that Process's actual input Artifact; pathway analysis aggregates selected Processes once and final terminal Artifacts only.
+
+Reported values, assumed reference quantities and calculated results remain distinct. Unknown is `null`, not zero. Ranges retain both bounds. Source discrepancies are preserved. Setup/waiting and billing assumptions require attention; cumulative time is not a parallel execution schedule. Terminal status alone does not mean recovered material. Recovery yield and output purity have different denominators.
+
+The 1 kg source comparison is an explicitly theoretical, linear initial-Process normalization, excluding setup/minimum-batch effects. P3's 0.36 s is not a practical isolated 1 kg industrial shredding cycle. Whole-pathway reference scaling is not implemented. Emissions require explicit sourced factors; the application does not implement a complete LCA or automatic sustainability ranking.
+
+See [technical and methodological documentation](docs/AND_OR_ENGINEERING_GUIDE.txt) and the [final implementation report](docs/PHASE_8910_IMPLEMENTATION_REPORT.txt).
+
+## Architecture and persistence
+
+- `src/main/domain/`: the canonical Artifact/Process graph, quantities and scientific records; no Tkinter.
+- `src/main/views/`: widgets, rendering and private editing drafts.
+- `src/main/controllers/`: interaction coordination; delegated calculations, commands and persistence.
+- `src/main/commands/` (old `utils/*commands.py` imports remain compatible): atomic reversible domain changes.
+- `src/main/services/engineering/`: immutable calculation results, balances, process analysis and comparison.
+- `src/main/loader_se/disassembly_loader/`: shared canonical adapter, validator, dependency linearizer and report-builder entry point; legacy Guide adapters remain supported.
+- `src/main/exporters/`: shared immutable report, preparation and restored format renderers; old service imports remain compatible.
+- `src/main/repositories/`: versioned JSON/ZIP projects, atomic JSON snapshots and independently persistent catalogs.
+- `src/main/controllers/project_controller.py`: cohesive project-file, image and export workflows delegated by TreeController.
+- [Schema 3.0](schemas/separation-tree-3.0.schema.json): additive optional engineering fields; old schema-3 documents receive defaults.
+
+Projects contain canonical connections once. Instructions are Process-owned arrays; their array order is execution order. No Tkinter IDs or marker nodes are serialized. ZIP contains `diagram.json`, `manifest.json` and referenced `assets/`. Imported definitions do not overwrite local catalogs.
+
+Legacy imports preserve supported Component/Step/Action information through adapters. Ambiguous sibling operations require explicit OR confirmation; other structural ambiguities remain blocked. Originals are never overwritten by migration. Local catalogs/images live under `~/.disassembly_diagram/`; extracted portable project assets use its projects cache.
 
 ## Verify
 
-```sh
-python -m pip install -r requirements.txt
+```powershell
 python -m pytest -q
-python -m ruff check src run_app.py --select F,E9,B012,B014,B018
-python -m compileall -q src run_app.py
+python -m pytest -q src/tests/test_analysis_ui.py src/tests/test_phase10_integration.py
+python -m ruff check src/main run_app.py --select F,E9,B012,B014,B018
+python -m compileall -q src/main run_app.py
 ```
 
-GUI tests need a working Tkinter desktop/display. There is no separate packaged
-build configuration. Two existing expected failures document legacy product-label
-serialization behavior; see [src/tests/README.md](src/tests/README.md).
+Full-suite results, expected failures and any environment-related GUI skips are recorded in `docs/PHASE_10_FINAL_TEST_RESULTS.txt`. A skipped GUI test is not a pass; fresh-process GUI runs and screenshots provide additional evidence. This Windows installation intermittently fails to read installed Tcl scripts when many Tk interpreters run in one process. Production-code lint is clean; older test files retain lint-only fixture/import conventions.
 
-## Project documentation
+Export presentation restoration also includes actual Edge interaction checks and rendering through installed Microsoft PowerPoint and Word. See the [restoration report](docs/export-restoration/RESTORATION_REPORT.txt), [all-format examples and visual previews](docs/export-restoration/index.html), and [test records](docs/export-restoration/). Cross-machine Office and browser acceptance remains a separate check.
 
-- [Project requirements (single URS)](docs/urs/urs.md)
-- [JSON storage, saving, ZIP export/import, and conversion](docs/JSON_STORAGE_AND_EXPORT.md)
 
-requirements.txt is the single dependency list for running and developing the application.
+## Restored separation guides
+
+File → Export Document defaults to the selected-pathway procedure guide. Complete-tree mode documents mutually exclusive OR alternatives and all joint AND outputs; engineering comparison is a separate mode. HTML retains the original Nespresso dark wizard, with interactive branch selection in complete-tree mode. PPTX reuses the historical editable slide templates. DOCX, Markdown and TXT keep their original native document conventions.
+
+Supplementary engineering details can be omitted. Advanced options retain title, overview, summaries, image controls, PowerPoint grouping/inventory pagination, selected-pathway excerpts and Markdown file pagination. Excerpts are labelled and do not claim to be whole executable pathways. Export reads the current unsaved project without changing it.
+
+To regenerate the examples and actual previews:
+
+```powershell
+python scripts/generate_restored_exports.py
+python scripts/check_restored_browser.py
+./scripts/render_restored_office.ps1 -ExampleRoot use-cases/export-restoration
+python scripts/inspect_restored_exports.py
+```
+
+Preview tooling is optional (`requirements-visual-tests.txt`); Office rendering requires installed Microsoft Office and browser checks use installed Edge. Historical source snapshots and their hashes are recorded in `docs/export-restoration/history.json`.
+
+
+## Collapsing large separation trees
+
+Use the small **−** control on an Artifact or Process to hide its descendants. Its **+** badge shows the number of immediate alternatives/outputs and hidden descendant nodes. Click the badge to expand again. Nested collapsed branches keep their own state.
+
+The toolbar and View menu provide **Collapse**, **Expand**, **Collapse all** and **Expand all**. Collapse all leaves the roots/disconnected draft roots visible; expanding one level reveals children with their deeper branches still collapsed. Navigator disclosure arrows synchronize with the canvas. Navigating directly to a hidden occurrence reveals its ancestors. **Fit** and **Fit branch** use visible nodes.
+
+Collapse state is temporary editor view state, reset when a different project is opened. It does not change connections, scientific data, pathway membership, calculations, saved projects, exports, the modified flag or undo history. Select All selects visible nodes; Clear Canvas remains the explicit whole-diagram operation. Layout still updates the complete graph, including hidden nodes, through its normal undoable command.
+
+
+## Technical architecture and verification
+
+See [the implemented technical architecture](docs/ARCHITECTURE.txt), [scalable architecture diagram](docs/ARCHITECTURE.svg), and [the final refactoring report](docs/refactoring-implementation-2026-12-17/IMPLEMENTATION_REPORT.txt). These describe the current MVC, Commands, Services, Repositories, compatibility boundaries and extension points.
+
+For this Windows installation's intermittent Tcl initialization issue, run the retained suite with one fresh process per test module:
+
+```powershell
+python scripts/run_regression_checks.py --output docs/regression-isolated
+python -m ruff format --check src/main run_app.py
+python -m ruff check src/main run_app.py --select F,E9,B012,B014,B018
+```
+
+The two source-reference factories are formatter/import-sort exceptions because their recorded hashes are regression contracts. The regression runner is optional tooling; the application does not depend on it. Baseline and final test logs, numerical comparisons and actual export previews are retained in the dated audit and implementation folders under `docs/`.

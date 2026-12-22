@@ -9,7 +9,16 @@ from .options import ExportOptions
 from .validation import ValidationIssue, Validator
 
 __all__ = [
-    "Action", "Component", "Exporter", "ExportOptions", "PPTXExportEngine",
-    "PPTXExporter", "Step", "ValidationIssue", "Validator", "WarningItem",
-    "WizardDocument", "load_document",
+    "Action",
+    "Component",
+    "Exporter",
+    "ExportOptions",
+    "PPTXExportEngine",
+    "PPTXExporter",
+    "Step",
+    "ValidationIssue",
+    "Validator",
+    "WarningItem",
+    "WizardDocument",
+    "load_document",
 ]

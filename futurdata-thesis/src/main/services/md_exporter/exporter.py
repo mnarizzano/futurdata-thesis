@@ -26,13 +26,12 @@ from dataclasses import dataclass
 from typing import Optional
 
 from ...loader_se.disassembly_loader import DepthSpec, Guide, Step, build_guide
-
 from . import renderer
-
 
 # =============================================================================
 # OPTIONS
 # =============================================================================
+
 
 @dataclass(frozen=True)
 class ExportOptions:
@@ -72,7 +71,7 @@ class ExportOptions:
     steps_per_page: Optional[int] = None
 
     def __post_init__(self) -> None:
-        #Fail loudly on a nonsensical value instead of producing 0-step pages.
+        # Fail loudly on a nonsensical value instead of producing 0-step pages.
         if self.steps_per_page is not None and self.steps_per_page < 1:
             raise ValueError(
                 f"steps_per_page must be >= 1 or None, got {self.steps_per_page}"
@@ -82,6 +81,7 @@ class ExportOptions:
 # =============================================================================
 # EXPORTER
 # =============================================================================
+
 
 class MDExporter:
     """
@@ -100,7 +100,7 @@ class MDExporter:
     JSON and never touches the loader's internals — the IR is the contract.
     """
 
-    #Identity for the export panel registry (FR 11.0) 
+    # Identity for the export panel registry (FR 11.0)
     format_id: str = "md"
     display_name: str = "Markdown (.md)"
     file_extension: str = ".md"
@@ -137,16 +137,27 @@ class MDExporter:
                 page_count=len(pages),
                 prev_path=(
                     os.path.basename(paths[page_number - 2])
-                    if page_number > 1 else None
+                    if page_number > 1
+                    else None
                 ),
                 next_path=(
                     os.path.basename(paths[page_number])
-                    if page_number < len(pages) else None
+                    if page_number < len(pages)
+                    else None
                 ),
             )
-            links = {step.index: (("" if page_index == page_number-1 else os.path.basename(paths[page_index]))
-                                  + f"#step-{step.index}")
-                     for page_index, steps in enumerate(pages) for step in steps}
+            links = {
+                step.index: (
+                    (
+                        ""
+                        if page_index == page_number - 1
+                        else os.path.basename(paths[page_index])
+                    )
+                    + f"#step-{step.index}"
+                )
+                for page_index, steps in enumerate(pages)
+                for step in steps
+            }
             text = renderer.render_document(guide, page_steps, options, nav, links)
             path = paths[page_number - 1]
             self._write(text, path)
@@ -154,7 +165,7 @@ class MDExporter:
         return written
 
     # -------------------------------------------------------------------------
-    # Internal helpers 
+    # Internal helpers
     # -------------------------------------------------------------------------
 
     @staticmethod
@@ -172,8 +183,7 @@ class MDExporter:
         if steps_per_page is None or not steps:
             return [steps]
         return [
-            steps[i:i + steps_per_page]
-            for i in range(0, len(steps), steps_per_page)
+            steps[i : i + steps_per_page] for i in range(0, len(steps), steps_per_page)
         ]
 
     @staticmethod
@@ -189,9 +199,7 @@ class MDExporter:
             return [out_path]
         stem, ext = os.path.splitext(out_path)
         ext = ext or ".md"
-        return [stem + ext] + [
-            f"{stem}_page{k}{ext}" for k in range(2, page_count + 1)
-        ]
+        return [stem + ext] + [f"{stem}_page{k}{ext}" for k in range(2, page_count + 1)]
 
     @staticmethod
     def _write(text: str, path: str) -> None:
@@ -210,8 +218,9 @@ class MDExporter:
 
 
 # =============================================================================
-# FUNCTIONAL WRAPPER 
+# FUNCTIONAL WRAPPER
 # =============================================================================
+
 
 def export_to_md(
     json_path: str | Guide,
@@ -240,6 +249,7 @@ def export_to_md(
     """
     guide = (
         build_guide(json_path, depth=depth, include_bom=include_bom)
-        if isinstance(json_path, str) else json_path
+        if isinstance(json_path, str)
+        else json_path
     )
     return MDExporter().export(guide, output_path, options)

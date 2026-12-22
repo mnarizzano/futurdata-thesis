@@ -1,15 +1,15 @@
 def render_sidebar() -> str:
-    return '''
+    return """
 <aside class="sidebar">
   <div class="brand"><div class="brand-mark">◆</div><div><h1 id="productNameSide">Disassembly Wizard</h1><p id="productSubtitle"></p></div></div>
   <div class="side-title">STEPS</div>
   <div id="stepsList"></div>
   <button class="overview-btn" onclick="showOverview()">Overview</button>
-</aside>'''
+</aside>"""
 
 
 def render_main_content() -> str:
-    return '''
+    return """
 <main class="content">
   <section id="welcomeView" class="welcome-view">
     <div class="welcome-card">
@@ -89,4 +89,4 @@ def render_main_content() -> str:
   </section>
 
   <div id="imageModal" class="image-modal" onclick="closeImage()"><img id="modalImage" alt="Expanded image"></div>
-</main>'''
+</main>"""

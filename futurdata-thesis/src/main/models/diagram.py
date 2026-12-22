@@ -1,8 +1,11 @@
-from typing import List, Optional, Tuple
+"""Legacy diagram state and ownership bookkeeping, retained for --legacy and migration. Canonical projects use domain.SeparationTree."""
+
 from datetime import datetime
+from typing import List, Optional, Tuple
 from uuid import uuid4
-from .shape import Shape, ArrowShape
+
 from .connection import Connection
+from .shape import ArrowShape, Shape
 
 
 class Diagram:
@@ -17,26 +20,29 @@ class Diagram:
             "modified": datetime.now().isoformat(),
             "author": "",
             "product_name": "",
-            "description": ""
+            "description": "",
         }
-        self.canvas_size = None  
+        self.canvas_size = None
         self.zoom_level = 1.0
         self.grid_enabled = True
         self.snap_to_grid = True
         self.modified = False
         self.file_path = None
-        self.auto_sync_json = True 
-        self.last_json_sync = None  
+        self.auto_sync_json = True
+        self.last_json_sync = None
 
     def add_shape(self, shape: Shape):
-        if isinstance(shape, ArrowShape) and self.has_edge(shape.from_shape, shape.to_shape):
+        if isinstance(shape, ArrowShape) and self.has_edge(
+            shape.from_shape, shape.to_shape
+        ):
             return
         self.shapes.append(shape)
         self.modified = True
 
     def remove_shape(self, shape: Shape):
         self.connections = [
-            conn for conn in self.connections
+            conn
+            for conn in self.connections
             if conn.from_shape != shape and conn.to_shape != shape
         ]
         if shape in self.shapes:
@@ -48,9 +54,13 @@ class Diagram:
     def has_edge(self, source, target):
         if source is None or target is None:
             return False
-        return any(edge.from_shape is source and edge.to_shape is target
-                   for edge in [*self.connections,
-                                *(s for s in self.shapes if isinstance(s, ArrowShape))])
+        return any(
+            edge.from_shape is source and edge.to_shape is target
+            for edge in [
+                *self.connections,
+                *(s for s in self.shapes if isinstance(s, ArrowShape)),
+            ]
+        )
 
     def deduplicate_edges(self):
         """Normalize legacy mixed edge records at load boundaries, retaining arrows."""
@@ -95,7 +105,9 @@ class Diagram:
                 return shape
         return None
 
-    def find_shapes_in_rect(self, x1: float, y1: float, x2: float, y2: float) -> List[Shape]:
+    def find_shapes_in_rect(
+        self, x1: float, y1: float, x2: float, y2: float
+    ) -> List[Shape]:
         shapes_in_rect = []
         for shape in self.shapes:
             if x1 <= shape.x <= x2 and y1 <= shape.y <= y2:
@@ -121,7 +133,8 @@ class Diagram:
 
     def get_connections_for_shape(self, shape: Shape) -> List[Connection]:
         return [
-            conn for conn in self.connections
+            conn
+            for conn in self.connections
             if conn.from_shape == shape or conn.to_shape == shape
         ]
 
@@ -152,14 +165,14 @@ class Diagram:
                 "canvas_size": self.canvas_size,
                 "zoom_level": self.zoom_level,
                 "grid_enabled": self.grid_enabled,
-                "snap_to_grid": self.snap_to_grid
+                "snap_to_grid": self.snap_to_grid,
             },
             "shapes": [shape.to_dict() for shape in self.shapes],
-            "connections": [conn.to_dict() for conn in self.connections]
+            "connections": [conn.to_dict() for conn in self.connections],
         }
 
     @staticmethod
-    def from_dict(data: dict) -> 'Diagram':
+    def from_dict(data: dict) -> "Diagram":
         diagram = Diagram()
         diagram.diagram_id = data.get("diagram_id") or diagram.diagram_id
         diagram.metadata = data.get("metadata", diagram.metadata)
@@ -180,7 +193,7 @@ class Diagram:
                 Shape._id_counter = shape.id
 
         for shape in diagram.shapes:
-            if hasattr(shape, 'resolve_shape_references'):
+            if hasattr(shape, "resolve_shape_references"):
                 shape.resolve_shape_references(diagram.shapes)
 
         for conn_data in data.get("connections", []):

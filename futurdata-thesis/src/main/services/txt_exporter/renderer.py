@@ -1,5 +1,7 @@
 import textwrap
+
 from ...utils.text_layout import normalize_export_titles, normalize_title
+
 
 def render_txt(ir):
     ir = normalize_export_titles(ir)
@@ -9,9 +11,7 @@ def render_txt(ir):
 
     # TITLE
     lines.append("=" * 70)
-    lines.append(
-        f"{product.get('name', 'Disassembly Wizard')} — DISASSEMBLY WIZARD"
-    )
+    lines.append(f"{product.get('name', 'Disassembly Wizard')} — DISASSEMBLY WIZARD")
     lines.append("=" * 70)
     lines.append("")
 
@@ -27,9 +27,7 @@ def render_txt(ir):
                 lines.append(f"Image: {image['path']}")
 
         else:
-            lines.append(
-                f"{format_key(key)}: {format_value(value)}"
-            )
+            lines.append(f"{format_key(key)}: {format_value(value)}")
 
     lines.append("")
 
@@ -48,9 +46,7 @@ def render_txt(ir):
         lines.append("-" * 70)
 
         for index, warning in enumerate(warnings, start=1):
-            lines.append(
-                f"{index}. {format_value(warning)}"
-            )
+            lines.append(f"{index}. {format_value(warning)}")
 
         lines.append("")
 
@@ -59,19 +55,14 @@ def render_txt(ir):
     lines.append("=" * 70)
     lines.append("")
 
-    for position, step in enumerate(
-        ir.get("steps", []),
-        start=1
-    ):
+    for position, step in enumerate(ir.get("steps", []), start=1):
         number = step.get("index", position)
 
         lines.append(f"STEP {number}")
         lines.append("-" * 70)
 
         if step.get("operation"):
-            lines.append(
-                f"Operation: {step['operation']}"
-            )
+            lines.append(f"Operation: {step['operation']}")
 
         source = step.get("input") or {}
         lines.append("Input: " + str(source.get("name", "Unknown")))
@@ -87,10 +78,7 @@ def render_txt(ir):
             lines.append("")
             lines.append("Actions:")
 
-            for index, action in enumerate(
-                actions,
-                start=1
-            ):
+            for index, action in enumerate(actions, start=1):
                 if isinstance(action, dict):
                     text = (
                         action.get("text")
@@ -99,24 +87,15 @@ def render_txt(ir):
                         or "Action"
                     )
 
-                    lines.append(
-                        f"  {index}. {text}"
-                    )
+                    lines.append(f"  {index}. {text}")
 
                     image = action.get("image")
 
-                    if (
-                        isinstance(image, dict)
-                        and image.get("path")
-                    ):
-                        lines.append(
-                            f"     Image: {image['path']}"
-                        )
+                    if isinstance(image, dict) and image.get("path"):
+                        lines.append(f"     Image: {image['path']}")
 
                 else:
-                    lines.append(
-                        f"  {index}. {action}"
-                    )
+                    lines.append(f"  {index}. {action}")
 
         # TOOLS
         tools = (
@@ -132,11 +111,7 @@ def render_txt(ir):
 
             for tool in tools:
                 if isinstance(tool, dict):
-                    name = (
-                        tool.get("name")
-                        or tool.get("type")
-                        or format_value(tool)
-                    )
+                    name = tool.get("name") or tool.get("type") or format_value(tool)
                 else:
                     name = str(tool)
 
@@ -149,10 +124,7 @@ def render_txt(ir):
             lines.append("")
             lines.append("Removed components:")
 
-            for index, output in enumerate(
-                outputs,
-                start=1
-            ):
+            for index, output in enumerate(outputs, start=1):
                 if isinstance(output, dict):
                     name = (
                         output.get("name")
@@ -160,37 +132,21 @@ def render_txt(ir):
                         or f"Component {index}"
                     )
 
-                    lines.append(
-                        f"  {index}. {name}"
-                    )
+                    lines.append(f"  {index}. {name}")
 
                     for key, value in output.items():
-                        if key in (
-                            "name",
-                            "label",
-                            "image"
-                        ):
+                        if key in ("name", "label", "image"):
                             continue
 
-                        lines.append(
-                            f"     {format_key(key)}: "
-                            f"{format_value(value)}"
-                        )
+                        lines.append(f"     {format_key(key)}: {format_value(value)}")
 
                     image = output.get("image")
 
-                    if (
-                        isinstance(image, dict)
-                        and image.get("path")
-                    ):
-                        lines.append(
-                            f"     Image: {image['path']}"
-                        )
+                    if isinstance(image, dict) and image.get("path"):
+                        lines.append(f"     Image: {image['path']}")
 
                 else:
-                    lines.append(
-                        f"  {index}. {output}"
-                    )
+                    lines.append(f"  {index}. {output}")
 
         # CONTINUES AS
         continues_as = step.get("continues_as")
@@ -205,30 +161,18 @@ def render_txt(ir):
                     if component.get("image"):
                         lines.append("    Image: " + format_value(component["image"]))
             elif isinstance(continues_as, dict):
-
                 for key, value in continues_as.items():
-
                     if key == "image":
                         image = value
 
-                        if (
-                            isinstance(image, dict)
-                            and image.get("path")
-                        ):
-                            lines.append(
-                                f"  Image: {image['path']}"
-                            )
+                        if isinstance(image, dict) and image.get("path"):
+                            lines.append(f"  Image: {image['path']}")
 
                     else:
-                        lines.append(
-                            f"  {format_key(key)}: "
-                            f"{format_value(value)}"
-                        )
+                        lines.append(f"  {format_key(key)}: {format_value(value)}")
 
             else:
-                lines.append(
-                    f"  {continues_as}"
-                )
+                lines.append(f"  {continues_as}")
 
         lines.append("")
         lines.append("")
@@ -241,54 +185,34 @@ def render_txt(ir):
         lines.append("=" * 70)
         lines.append("")
 
-        for index, part in enumerate(
-            bom,
-            start=1
-        ):
+        for index, part in enumerate(bom, start=1):
             if isinstance(part, dict):
+                name = part.get("name") or part.get("label") or f"Part {index}"
 
-                name = (
-                    part.get("name")
-                    or part.get("label")
-                    or f"Part {index}"
-                )
-
-                lines.append(
-                    f"{index}. {name}"
-                )
+                lines.append(f"{index}. {name}")
 
                 for key, value in part.items():
-
-                    if key in (
-                        "name",
-                        "label",
-                        "image"
-                    ):
+                    if key in ("name", "label", "image"):
                         continue
 
-                    lines.append(
-                        f"   {format_key(key)}: "
-                        f"{format_value(value)}"
-                    )
+                    lines.append(f"   {format_key(key)}: {format_value(value)}")
 
                 image = part.get("image")
 
-                if (
-                    isinstance(image, dict)
-                    and image.get("path")
-                ):
-                    lines.append(
-                        f"   Image: {image['path']}"
-                    )
+                if isinstance(image, dict) and image.get("path"):
+                    lines.append(f"   Image: {image['path']}")
 
             else:
-                lines.append(
-                    f"{index}. {part}"
-                )
+                lines.append(f"{index}. {part}")
 
             lines.append("")
 
-    return "\n".join(textwrap.fill(line, width=88, replace_whitespace=False, drop_whitespace=False) if line else "" for line in lines)
+    return "\n".join(
+        textwrap.fill(line, width=88, replace_whitespace=False, drop_whitespace=False)
+        if line
+        else ""
+        for line in lines
+    )
 
 
 def format_key(key):
@@ -301,10 +225,7 @@ def format_value(value):
         return ""
 
     if isinstance(value, list):
-        return ", ".join(
-            format_value(item)
-            for item in value
-        )
+        return ", ".join(format_value(item) for item in value)
 
     if isinstance(value, dict):
         return ", ".join(

@@ -1,0 +1,185 @@
+======================================================================
+SYNTHETIC ENGINEERING VALIDATION — SEPARATION WIZARD
+======================================================================
+
+Complete tree: OR branches are alternatives, not one executable sequence. No combined total across alternatives.
+
+STARTING ARTIFACT
+----------------------------------------------------------------------
+
+Synthetic 1 kg cable
+
+  - Mass: 1000 g (assumed)
+  - Materials: Copper (270 g (assumed)); PVC (730 g (assumed))
+
+AND-OR TREE OVERVIEW
+----------------------------------------------------------------------
+
+OR alternatives at Synthetic 1 kg cable
+
+  - Synthetic manual stripping → AND: PVC sheath, Insulated conductors
+  - Synthetic motor stripping → AND: PVC sheath, Insulated conductors
+
+Process at Insulated conductors
+
+  - Synthetic inner separation → AND: Copper fraction, Inner PVC fraction
+
+Process at Insulated conductors
+
+  - Synthetic inner separation → AND: Copper fraction, Inner PVC fraction
+
+CONTENTS
+----------------------------------------------------------------------
+
+  - Process 1: Synthetic manual stripping
+  - Process 2: Synthetic motor stripping
+  - Process 3: Synthetic inner separation
+  - Process 4: Synthetic inner separation
+
+PROCESS 1 — SYNTHETIC MANUAL STRIPPING
+----------------------------------------------------------------------
+
+OR alternative at Synthetic 1 kg cable; not a consecutive operation after other alternatives.
+
+Input Artifact: Synthetic 1 kg cable
+
+Ordered instructions
+----------------------------------------------------------------------
+
+  1. Synthetic incision
+  2. Synthetic removal
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - PVC sheath — Terminal; 420 g; PVC (420 g (assumed))
+  - Insulated conductors — Intermediate / continuing; 580 g; Copper (270 g (assumed)); PVC (310 g (assumed))
+  Continue with: Synthetic inner separation
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Duration: 600 s (calculated, assumed inputs)
+  - Cost: 4.365 EUR (calculated, assumed inputs)
+  - Energy: 0 kWh (calculated, assumed inputs)
+  - Material losses: 0 g (calculated)
+  - Reported productivity: 6 kg/h (assumed)
+  - Reported cost: 4365 EUR/t (assumed)
+  - Reported energy: 0 kWh/kg (assumed)
+  - Mass balance: Balanced
+  - Calculated processing time: 600 s (calculated, assumed inputs)
+  - Mass discrepancy: 0 g (calculated, assumed inputs)
+  - Source: SYNTHETIC validation data; not a cable measurement
+  - Assumption: Reported total used separately from constituent breakdown
+PROCESS 2 — SYNTHETIC MOTOR STRIPPING
+----------------------------------------------------------------------
+
+OR alternative at Synthetic 1 kg cable; not a consecutive operation after other alternatives.
+
+Input Artifact: Synthetic 1 kg cable
+
+Ordered instructions
+----------------------------------------------------------------------
+
+  1. Synthetic incision
+  2. Synthetic removal
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - PVC sheath — Terminal; 420 g; PVC (420 g (assumed))
+  - Insulated conductors — Intermediate / continuing; 580 g; Copper (270 g (assumed)); PVC (310 g (assumed))
+  Continue with: Synthetic inner separation
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Duration: 45 s (calculated, assumed inputs)
+  - Cost: 0.415 EUR (calculated, assumed inputs)
+  - Energy: 0.01 kWh (calculated, assumed inputs)
+  - Material losses: 0 g (calculated)
+  - Reported productivity: 80 kg/h (assumed)
+  - Reported cost: 415 EUR/t (assumed)
+  - Reported energy: 0.01 kWh/kg (assumed)
+  - Mass balance: Balanced
+  - Calculated processing time: 45 s (calculated, assumed inputs)
+  - Mass discrepancy: 0 g (calculated, assumed inputs)
+  - Source: SYNTHETIC validation data; not a cable measurement
+  - Assumption: Reported total used separately from constituent breakdown
+PROCESS 3 — SYNTHETIC INNER SEPARATION
+----------------------------------------------------------------------
+
+OR alternative at Insulated conductors; not a consecutive operation after other alternatives.
+
+Input Artifact: Insulated conductors
+
+Ordered instructions
+----------------------------------------------------------------------
+
+  1. Synthetic separate inner PVC and copper
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Copper fraction — Terminal; 270 g; Copper (270 g (assumed))
+  - Inner PVC fraction — Terminal; 310 g; PVC (310 g (assumed))
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Duration: 36 s (calculated, assumed inputs)
+  - Cost: 0.1 EUR (calculated, assumed inputs)
+  - Energy: 0.002 kWh (calculated, assumed inputs)
+  - Material losses: 0 g (calculated)
+  - Reported productivity: 58 kg/h (assumed)
+  - Reported energy: 0.002 kWh (assumed)
+  - Mass balance: Balanced
+  - Calculated processing time: 36 s (calculated, assumed inputs)
+  - Cost breakdown: 0.1 EUR (calculated, assumed inputs)
+  - Mass discrepancy: 0 g (calculated, assumed inputs)
+  - Cost — fixed: 0.1 EUR (calculated, assumed inputs)
+  - Source: SYNTHETIC validation data; not a cable measurement
+PROCESS 4 — SYNTHETIC INNER SEPARATION
+----------------------------------------------------------------------
+
+OR alternative at Insulated conductors; not a consecutive operation after other alternatives.
+
+Input Artifact: Insulated conductors
+
+Ordered instructions
+----------------------------------------------------------------------
+
+  1. Synthetic separate inner PVC and copper
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Copper fraction — Terminal; 270 g; Copper (270 g (assumed))
+  - Inner PVC fraction — Terminal; 310 g; PVC (310 g (assumed))
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Duration: 36 s (calculated, assumed inputs)
+  - Cost: 0.1 EUR (calculated, assumed inputs)
+  - Energy: 0.002 kWh (calculated, assumed inputs)
+  - Material losses: 0 g (calculated)
+  - Reported productivity: 58 kg/h (assumed)
+  - Reported energy: 0.002 kWh (assumed)
+  - Mass balance: Balanced
+  - Calculated processing time: 36 s (calculated, assumed inputs)
+  - Cost breakdown: 0.1 EUR (calculated, assumed inputs)
+  - Mass discrepancy: 0 g (calculated, assumed inputs)
+  - Cost — fixed: 0.1 EUR (calculated, assumed inputs)
+  - Source: SYNTHETIC validation data; not a cable measurement
+TERMINAL ARTIFACT SUMMARY
+----------------------------------------------------------------------
+
+Terminal status alone does not establish recovery. All selected AND branches are included.
+
+  - Synthetic manual stripping → PVC sheath — 420 g; recovered_material
+  - Synthetic inner separation → Copper fraction — 270 g; recovered_material
+  - Synthetic inner separation → Inner PVC fraction — 310 g; recovered_material
+  - Synthetic motor stripping → PVC sheath — 420 g; recovered_material
+  - Synthetic inner separation → Copper fraction — 270 g; recovered_material
+  - Synthetic inner separation → Inner PVC fraction — 310 g; recovered_material

@@ -1,133 +1,10 @@
+"""Legacy shape commands; shared history lives in commands.history."""
+
 from copy import deepcopy
 from typing import List
 
-
-class Command:
-    """
-    Abstract base interface implementing the Command Design Pattern.
-    Defines the contract for executing, undoing and describing transactions.
-    """
-
-    def execute(self):
-        """Executes the specific action encapsulated by the command."""
-        raise NotImplementedError()
-
-    def undo(self):
-        """Reverses the operations performed during execution."""
-        raise NotImplementedError()
-
-    def get_description(self) -> str:
-        """Returns a human-readable generic label identifying the command's context."""
-        return "Command"
-
-
-class CommandHistory:
-    """
-    Manages historical command states to support Undo and Redo operations.
-    Maintains a pointer index and truncates stale future paths upon new actions.
-    """
-
-    def __init__(self, max_history: int = 100):
-        """
-        Initializes an empty command list and bounds history to a max capacity.
-
-        Args:
-            max_history (int): The maximum allowable size of the history stack. Defaults to 100.
-        """
-        self.history: List[Command] = []
-        self.current_index = -1
-        self.max_history = max_history
-
-    def execute(self, command: Command):
-        """
-        Executes a new command, invalidates future redo histories, registers 
-        the action and enforces bounded capacity constraints.
-
-        Args:
-            command (Command): The concrete command instance to run and track.*
-        """
-        command.execute()
-        self.history = self.history[:self.current_index + 1]
-        self.history.append(command)
-        self.current_index += 1
-        if len(self.history) > self.max_history:
-            self.history.pop(0)
-            self.current_index -= 1
-
-    def undo(self) -> bool:
-        """
-        Triggers the undo logic on the active history index if available 
-        and updates the history index backward.
-
-        Returns:
-            bool: True if a command was successfully reverted, False if history was empty.
-        """
-        if not self.can_undo():
-            return False
-        command = self.history[self.current_index]
-        command.undo()
-        self.current_index -= 1
-        return True
-
-    def redo(self) -> bool:
-        """
-        Advances the pointer index forward and re-runs the adjacent command 
-        if a redo path exists.
-
-        Returns:
-            bool: True if a forward command was successfully re-executed, False otherwise.
-        """
-        if not self.can_redo():
-            return False
-        self.current_index += 1
-        command = self.history[self.current_index]
-        command.execute()
-        return True
-
-    def can_undo(self) -> bool:
-        """
-        Verifies if there are valid executed transactions available to revert.
-
-        Returns:
-            bool: True if the index pointer points to a valid command index, False otherwise.
-        """
-        return self.current_index >= 0
-
-    def can_redo(self) -> bool:
-        """
-        Checks if the index pointer sits behind the absolute historical length boundary.
-
-        Returns:
-            bool: True if there are future commands available to redo, False otherwise.
-        """
-        return self.current_index < len(self.history) - 1
-
-    def clear(self):
-        """Resets and flushes out all items from historical memory caches."""
-        self.history.clear()
-        self.current_index = -1
-
-    def get_undo_description(self) -> str:
-        """
-        Fetches the action name of the last executed command that can be reverted.
-
-        Returns:
-            str: The textual description of the undoable command or an empty string.
-        """
-        if self.can_undo():
-            return self.history[self.current_index].get_description()
-        return ""
-
-    def get_redo_description(self) -> str:
-        """
-        Fetches the action name of the next forward command waiting to be redone.
-
-        Returns:
-            str: The textual description of the redoable command or an empty string.
-        """
-        if self.can_redo():
-            return self.history[self.current_index + 1].get_description()
-        return ""
+from ..commands.history import Command as Command
+from ..commands.history import CommandHistory as CommandHistory
 
 
 class AddShapeCommand(Command):
@@ -312,8 +189,11 @@ class EditShapePropertiesCommand(Command):
         self.old_properties = deepcopy(old_properties)
         self.new_properties = deepcopy(new_properties)
         self._missing_properties = {
-            key for key in new_properties
-            if hasattr(shape, "properties") and key not in shape.properties and not hasattr(shape, key)
+            key
+            for key in new_properties
+            if hasattr(shape, "properties")
+            and key not in shape.properties
+            and not hasattr(shape, key)
         }
 
     def execute(self):
@@ -336,7 +216,9 @@ class EditShapePropertiesCommand(Command):
         if self.diagram is not None:
             self.diagram.modified = True
         for key, value in properties.items():
-            if hasattr(self.shape, "properties") and (key in self.shape.properties or not hasattr(self.shape, key)):
+            if hasattr(self.shape, "properties") and (
+                key in self.shape.properties or not hasattr(self.shape, key)
+            ):
                 self.shape.properties[key] = deepcopy(value)
             elif hasattr(self.shape, key):
                 setattr(self.shape, key, deepcopy(value))

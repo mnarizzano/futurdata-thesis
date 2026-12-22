@@ -4,10 +4,10 @@ An exported archive is deliberately independent from ARIADNE's internal JSON
 repository.  It contains only the active diagram snapshot and image files that
 are referenced by shapes in that diagram.
 """
+
 from __future__ import annotations
 
 import json
-import shutil
 import tempfile
 import zipfile
 from pathlib import Path
@@ -43,6 +43,7 @@ class ProjectArchiveService:
 
         handler = get_image_handler()
         import hashlib
+
         assets = {}
         for shape in data["shapes"]:
             ref = shape.get("image_path")
@@ -54,13 +55,18 @@ class ProjectArchiveService:
                 continue
             content = source.read_bytes()
             # Portable paths are content-addressed, including absolute/legacy inputs.
-            arcname = f"images/{hashlib.sha256(content).hexdigest()}{source.suffix.lower()}"
+            arcname = (
+                f"images/{hashlib.sha256(content).hexdigest()}{source.suffix.lower()}"
+            )
             if arcname in assets and assets[arcname] != content:
                 raise ValueError("Conflicting image contents for archive path")
             assets[arcname] = content
             shape["image_path"] = arcname
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as zf:
-            zf.writestr("diagram.json", json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8"))
+            zf.writestr(
+                "diagram.json",
+                json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8"),
+            )
             for arcname, content in assets.items():
                 zf.writestr(arcname, content)
 
@@ -84,7 +90,7 @@ class ProjectArchiveService:
     def import_zip(self, zip_path: str):
         """Extract a portable archive, restore its images, and return a Diagram."""
         try:
-            handler = get_image_handler()
+            get_image_handler()
             with tempfile.TemporaryDirectory(prefix="ariadne_import_") as temp:
                 temp_dir = Path(temp)
                 with zipfile.ZipFile(zip_path, "r") as zf:

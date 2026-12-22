@@ -1,5 +1,5 @@
 import math
-from typing import Tuple, List
+from typing import List, Tuple
 
 
 def distance(p1: Tuple[float, float], p2: Tuple[float, float]) -> float:
@@ -13,7 +13,7 @@ def distance(p1: Tuple[float, float], p2: Tuple[float, float]) -> float:
     Returns:
         float: The calculated straight-line distance.
     """
-    return math.sqrt((p2[0] - p1[0])**2 + (p2[1] - p1[1])**2)
+    return math.sqrt((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2)
 
 
 def angle_between_points(p1: Tuple[float, float], p2: Tuple[float, float]) -> float:
@@ -47,7 +47,9 @@ def snap_to_grid(x: float, y: float, grid_size: int = 50) -> Tuple[float, float]
     return (snapped_x, snapped_y)
 
 
-def point_in_rect(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> bool:
+def point_in_rect(
+    px: float, py: float, x1: float, y1: float, x2: float, y2: float
+) -> bool:
     """
     Determines whether a single test coordinate point resides inside a defined rectangular box boundary.
 
@@ -65,7 +67,9 @@ def point_in_rect(px: float, py: float, x1: float, y1: float, x2: float, y2: flo
     return x1 <= px <= x2 and y1 <= py <= y2
 
 
-def rect_intersects(r1: Tuple[float, float, float, float], r2: Tuple[float, float, float, float]) -> bool:
+def rect_intersects(
+    r1: Tuple[float, float, float, float], r2: Tuple[float, float, float, float]
+) -> bool:
     """
     Evaluates whether two Axis-Aligned Bounding Boxes (AABB) overlap or collide on a 2D space canvas.
 
@@ -81,9 +85,11 @@ def rect_intersects(r1: Tuple[float, float, float, float], r2: Tuple[float, floa
     return not (x2 < x3 or x4 < x1 or y2 < y3 or y4 < y1)
 
 
-def get_arrow_points(x1: float, y1: float, x2: float, y2: float, arrow_size: int = 10) -> List[Tuple[float, float]]:
+def get_arrow_points(
+    x1: float, y1: float, x2: float, y2: float, arrow_size: int = 10
+) -> List[Tuple[float, float]]:
     """
-    Calculates the 2D path coordinates required to render a directional triangular arrowhead 
+    Calculates the 2D path coordinates required to render a directional triangular arrowhead
     at the tip of a vector line.
 
     Args:
@@ -106,8 +112,13 @@ def get_arrow_points(x1: float, y1: float, x2: float, y2: float, arrow_size: int
     return [(x2, y2), (x3, y3), (x4, y4)]
 
 
-def calculate_bezier_point(t: float, p0: Tuple[float, float], p1: Tuple[float, float],
-                           p2: Tuple[float, float], p3: Tuple[float, float]) -> Tuple[float, float]:
+def calculate_bezier_point(
+    t: float,
+    p0: Tuple[float, float],
+    p1: Tuple[float, float],
+    p2: Tuple[float, float],
+    p3: Tuple[float, float],
+) -> Tuple[float, float]:
     """
     Evaluates Bernstein basis polynomials to calculate an explicit 2D coordinate on a Cubic Bezier curve.
 
@@ -129,7 +140,7 @@ def calculate_bezier_point(t: float, p0: Tuple[float, float], p1: Tuple[float, f
 
 def find_alignment_guides(moving_shape, other_shapes, tolerance: int = 5) -> dict:
     """
-    Compares the center anchor position of a moving component against static layout items 
+    Compares the center anchor position of a moving component against static layout items
     to locate nearby alignment thresholds.
 
     Args:
@@ -140,20 +151,22 @@ def find_alignment_guides(moving_shape, other_shapes, tolerance: int = 5) -> dic
     Returns:
         dict: A tracking dictionary structure containing two matching keys: {'vertical': [matching_x_coords], 'horizontal': [matching_y_coords]}.
     """
-    guides = {'vertical': [], 'horizontal': []}
+    guides = {"vertical": [], "horizontal": []}
     for shape in other_shapes:
         if shape == moving_shape:
             continue
         if abs(moving_shape.x - shape.x) < tolerance:
-            guides['vertical'].append(shape.x)
+            guides["vertical"].append(shape.x)
         if abs(moving_shape.y - shape.y) < tolerance:
-            guides['horizontal'].append(shape.y)
+            guides["horizontal"].append(shape.y)
     return guides
 
 
-def normalize_rect(x1: float, y1: float, x2: float, y2: float) -> Tuple[float, float, float, float]:
+def normalize_rect(
+    x1: float, y1: float, x2: float, y2: float
+) -> Tuple[float, float, float, float]:
     """
-    Standardizes loose drag-selection coordinates into structured bounding values where 
+    Standardizes loose drag-selection coordinates into structured bounding values where
     min points are on the left/top and max points are on the right/bottom.
 
     Args:
@@ -168,7 +181,9 @@ def normalize_rect(x1: float, y1: float, x2: float, y2: float) -> Tuple[float, f
     return (min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))
 
 
-def calculate_bounding_rect(points: List[Tuple[float, float]]) -> Tuple[float, float, float, float]:
+def calculate_bounding_rect(
+    points: List[Tuple[float, float]],
+) -> Tuple[float, float, float, float]:
     """
     Calculates the minimal bounding envelope enclosing an unstructured array of 2D coordinates.
 

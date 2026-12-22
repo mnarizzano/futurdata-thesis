@@ -57,10 +57,10 @@ print("Product:", guide.product.name)
 
 # every disassembly step, in order
 for step in guide.steps:
-    print(step.index, step.operation)          # e.g. 1 "Open outer shell"
-    for action in step.actions:                # how to do it
+    print(step.index, step.operation)  # e.g. 1 "Open outer shell"
+    for action in step.actions:  # how to do it
         print("   -", action.text)
-    for part in step.outputs:                  # what you get
+    for part in step.outputs:  # what you get
         print("   =>", part.name)
 ```
 
@@ -107,7 +107,9 @@ from disassembly_loader import build_guide, DepthSpec, DepthMode
 
 # how deep to take the product apart (default: all the way)
 build_guide(path, depth=DepthSpec(mode=DepthMode.FULL))
-build_guide(path, depth=DepthSpec(mode=DepthMode.KEEP_MAIN))   # keep main assemblies whole
+build_guide(
+    path, depth=DepthSpec(mode=DepthMode.KEEP_MAIN)
+)  # keep main assemblies whole
 
 # also produce the bill of materials (the list of final parts)
 build_guide(path, include_bom=True)

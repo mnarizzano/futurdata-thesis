@@ -59,10 +59,10 @@ from .models import (
     ValidationWarning,
 )
 
-
 # =============================================================================
 # THE ENGINE
 # =============================================================================
+
 
 def validate(graph: DisassemblyGraph) -> list[ValidationWarning]:
     """
@@ -81,6 +81,7 @@ def validate(graph: DisassemblyGraph) -> list[ValidationWarning]:
 # =============================================================================
 # HELPERS shared by rules
 # =============================================================================
+
 
 def _roots(graph: DisassemblyGraph) -> list[int]:
     """Node ids that are candidate roots of the disassembly.
@@ -138,7 +139,8 @@ def _leaf_components(graph: DisassemblyGraph) -> list[int]:
         if node.type is not NodeType.COMPONENT:
             continue
         onward = [
-            k for k in graph.out_adj.get(nid, ())
+            k
+            for k in graph.out_adj.get(nid, ())
             if k in graph.nodes
             and graph.nodes[k].type in (NodeType.COMPONENT, NodeType.DIAMOND)
         ]
@@ -151,6 +153,7 @@ def _leaf_components(graph: DisassemblyGraph) -> list[int]:
 # RULES  (each: DisassemblyGraph -> list[ValidationWarning])
 # =============================================================================
 
+
 def rule_non_empty(graph: DisassemblyGraph) -> list[ValidationWarning]:
     """
     The graph must contain at least one node.
@@ -162,11 +165,13 @@ def rule_non_empty(graph: DisassemblyGraph) -> list[ValidationWarning]:
     at).
     """
     if not graph.nodes:
-        return [ValidationWarning(
-            rule="non_empty",
-            severity=Severity.ERROR,
-            message="The model contains no nodes; there is nothing to disassemble.",
-        )]
+        return [
+            ValidationWarning(
+                rule="non_empty",
+                severity=Severity.ERROR,
+                message="The model contains no nodes; there is nothing to disassemble.",
+            )
+        ]
     return []
 
 
@@ -190,21 +195,24 @@ def rule_dangling_edges(graph: DisassemblyGraph) -> list[ValidationWarning]:
     what the edges point at.
     """
     dangling = [
-        (e.src, e.dst) for e in graph.edges
+        (e.src, e.dst)
+        for e in graph.edges
         if e.src not in graph.nodes or e.dst not in graph.nodes
     ]
     if not dangling:
         return []
     missing = sorted({i for pair in dangling for i in pair if i not in graph.nodes})
     listed = ", ".join(f"{s}->{d}" for s, d in dangling)
-    return [ValidationWarning(
-        rule="dangling_edges",
-        severity=Severity.ERROR,
-        message=f"{len(dangling)} edge(s) reference non-existent node id(s) "
-                f"{missing}: {listed}. These edges cannot be interpreted and "
-                f"are ignored by linearization.",
-        node_ids=tuple(sorted({i for pair in dangling for i in pair})),
-    )]
+    return [
+        ValidationWarning(
+            rule="dangling_edges",
+            severity=Severity.ERROR,
+            message=f"{len(dangling)} edge(s) reference non-existent node id(s) "
+            f"{missing}: {listed}. These edges cannot be interpreted and "
+            f"are ignored by linearization.",
+            node_ids=tuple(sorted({i for pair in dangling for i in pair})),
+        )
+    ]
 
 
 def rule_single_root(graph: DisassemblyGraph) -> list[ValidationWarning]:
@@ -230,21 +238,25 @@ def rule_single_root(graph: DisassemblyGraph) -> list[ValidationWarning]:
     if not graph.nodes:
         return []  # emptiness is rule_non_empty's job, not ours
     if len(roots) == 0:
-        return [ValidationWarning(
-            rule="single_root",
-            severity=Severity.ERROR,
-            message="No valid root found: no node both lacks an incoming edge "
-                    "and has an outgoing edge (the graph is fully cyclic, or has "
-                    "only isolated nodes).",
-        )]
+        return [
+            ValidationWarning(
+                rule="single_root",
+                severity=Severity.ERROR,
+                message="No valid root found: no node both lacks an incoming edge "
+                "and has an outgoing edge (the graph is fully cyclic, or has "
+                "only isolated nodes).",
+            )
+        ]
     if len(roots) > 1:
-        return [ValidationWarning(
-            rule="single_root",
-            severity=Severity.WARNING,
-            message=f"Expected exactly one root, found {len(roots)}: "
-                    f"nodes {sorted(roots)} start a disassembly path.",
-            node_ids=tuple(sorted(roots)),
-        )]
+        return [
+            ValidationWarning(
+                rule="single_root",
+                severity=Severity.WARNING,
+                message=f"Expected exactly one root, found {len(roots)}: "
+                f"nodes {sorted(roots)} start a disassembly path.",
+                node_ids=tuple(sorted(roots)),
+            )
+        ]
     return []
 
 
@@ -258,13 +270,15 @@ def rule_valid_node_types(graph: DisassemblyGraph) -> list[ValidationWarning]:
     """
     bad = [nid for nid, n in graph.nodes.items() if n.type is NodeType.UNKNOWN]
     if bad:
-        return [ValidationWarning(
-            rule="valid_node_types",
-            severity=Severity.ERROR,
-            message=f"Nodes {sorted(bad)} have an unrecognized type and cannot "
-                    f"be interpreted in the disassembly grammar.",
-            node_ids=tuple(sorted(bad)),
-        )]
+        return [
+            ValidationWarning(
+                rule="valid_node_types",
+                severity=Severity.ERROR,
+                message=f"Nodes {sorted(bad)} have an unrecognized type and cannot "
+                f"be interpreted in the disassembly grammar.",
+                node_ids=tuple(sorted(bad)),
+            )
+        ]
     return []
 
 
@@ -279,17 +293,20 @@ def rule_no_orphans(graph: DisassemblyGraph) -> list[ValidationWarning]:
     is unnecessary — we report them together but list every id (FR 2.2).
     """
     orphans = [
-        nid for nid in graph.nodes
+        nid
+        for nid in graph.nodes
         if _in_degree(graph, nid) == 0 and _out_degree(graph, nid) == 0
     ]
     if orphans:
-        return [ValidationWarning(
-            rule="no_orphans",
-            severity=Severity.WARNING,
-            message=f"Nodes {sorted(orphans)} are disconnected (no edges) and "
-                    f"will not appear in the disassembly procedure.",
-            node_ids=tuple(sorted(orphans)),
-        )]
+        return [
+            ValidationWarning(
+                rule="no_orphans",
+                severity=Severity.WARNING,
+                message=f"Nodes {sorted(orphans)} are disconnected (no edges) and "
+                f"will not appear in the disassembly procedure.",
+                node_ids=tuple(sorted(orphans)),
+            )
+        ]
     return []
 
 
@@ -339,14 +356,16 @@ def rule_no_cycles(graph: DisassemblyGraph) -> list[ValidationWarning]:
                     on_path.pop()
 
     if cycle_nodes:
-        return [ValidationWarning(
-            rule="no_cycles",
-            severity=Severity.WARNING,
-            message=f"The graph contains at least one cycle involving "
-                    f"node(s) {sorted(cycle_nodes)}; a disassembly graph must be "
-                    f"acyclic. Linearization will break the cycle.",
-            node_ids=tuple(sorted(cycle_nodes)),
-        )]
+        return [
+            ValidationWarning(
+                rule="no_cycles",
+                severity=Severity.WARNING,
+                message=f"The graph contains at least one cycle involving "
+                f"node(s) {sorted(cycle_nodes)}; a disassembly graph must be "
+                f"acyclic. Linearization will break the cycle.",
+                node_ids=tuple(sorted(cycle_nodes)),
+            )
+        ]
     return []
 
 
@@ -362,19 +381,22 @@ def rule_action_degree(graph: DisassemblyGraph) -> list[ValidationWarning]:
             continue
         indeg = _in_degree(graph, nid)
         action_successors = {
-            child for child in graph.out_adj.get(nid, ())
+            child
+            for child in graph.out_adj.get(nid, ())
             if child in graph.nodes and graph.nodes[child].type is NodeType.ACTION
         }
         outdeg = len(action_successors)
         if indeg > 1 or outdeg > 1:
-            findings.append(ValidationWarning(
-                rule="action_degree",
-                severity=Severity.WARNING,
-                message=f"Action node {nid} has {indeg} incoming edges and "
-                        f"{outdeg} successor instructions; an instruction must "
-                        f"have at most one predecessor and one next instruction.",
-                node_ids=(nid,),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="action_degree",
+                    severity=Severity.WARNING,
+                    message=f"Action node {nid} has {indeg} incoming edges and "
+                    f"{outdeg} successor instructions; an instruction must "
+                    f"have at most one predecessor and one next instruction.",
+                    node_ids=(nid,),
+                )
+            )
     return findings
 
 
@@ -421,14 +443,16 @@ def rule_diamond_grammar(graph: DisassemblyGraph) -> list[ValidationWarning]:
         if has_name and produces_output:
             continue  # self-explanatory operation — valid, no instructions needed
 
-        findings.append(ValidationWarning(
-            rule="diamond_grammar",
-            severity=Severity.WARNING,
-            message=f"Diamond node {nid} has no instructions and is not "
-                    f"self-explanatory (missing a name or producing no output); "
-                    f"the operation cannot be carried out as modelled.",
-            node_ids=(nid,),
-        ))
+        findings.append(
+            ValidationWarning(
+                rule="diamond_grammar",
+                severity=Severity.WARNING,
+                message=f"Diamond node {nid} has no instructions and is not "
+                f"self-explanatory (missing a name or producing no output); "
+                f"the operation cannot be carried out as modelled.",
+                node_ids=(nid,),
+            )
+        )
     return findings
 
 
@@ -458,24 +482,29 @@ def rule_diamond_continuation(graph: DisassemblyGraph) -> list[ValidationWarning
         if node.type is not NodeType.DIAMOND:
             continue
         diamond_children = [
-            k for k in graph.out_adj.get(nid, ())
+            k
+            for k in graph.out_adj.get(nid, ())
             if k in graph.nodes and graph.nodes[k].type is NodeType.DIAMOND
         ]
         if diamond_children:
-            findings.append(ValidationWarning(
-                rule="diamond_continuation",
-                severity=Severity.ERROR,
-                message=f"Diamond node {nid} connects directly to diamond(s) "
-                        f"{sorted(diamond_children)}; a diamond's outputs must "
-                        f"be components (an intermediate composite is missing). "
-                        f"This edge is not traversed: any operation reachable "
-                        f"only through it will NOT appear in the guide.",
-                node_ids=(nid, *sorted(diamond_children)),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="diamond_continuation",
+                    severity=Severity.ERROR,
+                    message=f"Diamond node {nid} connects directly to diamond(s) "
+                    f"{sorted(diamond_children)}; a diamond's outputs must "
+                    f"be components (an intermediate composite is missing). "
+                    f"This edge is not traversed: any operation reachable "
+                    f"only through it will NOT appear in the guide.",
+                    node_ids=(nid, *sorted(diamond_children)),
+                )
+            )
     return findings
 
 
-def rule_composite_continuation_type(graph: DisassemblyGraph) -> list[ValidationWarning]:
+def rule_composite_continuation_type(
+    graph: DisassemblyGraph,
+) -> list[ValidationWarning]:
     """
     A component's outgoing edges must point to DIAMONDS, nothing else.
 
@@ -501,25 +530,30 @@ def rule_composite_continuation_type(graph: DisassemblyGraph) -> list[Validation
         if node.type is not NodeType.COMPONENT:
             continue
         bad_children = [
-            k for k in graph.out_adj.get(nid, ())
+            k
+            for k in graph.out_adj.get(nid, ())
             if k in graph.nodes and graph.nodes[k].type is not NodeType.DIAMOND
         ]
         if bad_children:
             kinds = sorted({graph.nodes[k].type.value for k in bad_children})
-            findings.append(ValidationWarning(
-                rule="composite_continuation_type",
-                severity=Severity.ERROR,
-                message=f"Component node {nid} connects to {kinds} node(s) "
-                        f"{sorted(bad_children)}; a component may only continue "
-                        f"into a diamond (one operation). These edges are not "
-                        f"traversed: anything reachable only through them will "
-                        f"NOT appear in the guide.",
-                node_ids=(nid, *sorted(bad_children)),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="composite_continuation_type",
+                    severity=Severity.ERROR,
+                    message=f"Component node {nid} connects to {kinds} node(s) "
+                    f"{sorted(bad_children)}; a component may only continue "
+                    f"into a diamond (one operation). These edges are not "
+                    f"traversed: anything reachable only through them will "
+                    f"NOT appear in the guide.",
+                    node_ids=(nid, *sorted(bad_children)),
+                )
+            )
     return findings
 
 
-def rule_composite_single_continuation(graph: DisassemblyGraph) -> list[ValidationWarning]:
+def rule_composite_single_continuation(
+    graph: DisassemblyGraph,
+) -> list[ValidationWarning]:
     """Describe operation fan-out without treating it as an invalid graph.
 
     All connected operations are exported; sibling execution order is not
@@ -530,18 +564,21 @@ def rule_composite_single_continuation(graph: DisassemblyGraph) -> list[Validati
         if node.type is not NodeType.COMPONENT:
             continue
         onward = [
-            k for k in graph.out_adj.get(nid, ())
+            k
+            for k in graph.out_adj.get(nid, ())
             if k in graph.nodes and graph.nodes[k].type is NodeType.DIAMOND
         ]
         if len(onward) > 1:
-            findings.append(ValidationWarning(
-                rule="composite_single_continuation",
-                severity=Severity.INFO,
-                message=f"Component {nid} feeds {len(onward)} operations "
-                        f"{sorted(onward)}. All operations are included with this "
-                        f"component as input; sibling execution order is unspecified.",
-                node_ids=(nid, *sorted(onward)),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="composite_single_continuation",
+                    severity=Severity.INFO,
+                    message=f"Component {nid} feeds {len(onward)} operations "
+                    f"{sorted(onward)}. All operations are included with this "
+                    f"component as input; sibling execution order is unspecified.",
+                    node_ids=(nid, *sorted(onward)),
+                )
+            )
     return findings
 
 
@@ -589,12 +626,14 @@ def rule_mass_balance(graph: DisassemblyGraph) -> list[ValidationWarning]:
             reason.append("the product has no weight")
         if missing:
             reason.append(f"{len(missing)} component(s) have no weight")
-        return [ValidationWarning(
-            rule="mass_balance",
-            severity=Severity.INFO,
-            message="Mass balance not verifiable: " + "; ".join(reason) + ".",
-            node_ids=tuple(sorted(missing)),
-        )]
+        return [
+            ValidationWarning(
+                rule="mass_balance",
+                severity=Severity.INFO,
+                message="Mass balance not verifiable: " + "; ".join(reason) + ".",
+                node_ids=tuple(sorted(missing)),
+            )
+        ]
 
     leaf_sum = sum(_weight_of(graph.nodes[nid]) for nid in leaves)
 
@@ -607,14 +646,16 @@ def rule_mass_balance(graph: DisassemblyGraph) -> list[ValidationWarning]:
         return []
 
     # Outcome 3: imbalanced
-    return [ValidationWarning(
-        rule="mass_balance",
-        severity=Severity.WARNING,
-        message=f"Mass imbalance: leaf components sum to {leaf_sum:g} but the "
-                f"product weighs {root_weight:g} "
-                f"({relative_gap * 100:.1f}% off).",
-        node_ids=(root_id,),
-    )]
+    return [
+        ValidationWarning(
+            rule="mass_balance",
+            severity=Severity.WARNING,
+            message=f"Mass imbalance: leaf components sum to {leaf_sum:g} but the "
+            f"product weighs {root_weight:g} "
+            f"({relative_gap * 100:.1f}% off).",
+            node_ids=(root_id,),
+        )
+    ]
 
 
 def rule_action_fanout(graph: DisassemblyGraph) -> list[ValidationWarning]:
@@ -638,18 +679,21 @@ def rule_action_fanout(graph: DisassemblyGraph) -> list[ValidationWarning]:
         if node.type is not NodeType.DIAMOND:
             continue
         action_children = [
-            k for k in graph.out_adj.get(nid, ())
+            k
+            for k in graph.out_adj.get(nid, ())
             if k in graph.nodes and graph.nodes[k].type is NodeType.ACTION
         ]
         if len(action_children) > 1:
-            findings.append(ValidationWarning(
-                rule="action_fanout",
-                severity=Severity.INFO,
-                message=f"Diamond {nid} lists its {len(action_children)} "
-                        f"instructions as a fan-out (parallel) rather than a chain; "
-                        f"both layouts are supported and all instructions are kept.",
-                node_ids=(nid,),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="action_fanout",
+                    severity=Severity.INFO,
+                    message=f"Diamond {nid} lists its {len(action_children)} "
+                    f"instructions as a fan-out (parallel) rather than a chain; "
+                    f"both layouts are supported and all instructions are kept.",
+                    node_ids=(nid,),
+                )
+            )
     return findings
 
 
@@ -681,13 +725,15 @@ def rule_root_declaration(graph: DisassemblyGraph) -> list[ValidationWarning]:
         except (TypeError, ValueError):
             continue
         if declares_self and nid != topo_root:
-            findings.append(ValidationWarning(
-                rule="root_declaration",
-                severity=Severity.INFO,
-                message=f"Node {nid} declares itself root (root_component_id) "
-                        f"but topology makes node {topo_root} the root.",
-                node_ids=(nid, topo_root),
-            ))
+            findings.append(
+                ValidationWarning(
+                    rule="root_declaration",
+                    severity=Severity.INFO,
+                    message=f"Node {nid} declares itself root (root_component_id) "
+                    f"but topology makes node {topo_root} the root.",
+                    node_ids=(nid, topo_root),
+                )
+            )
     return findings
 
 
@@ -714,3 +760,13 @@ ALL_RULES = [
     rule_action_fanout,
     rule_root_declaration,
 ]
+
+
+# Canonical policy is shared; legacy grammar above remains independent.
+
+
+def validate_separation_tree(tree, mode="tree", pathway=None):
+    """Canonical compatibility door; lazy import preserves standalone Guide loading."""
+    from ...exporters.preparation import validate_separation_tree as canonical
+
+    return canonical(tree, mode, pathway)

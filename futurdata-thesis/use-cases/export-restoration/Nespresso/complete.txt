@@ -1,0 +1,376 @@
+======================================================================
+NESPRESSO ESSENZA MINI — SEPARATION WIZARD
+======================================================================
+
+Complete tree: OR branches are alternatives, not one executable sequence. No combined total across alternatives.
+
+STARTING ARTIFACT
+----------------------------------------------------------------------
+
+Nespresso Essenza Mini
+
+  - Mass: 2300 g (unknown)
+  - Description: A compact espresso machine featuring a 19-bar pressure pump and thermoblock heating system
+
+AND-OR TREE OVERVIEW
+----------------------------------------------------------------------
+
+Process at Nespresso Essenza Mini
+
+  - Unplug te machine and  remove the drip tray by hand → AND: Drip Tray & Grid, Coffee machine without drip tray
+
+Process at Coffe machine without capsule bin
+
+  - Remove the 4 proprietary oval-head screws at the bottom of the machine → AND: Side Panels (Left & Right), Oval-head Security Screws (x4), Coffe machine without bottom cover 
+
+Process at Lower Engine Core
+
+  - Detach the thermoblock heater → AND: Thermoblock (Heater), Machine without thermoblock heater
+
+Process at Coffe machine without bottom cover 
+
+  - Pull both sides of the outer case → AND: case, Coffee machine without outer case
+
+Process at Machine without thermoblock heater
+
+  - Detach the brewing chamber from the water lines → AND: Brewing Chamber (Capsule slot), Machine without brewing chamber
+
+Process at Coffee machine without drip tray
+
+  - Remove the water tank. → AND: Water Tank, Coffee machine without water tank.
+
+Process at Coffee machine without water tank.
+
+  - Remove the capsule bin by hand. → AND: Capsule Bin, Coffe machine without capsule bin
+
+Process at Coffee machine without outer case
+
+  - Unscrew the top lever mechanism → AND: Top Lever / Handle, Lower Engine Core
+
+Process at Machine without brewing chamber
+
+  - Pull out the water pump → AND: Water Pump (19-bar), Machine without water pump
+
+
+Process at Machine without water pump
+
+
+  - Unplug the wiring harness from the motherboard → AND: Motherboard (PCB), Silicone Tubing & Wiring
+
+CONTENTS
+----------------------------------------------------------------------
+
+  - Process 1: Unplug te machine and  remove the drip tray by hand
+  - Process 2: Remove the water tank.
+  - Process 3: Remove the capsule bin by hand.
+  - Process 4: Remove the 4 proprietary oval-head screws at the bottom of the machine
+  - Process 5: Pull both sides of the outer case
+  - Process 6: Unscrew the top lever mechanism
+  - Process 7: Detach the thermoblock heater
+  - Process 8: Detach the brewing chamber from the water lines
+  - Process 9: Pull out the water pump
+  - Process 10: Unplug the wiring harness from the motherboard
+
+PROCESS 1 — UNPLUG TE MACHINE AND  REMOVE THE DRIP TRAY BY HAND
+----------------------------------------------------------------------
+
+OR alternative at Nespresso Essenza Mini; not a consecutive operation after other alternatives.
+
+Input Artifact: Nespresso Essenza Mini
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Drip Tray & Grid — Terminal; 100 g; Plastic
+  - Coffee machine without drip tray — Intermediate / continuing
+  Continue with: Remove the water tank.
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Mass discrepancy: 2200 g (calculated, partial)
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 2 — REMOVE THE WATER TANK.
+----------------------------------------------------------------------
+
+OR alternative at Coffee machine without drip tray; not a consecutive operation after other alternatives.
+
+Input Artifact: Coffee machine without drip tray
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Water Tank — Terminal; 150 g
+  - Coffee machine without water tank. — Intermediate / continuing
+  Continue with: Remove the capsule bin by hand.
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 3 — REMOVE THE CAPSULE BIN BY HAND.
+----------------------------------------------------------------------
+
+OR alternative at Coffee machine without water tank.; not a consecutive operation after other alternatives.
+
+Input Artifact: Coffee machine without water tank.
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Capsule Bin — Terminal; 80 g; Plastic
+  - Coffe machine without capsule bin — Intermediate / continuing; 1970 g
+  Continue with: Remove the 4 proprietary oval-head screws at the bottom of the machine
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 4 — REMOVE THE 4 PROPRIETARY OVAL-HEAD SCREWS AT THE BOTTOM OF THE MACHINE
+----------------------------------------------------------------------
+
+OR alternative at Coffe machine without capsule bin; not a consecutive operation after other alternatives.
+
+Input Artifact: Coffe machine without capsule bin
+
+Remove the 4 proprietary oval-head screws at the bottom of the machine
+
+Tools required: Cacciavite a croce PH1
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+Process illustrations
+----------------------------------------------------------------------
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Side Panels (Left & Right) — Terminal; 400 g
+  - Oval-head Security Screws (x4) — Terminal; 10 g
+  - Coffe machine without bottom cover  — Intermediate / continuing
+  Continue with: Pull both sides of the outer case
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Mass discrepancy: 1560 g (calculated, partial)
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 5 — PULL BOTH SIDES OF THE OUTER CASE
+----------------------------------------------------------------------
+
+OR alternative at Coffe machine without bottom cover ; not a consecutive operation after other alternatives.
+
+Input Artifact: Coffe machine without bottom cover 
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+Process illustrations
+----------------------------------------------------------------------
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - case — Terminal; Plastic
+  - Coffee machine without outer case — Intermediate / continuing
+  Continue with: Unscrew the top lever mechanism
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 6 — UNSCREW THE TOP LEVER MECHANISM
+----------------------------------------------------------------------
+
+OR alternative at Coffee machine without outer case; not a consecutive operation after other alternatives.
+
+Input Artifact: Coffee machine without outer case
+
+Unscrew the top lever mechanism
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Top Lever / Handle — Terminal; 150 g
+  - Lower Engine Core — Intermediate / continuing; 1110 g
+  Continue with: Detach the thermoblock heater
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 7 — DETACH THE THERMOBLOCK HEATER
+----------------------------------------------------------------------
+
+OR alternative at Lower Engine Core; not a consecutive operation after other alternatives.
+
+Input Artifact: Lower Engine Core
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Thermoblock (Heater) — Terminal; 450 g
+  - Machine without thermoblock heater — Intermediate / continuing
+  Continue with: Detach the brewing chamber from the water lines
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Mass discrepancy: 660 g (calculated, partial)
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 8 — DETACH THE BREWING CHAMBER FROM THE WATER LINES
+----------------------------------------------------------------------
+
+OR alternative at Machine without thermoblock heater; not a consecutive operation after other alternatives.
+
+Input Artifact: Machine without thermoblock heater
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Brewing Chamber (Capsule slot) — Terminal; 300 g
+  - Machine without brewing chamber — Intermediate / continuing
+  Continue with: Pull out the water pump
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 9 — PULL OUT THE WATER PUMP
+----------------------------------------------------------------------
+
+OR alternative at Machine without brewing chamber; not a consecutive operation after other alternatives.
+
+Input Artifact: Machine without brewing chamber
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Water Pump (19-bar) — Terminal; 350 g
+  - Machine without water pump
+ — Intermediate / continuing
+  Continue with: Unplug the wiring harness from the motherboard
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+PROCESS 10 — UNPLUG THE WIRING HARNESS FROM THE MOTHERBOARD
+----------------------------------------------------------------------
+
+OR alternative at Machine without water pump
+; not a consecutive operation after other alternatives.
+
+Input Artifact: Machine without water pump
+
+
+Ordered instructions
+----------------------------------------------------------------------
+
+Instruction details have not been recorded.
+
+
+AND — jointly produced output Artifacts
+----------------------------------------------------------------------
+
+  - Motherboard (PCB) — Terminal; 80 g
+  - Silicone Tubing & Wiring — Terminal; 230 g
+
+Engineering information
+----------------------------------------------------------------------
+
+  - Mass balance: Insufficient information
+  - Assumption: Input method: Legacy value; measurement status may be unrecorded
+  - Source: nespresso.zip
+  - Data completeness: Duration, Cost, Energy, Mass balance cannot be fully evaluated from the recorded data. Unrecorded values remain unknown.
+TERMINAL ARTIFACT SUMMARY
+----------------------------------------------------------------------
+
+Terminal status alone does not establish recovery. All selected AND branches are included.
+
+  - Unscrew the top lever mechanism → Top Lever / Handle — 150 g; recovery not classified
+  - Remove the 4 proprietary oval-head screws at the bottom of the machine → Side Panels (Left & Right) — 400 g; recovery not classified
+  - Remove the water tank. → Water Tank — 150 g; recovery not classified
+  - Unplug te machine and  remove the drip tray by hand → Drip Tray & Grid — 100 g; recovery not classified
+  - Remove the capsule bin by hand. → Capsule Bin — 80 g; recovery not classified
+  - Remove the 4 proprietary oval-head screws at the bottom of the machine → Oval-head Security Screws (x4) — 10 g; recovery not classified
+  - Pull both sides of the outer case → case; recovery not classified
+  - Pull out the water pump → Water Pump (19-bar) — 350 g; recovery not classified
+  - Detach the thermoblock heater → Thermoblock (Heater) — 450 g; recovery not classified
+  - Unplug the wiring harness from the motherboard → Motherboard (PCB) — 80 g; recovery not classified
+  - Unplug the wiring harness from the motherboard → Silicone Tubing & Wiring — 230 g; recovery not classified
+  - Detach the brewing chamber from the water lines → Brewing Chamber (Capsule slot) — 300 g; recovery not classified

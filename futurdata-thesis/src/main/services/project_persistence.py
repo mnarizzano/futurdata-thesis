@@ -3,10 +3,12 @@
 No UI is consulted and no name-based merge is performed. The repository owns
 transactions and durable IDs; this service assigns returned IDs to document nodes.
 """
+
 import copy
 from datetime import datetime
 from typing import Optional
-from ..models import ComponentBox, ActionCircle, DiamondStep, ArrowShape
+
+from ..models import ActionCircle, ArrowShape, ComponentBox, DiamondStep
 
 
 class ProjectPersistence:
@@ -20,16 +22,24 @@ class ProjectPersistence:
         db_id = shape.properties.get("db_id")
         if db_id:
             row = self.repository.get_component(int(db_id))
-            if isinstance(row, dict) and row.get("diagram_id") != self.diagram.diagram_id:
+            if (
+                isinstance(row, dict)
+                and row.get("diagram_id") != self.diagram.diagram_id
+            ):
                 raise ValueError("Component belongs to another diagram")
             if row:
                 return int(db_id)
             shape.properties["db_id"] = None
 
-        node_type = str(shape.properties.get("node_type", "Intermediate")).strip() or "Intermediate"
+        node_type = (
+            str(shape.properties.get("node_type", "Intermediate")).strip()
+            or "Intermediate"
+        )
         node_type = node_type.capitalize()
 
-        name = str(shape.properties.get("name") or shape.text or f"{node_type} Component").strip()
+        name = str(
+            shape.properties.get("name") or shape.text or f"{node_type} Component"
+        ).strip()
         color_id = shape.properties.get("color_id") or None
         material_id = shape.properties.get("material_id") or None
         weight_val = shape.properties.get("weight")
@@ -41,14 +51,20 @@ class ProjectPersistence:
 
         if node_type == "Root":
             comp_id = self.repository.create_component(
-                name=name, color_id=color_id, material_id=material_id,
-                weight=weight, weight_unit=weight_unit, node_type="Root",
+                name=name,
+                color_id=color_id,
+                material_id=material_id,
+                weight=weight,
+                weight_unit=weight_unit,
+                node_type="Root",
                 diagram_id=self.diagram.diagram_id,
             )
         else:
             root_component_id = self._get_root_component_id()
             if root_component_id is None:
-                raise ValueError("Add a Root Component first so Leaf/Composite can link to it")
+                raise ValueError(
+                    "Add a Root Component first so Leaf/Composite can link to it"
+                )
             comp_id = self.repository.create_component(
                 name=name,
                 product_id=root_component_id,
@@ -73,7 +89,9 @@ class ProjectPersistence:
                     return self._ensure_component_id(shape)
         return None
 
-    def _ensure_step_id(self, step_shape: ActionCircle, input_shape: Optional[ComponentBox] = None) -> Optional[int]:
+    def _ensure_step_id(
+        self, step_shape: ActionCircle, input_shape: Optional[ComponentBox] = None
+    ) -> Optional[int]:
         """Return the step's storage id, creating the storage row if needed."""
         step_id = getattr(step_shape, "db_step_id", None)
         if input_shape is None:
@@ -81,22 +99,34 @@ class ProjectPersistence:
 
         if step_id:
             row = self.repository.get_step(int(step_id))
-            if isinstance(row, dict) and row.get("diagram_id") != self.diagram.diagram_id:
+            if (
+                isinstance(row, dict)
+                and row.get("diagram_id") != self.diagram.diagram_id
+            ):
                 raise ValueError("Step belongs to another diagram")
             if row:
                 if input_shape is not None:
-                    self.repository.update_step(int(step_id), component_id=self._ensure_component_id(input_shape))
+                    self.repository.update_step(
+                        int(step_id),
+                        component_id=self._ensure_component_id(input_shape),
+                    )
                 return int(step_id)
             step_shape.db_step_id = None
 
         if input_shape is None:
             for shape in self.diagram.shapes:
-                if isinstance(shape, ComponentBox) and str(shape.properties.get("node_type", "")).strip().lower() == "root":
+                if (
+                    isinstance(shape, ComponentBox)
+                    and str(shape.properties.get("node_type", "")).strip().lower()
+                    == "root"
+                ):
                     input_shape = shape
                     break
 
         if input_shape is None:
-            raise ValueError("Step needs an input component (connect a component to the circle first)")
+            raise ValueError(
+                "Step needs an input component (connect a component to the circle first)"
+            )
 
         component_id = self._ensure_component_id(input_shape)
         step_order = self.repository.get_next_step_order(component_id)
@@ -117,17 +147,28 @@ class ProjectPersistence:
         step_shape.db_step_id = step_id
         return step_id
 
-    def _resolve_input_shape_for_step(self, step_shape: ActionCircle) -> Optional[ComponentBox]:
+    def _resolve_input_shape_for_step(
+        self, step_shape: ActionCircle
+    ) -> Optional[ComponentBox]:
         """Find the component feeding into a step, falling back to the root."""
         for conn in self.diagram.connections:
-            if conn.to_shape == step_shape and isinstance(conn.from_shape, ComponentBox):
+            if conn.to_shape == step_shape and isinstance(
+                conn.from_shape, ComponentBox
+            ):
                 return conn.from_shape
 
         for arrow in self.diagram.shapes:
-            if isinstance(arrow, ArrowShape) and arrow.to_shape == step_shape and isinstance(arrow.from_shape, ComponentBox):
+            if (
+                isinstance(arrow, ArrowShape)
+                and arrow.to_shape == step_shape
+                and isinstance(arrow.from_shape, ComponentBox)
+            ):
                 return arrow.from_shape
         for shape in self.diagram.shapes:
-            if isinstance(shape, ComponentBox) and str(shape.properties.get("node_type", "")).strip().lower() == "root":
+            if (
+                isinstance(shape, ComponentBox)
+                and str(shape.properties.get("node_type", "")).strip().lower() == "root"
+            ):
                 return shape
         return None
 
@@ -136,7 +177,10 @@ class ProjectPersistence:
         action_id = getattr(action_shape, "db_action_id", None)
         if action_id:
             row = self.repository.get_action(int(action_id))
-            if isinstance(row, dict) and row.get("diagram_id") != self.diagram.diagram_id:
+            if (
+                isinstance(row, dict)
+                and row.get("diagram_id") != self.diagram.diagram_id
+            ):
                 raise ValueError("Action belongs to another diagram")
             if row:
                 return int(action_id)
@@ -147,7 +191,12 @@ class ProjectPersistence:
         root_id = self._get_root_component_id()
         if root_id is None:
             raise ValueError("Add a root component before saving actions")
-        action_id = self.repository.create_action(name=action_name, description="", tool_id=None, diagram_id=self.diagram.diagram_id)
+        action_id = self.repository.create_action(
+            name=action_name,
+            description="",
+            tool_id=None,
+            diagram_id=self.diagram.diagram_id,
+        )
         action_shape.db_action_id = action_id
         if action_shape.name:
             action_shape.text = action_shape.name
@@ -160,7 +209,12 @@ class ProjectPersistence:
 
     def save(self):
         """Atomically persist one owned diagram and its complete editable graph."""
-        roots = [s for s in self.diagram.shapes if isinstance(s, ComponentBox) and str(s.properties.get("node_type", "")).lower() == "root"]
+        roots = [
+            s
+            for s in self.diagram.shapes
+            if isinstance(s, ComponentBox)
+            and str(s.properties.get("node_type", "")).lower() == "root"
+        ]
         if not self.diagram.shapes:
             if self.current_product_id:
                 # Explicit Save of an empty canvas removes only this owned project.
@@ -196,13 +250,20 @@ class ProjectPersistence:
         """Persist edited shape properties through the JSON repository."""
         if isinstance(shape, ComponentBox):
             # Older forms/projects may contain empty strings for optional IDs.
-            for field in ('color_id', 'material_id'):
+            for field in ("color_id", "material_id"):
                 value = shape.properties.get(field)
                 if isinstance(value, str) and not value.strip():
                     shape.properties[field] = None
             component_id = self._ensure_component_id(shape)
             updates = dict(shape.properties)
-            for internal_key in ("db_id", "root_component_id", "diagram_id", "_material_category_id", "_material_subcategory_id", "_material_type_id"):
+            for internal_key in (
+                "db_id",
+                "root_component_id",
+                "diagram_id",
+                "_material_category_id",
+                "_material_subcategory_id",
+                "_material_type_id",
+            ):
                 updates.pop(internal_key, None)
             self.repository.update_component(int(component_id), **updates)
             shape.properties["db_id"] = int(component_id)
@@ -211,7 +272,8 @@ class ProjectPersistence:
         if isinstance(shape, ActionCircle):
             step_id = self._ensure_step_id(shape)
             self.repository.update_step(
-                int(step_id), title=str(shape.text or "").strip(),
+                int(step_id),
+                title=str(shape.text or "").strip(),
                 description=str(shape.step_description or "").strip(),
                 image_path=str(shape.image_path or "").strip(),
             )
@@ -225,9 +287,10 @@ class ProjectPersistence:
                 # already carry an ID and must not create another tool.
                 shape.tool_id = self.repository.create_tool(str(shape.tools))
             self.repository.update_action(
-                int(action_id), name=str(shape.name or shape.text or "").strip(),
+                int(action_id),
+                name=str(shape.name or shape.text or "").strip(),
                 description=str(shape.description or "").strip(),
-                tool_id=shape.tool_id or None, image_path=str(shape.image_path or "").strip(),
+                tool_id=shape.tool_id or None,
+                image_path=str(shape.image_path or "").strip(),
             )
             shape.db_action_id = int(action_id)
-

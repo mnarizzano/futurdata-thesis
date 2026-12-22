@@ -1,5 +1,5 @@
 def get_styles() -> str:
-    return r'''
+    return r"""
 /* Intrinsic sizing must allow flex/grid children and long tokens to wrap. */
 .app *{min-width:0;overflow-wrap:anywhere;word-break:normal}
 .tool-chip,.grade-badge,.destination{max-width:100%;white-space:normal}
@@ -56,4 +56,4 @@ def get_styles() -> str:
 .part-no-image{display:grid;place-items:center;color:#59616b;cursor:default}
 .part-card .part-body{display:flex;flex-direction:column;flex:1}
 .part-card .grade-row{margin-top:auto;padding-top:14px}
-'''
+"""

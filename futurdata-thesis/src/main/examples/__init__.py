@@ -1,0 +1,1 @@
+"""Illustrative domain examples, independent of the canvas."""

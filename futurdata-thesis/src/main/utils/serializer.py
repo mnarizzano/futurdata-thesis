@@ -1,21 +1,21 @@
-from datetime import datetime
 import json
+from datetime import datetime
 from pathlib import Path
 
 
 class DiagramSerializer:
     """
-    A utility catalog class containing static methods to manage disk persistence 
+    A utility catalog class containing static methods to manage disk persistence
     and document translation workflows for Diagram data models.
 
-    Handles file I/O tracking, robust safety layout validation, and bidirectional 
+    Handles file I/O tracking, robust safety layout validation, and bidirectional
     JSON parsing protocols using standard dictionary bindings.
     """
 
     @staticmethod
     def save_to_file(diagram, file_path: str) -> bool:
         """
-        Serializes a diagram instance into a formatted JSON document on disk 
+        Serializes a diagram instance into a formatted JSON document on disk
         and resets its application modified flags.
 
         Args:
@@ -31,7 +31,7 @@ class DiagramSerializer:
             parent_dir = Path(file_path).parent
             if str(parent_dir) and str(parent_dir) != ".":
                 parent_dir.mkdir(parents=True, exist_ok=True)
-            with open(file_path, 'w', encoding='utf-8') as f:
+            with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
             diagram.metadata["modified"] = data["metadata"]["modified"]
             diagram.file_path = file_path
@@ -43,7 +43,7 @@ class DiagramSerializer:
     @staticmethod
     def load_from_file(file_path: str):
         """
-        Reads a saved JSON configuration file from disk, verifies its structure 
+        Reads a saved JSON configuration file from disk, verifies its structure
         and instantiates a fresh tracking Diagram model mapping its contents.
 
         Args:
@@ -54,7 +54,8 @@ class DiagramSerializer:
         """
         try:
             from ..models.diagram import Diagram
-            with open(file_path, 'r', encoding='utf-8') as f:
+
+            with open(file_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
             if not DiagramSerializer.validate_structure(data):
                 raise ValueError("Invalid diagram file structure")
@@ -72,7 +73,7 @@ class DiagramSerializer:
     @staticmethod
     def validate_structure(data: dict) -> bool:
         """
-        Validates whether a raw dictionary payload contains the required root keys 
+        Validates whether a raw dictionary payload contains the required root keys
         and structural data types expected for schema integration.
 
         Args:
@@ -96,7 +97,7 @@ class DiagramSerializer:
     @staticmethod
     def export_to_json(diagram, file_path: str, pretty: bool = True) -> bool:
         """
-        A wrapper convenience operation that delegates diagram export requests 
+        A wrapper convenience operation that delegates diagram export requests
         directly over to the standard save file routine pipeline.
 
         Args:

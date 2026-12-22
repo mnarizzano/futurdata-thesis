@@ -32,7 +32,9 @@ def _plain(value: Any) -> Any:
 def _mapping(value: Any) -> dict[str, Any]:
     result = _plain(value)
     if not isinstance(result, dict):
-        raise TypeError(f"Expected an object/dictionary, received {type(value).__name__}.")
+        raise TypeError(
+            f"Expected an object/dictionary, received {type(value).__name__}."
+        )
     return result
 
 
@@ -44,8 +46,6 @@ def _as_list(value: Any) -> list[Any]:
     if isinstance(value, (tuple, set)):
         return list(value)
     return [value]
-
-
 
 
 def _image_reference(value: Any) -> str | None:
@@ -69,6 +69,7 @@ def _image_reference(value: Any) -> str | None:
                 return str(candidate).strip() or None
     return str(plain).strip() or None
 
+
 def _labels(value: Any) -> list[str]:
     values: list[str] = []
     for item in _as_list(value):
@@ -85,7 +86,11 @@ def _labels(value: Any) -> list[str]:
 
 def _material_text(name, details):
     parts = [str(name)] if name else []
-    parts.extend(f"{k.replace('_name', '').replace('_', ' ').title()}: {v}" for k,v in (details or {}).items() if v is not None and str(v).strip())
+    parts.extend(
+        f"{k.replace('_name', '').replace('_', ' ').title()}: {v}"
+        for k, v in (details or {}).items()
+        if v is not None and str(v).strip()
+    )
     return "; ".join(parts) or None
 
 
@@ -111,13 +116,28 @@ class Component:
             return None
         data = _mapping(value)
         known = {
-            "node_id", "id", "name", "weight", "weight_unit", "measured_weight",
-            "actual_weight", "material", "color", "quality", "grading", "destination",
-            "image", "image_path", "kept_whole", "contained_leaf_count",
+            "node_id",
+            "id",
+            "name",
+            "weight",
+            "weight_unit",
+            "measured_weight",
+            "actual_weight",
+            "material",
+            "color",
+            "quality",
+            "grading",
+            "destination",
+            "image",
+            "image_path",
+            "kept_whole",
+            "contained_leaf_count",
         }
         return cls(
             node_id=data.get("node_id", data.get("id")),
-            name=str(data.get("name") or data.get("label") or "Unnamed component").strip(),
+            name=str(
+                data.get("name") or data.get("label") or "Unnamed component"
+            ).strip(),
             weight=data.get("weight"),
             weight_unit=data.get("weight_unit"),
             measured_weight=data.get("measured_weight", data.get("actual_weight")),
@@ -164,7 +184,17 @@ class Action:
     @classmethod
     def from_any(cls, value: Any) -> "Action":
         data = _mapping(value)
-        known = {"node_id", "id", "text", "name", "tools", "image", "image_path", "safety", "safety_notices"}
+        known = {
+            "node_id",
+            "id",
+            "text",
+            "name",
+            "tools",
+            "image",
+            "image_path",
+            "safety",
+            "safety_notices",
+        }
         return cls(
             node_id=data.get("node_id", data.get("id")),
             text=str(data.get("text") or data.get("name") or "").strip(),
@@ -192,25 +222,55 @@ class Step:
     @classmethod
     def from_any(cls, value: Any) -> "Step":
         data = _mapping(value)
-        source_keys = ("source", "source_component", "input", "input_component", "parent_component")
-        source_value = next((data.get(key) for key in source_keys if data.get(key) is not None), None)
+        source_keys = (
+            "source",
+            "source_component",
+            "input",
+            "input_component",
+            "parent_component",
+        )
+        source_value = next(
+            (data.get(key) for key in source_keys if data.get(key) is not None), None
+        )
         known = {
-            "index", "operation", "name", *source_keys, "actions", "outputs", "continues_as",
-            "tools_required", "tools", "safety", "safety_notices", "image", "image_path",
+            "index",
+            "operation",
+            "name",
+            *source_keys,
+            "actions",
+            "outputs",
+            "continues_as",
+            "tools_required",
+            "tools",
+            "safety",
+            "safety_notices",
+            "image",
+            "image_path",
         }
         return cls(
             index=int(data.get("index", 0)),
-            operation=str(data.get("operation") or data.get("name") or "Unnamed operation").strip(),
+            operation=str(
+                data.get("operation") or data.get("name") or "Unnamed operation"
+            ).strip(),
             source=Component.from_any(source_value),
             source_explicit=source_value is not None,
-            actions=[Action.from_any(item) for item in _as_list(data.get("actions")) if item is not None],
+            actions=[
+                Action.from_any(item)
+                for item in _as_list(data.get("actions"))
+                if item is not None
+            ],
             outputs=[
                 component
                 for item in _as_list(data.get("outputs"))
                 if item is not None
                 and (component := Component.from_any(item)) is not None
             ],
-            continues_as=[component for item in _as_list(data.get("continues_as")) if item is not None and (component := Component.from_any(item)) is not None],
+            continues_as=[
+                component
+                for item in _as_list(data.get("continues_as"))
+                if item is not None
+                and (component := Component.from_any(item)) is not None
+            ],
             tools_required=_labels(data.get("tools_required", data.get("tools"))),
             safety_notices=_labels(data.get("safety_notices", data.get("safety"))),
             image=_image_reference(data.get("image") or data.get("image_path")),
@@ -221,7 +281,10 @@ class Step:
     def all_tools(self) -> list[str]:
         result: list[str] = []
         seen: set[str] = set()
-        for tool in [*self.tools_required, *(tool for action in self.actions for tool in action.tools)]:
+        for tool in [
+            *self.tools_required,
+            *(tool for action in self.actions for tool in action.tools),
+        ]:
             key = tool.casefold()
             if key not in seen:
                 seen.add(key)
@@ -232,7 +295,10 @@ class Step:
     def all_safety_notices(self) -> list[str]:
         result: list[str] = []
         seen: set[str] = set()
-        for notice in [*self.safety_notices, *(item for action in self.actions for item in action.safety_notices)]:
+        for notice in [
+            *self.safety_notices,
+            *(item for action in self.actions for item in action.safety_notices),
+        ]:
             key = notice.casefold()
             if key not in seen:
                 seen.add(key)
@@ -255,7 +321,9 @@ class WarningItem:
             rule=str(data.get("rule", "unknown")),
             severity=str(data.get("severity", "warning")),
             message=str(data.get("message", "")),
-            node_ids=[item for item in _as_list(data.get("node_ids")) if item is not None],
+            node_ids=[
+                item for item in _as_list(data.get("node_ids")) if item is not None
+            ],
             location=str(data.get("location", "")),
         )
 
@@ -285,9 +353,19 @@ class WizardDocument:
             schema_version=str(data.get("schema_version", "unknown")),
             product=product,
             depth_mode=str(depth.get("mode", data.get("depth_mode", "full"))),
-            keep_whole_ids=list(depth.get("keep_whole_ids", data.get("keep_whole_ids", [])) or []),
-            steps=[Step.from_any(item) for item in _as_list(data.get("steps")) if item is not None],
-            warnings=[WarningItem.from_any(item) for item in _as_list(data.get("warnings")) if item is not None],
+            keep_whole_ids=list(
+                depth.get("keep_whole_ids", data.get("keep_whole_ids", [])) or []
+            ),
+            steps=[
+                Step.from_any(item)
+                for item in _as_list(data.get("steps"))
+                if item is not None
+            ],
+            warnings=[
+                WarningItem.from_any(item)
+                for item in _as_list(data.get("warnings"))
+                if item is not None
+            ],
             bill_of_materials=[
                 component
                 for item in _as_list(data.get("bill_of_materials"))
@@ -305,7 +383,8 @@ class WizardDocument:
         max_action_groups: int | None = None,
     ) -> list[Step]:
         selected = [
-            step for step in self.steps
+            step
+            for step in self.steps
             if (start_step is None or step.index >= start_step)
             and (end_step is None or step.index <= end_step)
         ]
