@@ -2,8 +2,14 @@
 
 from tkinter import ttk
 
-_EVENTS = ("<MouseWheel>", "<Shift-MouseWheel>", "<Button-4>", "<Button-5>",
-           "<Shift-Button-4>", "<Shift-Button-5>")
+_EVENTS = (
+    "<MouseWheel>",
+    "<Shift-MouseWheel>",
+    "<Button-4>",
+    "<Button-5>",
+    "<Shift-Button-4>",
+    "<Shift-Button-5>",
+)
 
 
 def create_combobox(parent, **options):
@@ -23,9 +29,13 @@ def create_combobox(parent, **options):
                     "<Button-5>": f"{path} yview scroll 3 units; break",
                 }
                 for event in _EVENTS:
-                    script = scripts.get(event, scripts.get(event.replace("Shift-", ""), "break"))
+                    script = scripts.get(
+                        event, scripts.get(event.replace("Shift-", ""), "break")
+                    )
                     widget.tk.call("bind", path, event, script)
-            pending.extend(widget.tk.splitlist(widget.tk.call("winfo", "children", path)))
+            pending.extend(
+                widget.tk.splitlist(widget.tk.call("winfo", "children", path))
+            )
 
     widget.configure(postcommand=protect_dropdown)
     return widget

@@ -65,7 +65,6 @@ from .models import (
     UnparsableModelError,
 )
 
-
 # Source `type` values that denote an EDGE rather than a node. Everything else
 # is treated as a node (with its type mapped via NodeType, UNKNOWN as fallback).
 _ARROW_TYPE = "arrow"
@@ -74,10 +73,22 @@ _ARROW_TYPE = "arrow"
 # explicitly so that any *other* source field is routed into `extra` rather than
 # silently lost (FR 11.0 / NFR 2.0 extensibility).
 _KNOWN_NODE_FIELDS = {
-    "id", "type", "text", "name", "component_name", "step_description",
-    "x", "y", "weight", "weight_unit",
-    "material_id", "material", "color_id", "color",
-    "image_path", "tools",
+    "id",
+    "type",
+    "text",
+    "name",
+    "component_name",
+    "step_description",
+    "x",
+    "y",
+    "weight",
+    "weight_unit",
+    "material_id",
+    "material",
+    "color_id",
+    "color",
+    "image_path",
+    "tools",
 }
 
 
@@ -126,19 +137,45 @@ def normalize(raw: dict[str, Any], source_path: str | None = None) -> Disassembl
     # Resolve only explicit portable catalog definitions; local numeric IDs have
     # no universal meaning and must never be printed as material/color names.
     import copy
+
     raw = copy.deepcopy(raw)
-    catalogs = raw.get("catalogs", raw.get("repository", {}).get("catalogs", raw.get("repository", {})))
+    catalogs = raw.get(
+        "catalogs", raw.get("repository", {}).get("catalogs", raw.get("repository", {}))
+    )
     for item in raw.get("shapes", []) if isinstance(raw.get("shapes"), list) else []:
         if not isinstance(item, dict):
             continue
-        for label, field, collection in (("material", "material_id", "materials"), ("color", "color_id", "colors")):
-            record = next((r for r in catalogs.get(collection, []) if str(r.get("id")) == str(item.get(field))), None)
+        for label, field, collection in (
+            ("material", "material_id", "materials"),
+            ("color", "color_id", "colors"),
+        ):
+            record = next(
+                (
+                    r
+                    for r in catalogs.get(collection, [])
+                    if str(r.get("id")) == str(item.get(field))
+                ),
+                None,
+            )
             if item.get(field) is not None and not record and not item.get(label):
-                warnings.warn(f"Unresolved {field}={item[field]}; portable catalog definition missing", RuntimeWarning)
+                warnings.warn(
+                    f"Unresolved {field}={item[field]}; portable catalog definition missing",
+                    RuntimeWarning,
+                )
             if record:
                 item[label] = record.get("name")
                 if label == "material":
-                    item["material_details"] = {k:record.get(k) for k in ("category_name", "subcategory_name", "type_name", "scientific_name", "technical_name", "surface")}
+                    item["material_details"] = {
+                        k: record.get(k)
+                        for k in (
+                            "category_name",
+                            "subcategory_name",
+                            "type_name",
+                            "scientific_name",
+                            "technical_name",
+                            "surface",
+                        )
+                    }
     shapes = raw.get("shapes")
     if shapes is None:
         raise UnparsableModelError("Model is missing the required 'shapes' key.")
@@ -201,8 +238,7 @@ def normalize(raw: dict[str, Any], source_path: str | None = None) -> Disassembl
     for i, conn in enumerate(connections):
         if not isinstance(conn, dict):
             raise UnparsableModelError(
-                f"connections[{i}] must be a JSON object, "
-                f"got {type(conn).__name__}."
+                f"connections[{i}] must be a JSON object, got {type(conn).__name__}."
             )
         src = conn.get("from_shape_id", conn.get("from_id"))
         dst = conn.get("to_shape_id", conn.get("to_id"))
@@ -211,10 +247,12 @@ def normalize(raw: dict[str, Any], source_path: str | None = None) -> Disassembl
                 f"connections[{i}] is missing an endpoint; expected either "
                 "'from_shape_id'/'to_shape_id' or 'from_id'/'to_id'."
             )
-    edges = tuple(dict.fromkeys(
-        [_edge_from_connection(c) for c in connections]
-        + [_edge_from_arrow(a) for a in arrow_shapes]
-    ))
+    edges = tuple(
+        dict.fromkeys(
+            [_edge_from_connection(c) for c in connections]
+            + [_edge_from_arrow(a) for a in arrow_shapes]
+        )
+    )
 
     # --- 4. precompute adjacency --------------------------------------------
     out_acc: dict[int, list[int]] = {}
@@ -257,6 +295,7 @@ def normalize_file(path: str) -> DisassemblyGraph:
 # INTERNAL HELPERS  (one small, testable function per concern)
 # =============================================================================
 
+
 def _build_node(shape: dict[str, Any]) -> GraphNode:
     """
     Map one raw node shape onto a canonical GraphNode.
@@ -288,10 +327,16 @@ def _build_node(shape: dict[str, Any]) -> GraphNode:
     #    files, so it is the safe primary, falling back to text/name.
     #  - other nodes (component/diamond): the name lives in text/name.
     if node_type is NodeType.ACTION:
-        text = (shape.get("step_description") or shape.get("text")
-                or shape.get("name") or "")
+        text = (
+            shape.get("step_description")
+            or shape.get("text")
+            or shape.get("name")
+            or ""
+        )
     else:
-        text = shape.get("text") or shape.get("name") or shape.get("component_name") or ""
+        text = (
+            shape.get("text") or shape.get("name") or shape.get("component_name") or ""
+        )
 
     weight = shape.get("weight")
     weight_str = None if weight is None or weight == "" else str(weight)
@@ -367,3 +412,10 @@ def _first_present(shape: dict[str, Any], keys: tuple[str, ...]) -> str | None:
         if val not in (None, ""):
             return str(val)
     return None
+
+
+def normalize_separation_tree(source):
+    """Compatibility entry point for the canonical export snapshot normalizer."""
+    from ...exporters.preparation import normalize_separation_tree as normalize
+
+    return normalize(source)

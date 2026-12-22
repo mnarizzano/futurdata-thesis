@@ -19,11 +19,11 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-#Characters that can change meaning in inline Markdown text. Escaping the
-#conservative set: emphasis (* _), links ([ ]), headers (#), code (`),
-#escapes themselves (\), and HTML openers (<). Over-escaping harms
-#readability of the raw .md, so we don't escape every ASCII symbol — only
-#those with a rendering effect where we actually emit text.
+# Characters that can change meaning in inline Markdown text. Escaping the
+# conservative set: emphasis (* _), links ([ ]), headers (#), code (`),
+# escapes themselves (\), and HTML openers (<). Over-escaping harms
+# readability of the raw .md, so we don't escape every ASCII symbol — only
+# those with a rendering effect where we actually emit text.
 _INLINE_SPECIALS = re.compile(r"([\\`*_\[\]<#])")
 
 
@@ -40,8 +40,13 @@ def escape_md(text: Optional[str]) -> str:
         return ""
     # HTML break opportunities are supported by Markdown renderers; link targets
     # are generated separately and remain byte-for-byte intact.
-    text = re.sub(r"\S{33,}", lambda match: "<wbr>".join(
-        match.group()[i:i + 32] for i in range(0, len(match.group()), 32)), text)
+    text = re.sub(
+        r"\S{33,}",
+        lambda match: "<wbr>".join(
+            match.group()[i : i + 32] for i in range(0, len(match.group()), 32)
+        ),
+        text,
+    )
     escaped = _INLINE_SPECIALS.sub(r"\\\1", text).replace(r"\<wbr>", "<wbr>")
     return re.sub(r"\s*\n\s*", " ", escaped)
 

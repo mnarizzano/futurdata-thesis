@@ -1,21 +1,20 @@
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import filedialog, messagebox, ttk
 from typing import Optional
 
 from ..utils.feedback import FeedbackType
-
 from .canvas_view import DiagramCanvas
-from .properties_panel import PropertiesPanel
 from .navigator import Navigator
+from .properties_panel import PropertiesPanel
 
 
 class MainWindow:
     """
     The main application window for the Disassembly Flow Diagram Builder.
 
-    This class serves as the View orchestrating the layout, menu system, 
-    toolbars, interactive canvas, properties panel, status bar, and keyboard 
-    shortcuts. It visualizes the program's UI and delegates user interactions 
+    This class serves as the View orchestrating the layout, menu system,
+    toolbars, interactive canvas, properties panel, status bar, and keyboard
+    shortcuts. It visualizes the program's UI and delegates user interactions
     to the assigned controller.
     """
 
@@ -54,39 +53,86 @@ class MainWindow:
 
         file_menu = tk.Menu(menubar, tearoff=0)
         menubar.add_cascade(label="File", menu=file_menu)
-        file_menu.add_command(label="New", accelerator="Ctrl+N", command=self.controller.new_diagram)
+        file_menu.add_command(
+            label="New", accelerator="Ctrl+N", command=self.controller.new_diagram
+        )
         file_menu.add_separator()
-        file_menu.add_command(label="Save", accelerator="Ctrl+S", command=self.controller.save_diagram)
+        file_menu.add_command(
+            label="Save", accelerator="Ctrl+S", command=self.controller.save_diagram
+        )
         file_menu.add_separator()
-        file_menu.add_command(label="Export Project ZIP...", command=self.controller.export_diagram_enhanced)
+        file_menu.add_command(
+            label="Export Project ZIP...",
+            command=self.controller.export_diagram_enhanced,
+        )
         export_menu = tk.Menu(file_menu, tearoff=0)
         file_menu.add_cascade(label="Export Document", menu=export_menu)
-        export_menu.add_command(label="PowerPoint (.pptx)...", command=lambda: self.controller.export_document("pptx"))
-        export_menu.add_command(label="Word (.docx)...", command=lambda: self.controller.export_document("docx"))
-        export_menu.add_command(label="Markdown (.md)...", command=lambda: self.controller.export_document("md"))
-        export_menu.add_command(label="Text (.txt)...", command=lambda: self.controller.export_document("txt"))
-        export_menu.add_command(label="HTML/Web (.html)...", command=lambda: self.controller.export_document("html"))
-        file_menu.add_command(label="Load Project...", command=self.controller.import_diagram_enhanced)
+        export_menu.add_command(
+            label="PowerPoint (.pptx)...",
+            command=lambda: self.controller.export_document("pptx"),
+        )
+        export_menu.add_command(
+            label="Word (.docx)...",
+            command=lambda: self.controller.export_document("docx"),
+        )
+        export_menu.add_command(
+            label="Markdown (.md)...",
+            command=lambda: self.controller.export_document("md"),
+        )
+        export_menu.add_command(
+            label="Text (.txt)...",
+            command=lambda: self.controller.export_document("txt"),
+        )
+        export_menu.add_command(
+            label="HTML/Web (.html)...",
+            command=lambda: self.controller.export_document("html"),
+        )
+        file_menu.add_command(
+            label="Import Project...", command=self.controller.import_diagram_enhanced
+        )
         file_menu.add_separator()
         file_menu.add_command(label="Exit", command=self.on_exit)
 
         edit_menu = tk.Menu(menubar, tearoff=0)
         menubar.add_cascade(label="Edit", menu=edit_menu)
-        edit_menu.add_command(label="Undo", accelerator="Ctrl+Z", command=self.controller.undo)
-        edit_menu.add_command(label="Redo", accelerator="Ctrl+Y", command=self.controller.redo)
+        edit_menu.add_command(
+            label="Undo", accelerator="Ctrl+Z", command=self.controller.undo
+        )
+        edit_menu.add_command(
+            label="Redo", accelerator="Ctrl+Y", command=self.controller.redo
+        )
         edit_menu.add_separator()
-        edit_menu.add_command(label="Delete", accelerator="Del", command=self.controller.delete_selected)
-        edit_menu.add_command(label="Select All", accelerator="Ctrl+A", command=self.controller.select_all)
+        edit_menu.add_command(
+            label="Delete", accelerator="Del", command=self.controller.delete_selected
+        )
+        edit_menu.add_command(
+            label="Select All", accelerator="Ctrl+A", command=self.controller.select_all
+        )
         edit_menu.add_separator()
-        edit_menu.add_command(label="Add Color...", command=self.controller.show_add_color_dialog)
-        edit_menu.add_command(label="Add Material...", command=self.controller.show_add_material_dialog)
-        edit_menu.add_command(label="Add Tool...", command=self.controller.show_add_tool_dialog)
+        edit_menu.add_command(
+            label="Add Color...", command=self.controller.show_add_color_dialog
+        )
+        edit_menu.add_command(
+            label="Add Material...", command=self.controller.show_add_material_dialog
+        )
+        edit_menu.add_command(
+            label="Add Tool...", command=self.controller.show_add_tool_dialog
+        )
         edit_menu.add_separator()
-        edit_menu.add_command(label="Manage Colors...", command=self.controller.show_manage_colors_dialog)
-        edit_menu.add_command(label="Manage Materials...", command=self.controller.show_manage_materials_dialog)
-        edit_menu.add_command(label="Manage Tools...", command=self.controller.show_manage_tools_dialog)
+        edit_menu.add_command(
+            label="Manage Colors...", command=self.controller.show_manage_colors_dialog
+        )
+        edit_menu.add_command(
+            label="Manage Materials...",
+            command=self.controller.show_manage_materials_dialog,
+        )
+        edit_menu.add_command(
+            label="Manage Tools...", command=self.controller.show_manage_tools_dialog
+        )
         edit_menu.add_separator()
-        edit_menu.add_command(label="Clear Canvas", command=self.controller.clear_canvas)
+        edit_menu.add_command(
+            label="Clear Canvas", command=self.controller.clear_canvas
+        )
 
         help_menu = tk.Menu(menubar, tearoff=0)
         menubar.add_cascade(label="Help", menu=help_menu)
@@ -102,43 +148,70 @@ class MainWindow:
         toolbar = ttk.Frame(self.root, relief="raised", padding=5)
         toolbar.pack(side="top", fill="x")
 
-        ttk.Button(toolbar, text="New", width=8, command=self.controller.new_diagram).pack(side="left", padx=2)
-        ttk.Button(toolbar, text="ZIP Export", width=10, command=self.controller.export_diagram_enhanced).pack(side="left", padx=2)
-        ttk.Button(toolbar, text="PPTX Export", width=10, command=self.controller.export_presentation).pack(side="left", padx=2)
+        ttk.Button(
+            toolbar, text="New", width=8, command=self.controller.new_diagram
+        ).pack(side="left", padx=2)
+        ttk.Button(
+            toolbar,
+            text="ZIP Export",
+            width=10,
+            command=self.controller.export_diagram_enhanced,
+        ).pack(side="left", padx=2)
+        ttk.Button(
+            toolbar,
+            text="PPTX Export",
+            width=10,
+            command=self.controller.export_presentation,
+        ).pack(side="left", padx=2)
 
         ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=5)
 
-        self.undo_button = ttk.Button(toolbar, text="Undo", width=8, command=self.controller.undo)
+        self.undo_button = ttk.Button(
+            toolbar, text="Undo", width=8, command=self.controller.undo
+        )
         self.undo_button.pack(side="left", padx=2)
-        self.redo_button = ttk.Button(toolbar, text="Redo", width=8, command=self.controller.redo)
+        self.redo_button = ttk.Button(
+            toolbar, text="Redo", width=8, command=self.controller.redo
+        )
         self.redo_button.pack(side="left", padx=2)
 
         ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=5)
 
-        ttk.Button(toolbar, text="Delete", width=8, command=self.controller.delete_selected).pack(side="left", padx=2)
+        ttk.Button(
+            toolbar, text="Delete", width=8, command=self.controller.delete_selected
+        ).pack(side="left", padx=2)
 
         ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=5)
 
-        ttk.Button(toolbar, text="Clear", width=8, command=self.controller.clear_canvas).pack(side="left", padx=2)
+        ttk.Button(
+            toolbar, text="Clear", width=8, command=self.controller.clear_canvas
+        ).pack(side="left", padx=2)
 
         ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=5)
 
         self.snap_btn = tk.Button(
             toolbar,
-            text = "Snap to Grid: = ON",
-            width = 18,
-            font = ("Arial", 9),
-            bg = "#e0e0e0",
-            relief = tk.SUNKEN,
-            command = self.controller.toggle_snap_mode
+            text="Snap to Grid: = ON",
+            width=18,
+            font=("Arial", 9),
+            bg="#e0e0e0",
+            relief=tk.SUNKEN,
+            command=self.controller.toggle_snap_mode,
         )
 
         self.snap_btn.pack(side="left", padx=2)
-        for label, command in (("Zoom +", self.controller.zoom_in), ("Zoom -", self.controller.zoom_out), ("100%", self.controller.reset_zoom)):
-            ttk.Button(toolbar, text=label, width=7, command=command).pack(side="left", padx=2)
+        for label, command in (
+            ("Zoom +", self.controller.zoom_in),
+            ("Zoom -", self.controller.zoom_out),
+            ("100%", self.controller.reset_zoom),
+        ):
+            ttk.Button(toolbar, text=label, width=7, command=command).pack(
+                side="left", padx=2
+            )
         controls = list(toolbar.winfo_children())
         for widget in controls:
             widget.pack_forget()
+
         def wrap_toolbar(event):
             row, column, used = 0, 0, 0
             row_height = max(w.winfo_reqheight() for w in controls) + 4
@@ -150,8 +223,8 @@ class MainWindow:
                 column += 1
                 used += width
             toolbar.configure(height=(row + 1) * row_height + 10)
-        toolbar.bind("<Configure>", wrap_toolbar)
 
+        toolbar.bind("<Configure>", wrap_toolbar)
 
     def _create_main_area(self):
         """
@@ -176,16 +249,48 @@ class MainWindow:
         self.paned_window.add(sidebar, weight=0)
 
         ttk.Label(palette_frame, text="Click to add:").pack(anchor="w", pady=(0, 10))
-        ttk.Button(palette_frame, text="▭ Root Component", command=lambda: self.controller.add_shape("component_root")).pack(fill="x", pady=2)
-        ttk.Button(palette_frame, text="▭ Leaf Component", command=lambda: self.controller.add_shape("component_leaf")).pack(fill="x", pady=2)
-        ttk.Button(palette_frame, text="▭ Composite Comp.", command=lambda: self.controller.add_shape("component_composite")).pack(fill="x", pady=2)
-        ttk.Button(palette_frame, text="○ Step", command=lambda: self.controller.add_shape("action")).pack(fill="x", pady=2)
-        ttk.Button(palette_frame, text="◇ Action", command=lambda: self.controller.add_shape("diamond")).pack(fill="x", pady=2)
-        ttk.Button(palette_frame, text="→ Arrow", command=lambda: self.controller.add_shape("arrow")).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="▭ Root Component",
+            command=lambda: self.controller.add_shape("component_root"),
+        ).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="▭ Leaf Component",
+            command=lambda: self.controller.add_shape("component_leaf"),
+        ).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="▭ Composite Comp.",
+            command=lambda: self.controller.add_shape("component_composite"),
+        ).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="○ Step",
+            command=lambda: self.controller.add_shape("action"),
+        ).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="◇ Action",
+            command=lambda: self.controller.add_shape("diamond"),
+        ).pack(fill="x", pady=2)
+        ttk.Button(
+            palette_frame,
+            text="→ Arrow",
+            command=lambda: self.controller.add_shape("arrow"),
+        ).pack(fill="x", pady=2)
 
         canvas_frame = ttk.Frame(self.paned_window, width=200)
 
-        h_scroll = ttk.Scrollbar(canvas_frame, orient="horizontal", command=lambda *args: self.canvas_view_scroll_x if hasattr(self, 'canvas_view_scroll_x') else None)
+        h_scroll = ttk.Scrollbar(
+            canvas_frame,
+            orient="horizontal",
+            command=lambda *args: (
+                self.canvas_view_scroll_x
+                if hasattr(self, "canvas_view_scroll_x")
+                else None
+            ),
+        )
         h_scroll.pack(side="bottom", fill="x")
 
         v_scroll = ttk.Scrollbar(canvas_frame, orient="vertical")
@@ -221,9 +326,13 @@ class MainWindow:
         self.status_bar.pack(side="bottom", fill="x")
         self.status_icon = ttk.Label(self.status_bar, padding=(5, 2))
         self.status_icon.pack(side="left")
-        self.shape_count_label = ttk.Label(self.status_bar, text="Shapes: 0", padding=(5, 2))
+        self.shape_count_label = ttk.Label(
+            self.status_bar, text="Shapes: 0", padding=(5, 2)
+        )
         self.shape_count_label.pack(side="right")
-        self.status_label = ttk.Label(self.status_bar, text="Ready", padding=(0, 2), anchor="w")
+        self.status_label = ttk.Label(
+            self.status_bar, text="Ready", padding=(0, 2), anchor="w"
+        )
         self.status_label.pack(side="left", fill="x", expand=True)
         self.set_status("Ready")
 
@@ -234,41 +343,49 @@ class MainWindow:
         Handles key triggers (Ctrl+S, Ctrl+Z, etc.), map navigation hotkeys, zoom
         and ensures interception protocols for OS close event requests.
         """
-        self.root.bind('<Control-n>', lambda e: self.controller.new_diagram())
-        self.root.bind('<Control-s>', lambda e: self.controller.save_diagram())
-        self.root.bind('<Control-Shift-S>', lambda e: self.controller.save_diagram_as())
-        self.root.bind('<Control-z>', lambda e: self.controller.undo())
-        self.root.bind('<Control-y>', lambda e: self.controller.redo())
-        self.root.bind('<Delete>', lambda e: self.controller.delete_selected())
-        self.root.bind('<Control-plus>', lambda e: self.controller.zoom_in())
-        self.root.bind('<Control-minus>', lambda e: self.controller.zoom_out())
-        self.root.bind('<Control-0>', lambda e: self.controller.reset_zoom())
-        self.root.bind('<Escape>', lambda e: self.controller.on_escape(e))
+        self.root.bind("<Control-n>", lambda e: self.controller.new_diagram())
+        self.root.bind("<Control-s>", lambda e: self.controller.save_diagram())
+        self.root.bind("<Control-Shift-S>", lambda e: self.controller.save_diagram_as())
+        self.root.bind("<Control-z>", lambda e: self.controller.undo())
+        self.root.bind("<Control-y>", lambda e: self.controller.redo())
+        self.root.bind("<Delete>", lambda e: self.controller.delete_selected())
+        self.root.bind("<Control-plus>", lambda e: self.controller.zoom_in())
+        self.root.bind("<Control-minus>", lambda e: self.controller.zoom_out())
+        self.root.bind("<Control-0>", lambda e: self.controller.reset_zoom())
+        self.root.bind("<Escape>", lambda e: self.controller.on_escape(e))
         self.root.protocol("WM_DELETE_WINDOW", self.on_exit)
-        
+
         # Bind Ctrl+A only to canvas (not globally) so text widgets can handle it
-        self.canvas.bind('<Control-a>', lambda e: self.controller.select_all())
-        
+        self.canvas.bind("<Control-a>", lambda e: self.controller.select_all())
+
         # Explicitly bind Ctrl+A for Entry and Text widgets to select all text
         # Bind for both tk.Entry and ttk.Entry (class names: Entry and TEntry)
         self.root.bind_class("Entry", "<Control-a>", self._select_all_text)
         self.root.bind_class("TEntry", "<Control-a>", self._select_all_text)
         self.root.bind_class("Text", "<Control-a>", self._select_all_text)
-        
+
         # Also bind for Combobox entry field
         self.root.bind_class("TCombobox", "<Control-a>", self._select_all_text)
 
         # Clear any default selection when widgets receive focus.
-        self.root.bind_class("Entry", "<FocusIn>", self._clear_default_selection, add="+")
-        self.root.bind_class("TEntry", "<FocusIn>", self._clear_default_selection, add="+")
-        self.root.bind_class("Text", "<FocusIn>", self._clear_default_selection, add="+")
-        self.root.bind_class("TCombobox", "<FocusIn>", self._clear_default_selection, add="+")
-    
+        self.root.bind_class(
+            "Entry", "<FocusIn>", self._clear_default_selection, add="+"
+        )
+        self.root.bind_class(
+            "TEntry", "<FocusIn>", self._clear_default_selection, add="+"
+        )
+        self.root.bind_class(
+            "Text", "<FocusIn>", self._clear_default_selection, add="+"
+        )
+        self.root.bind_class(
+            "TCombobox", "<FocusIn>", self._clear_default_selection, add="+"
+        )
+
     def _select_all_text(self, event):
         """
         Event handler that intercepts Ctrl+A inside input fields to select text.
 
-        Prevents triggering the global diagram 'Select All' function when the user 
+        Prevents triggering the global diagram 'Select All' function when the user
         is actively editing a text-based properties widget.
 
         Args:
@@ -341,18 +458,20 @@ class MainWindow:
         """
         Triggers a state refresh sequence on the properties panel.
 
-        Forces synchronization updates on custom form values following a JSON repository 
+        Forces synchronization updates on custom form values following a JSON repository
         transaction or manual properties injection.
         """
         self.properties_panel.refresh()
+
         # Existing controller callbacks also update any open catalog dialogs.
         def refresh_dialogs(parent):
             for child in parent.winfo_children():
                 if isinstance(child, tk.Toplevel):
-                    refresh = getattr(child, 'refresh_catalogs', None)
+                    refresh = getattr(child, "refresh_catalogs", None)
                     if refresh is not None:
                         refresh()
                     refresh_dialogs(child)
+
         refresh_dialogs(self.root)
 
     def show_about(self):
@@ -365,14 +484,14 @@ class MainWindow:
             "Version 1.0\n\n"
             "A visual tool for creating disassembly workflows\n"
             "for product documentation and analysis.\n\n"
-            "Created as part of a thesis project."
+            "Created as part of a thesis project.",
         )
 
     def on_exit(self):
         """
         Intercepts closure attempts to evaluate outstanding file operations.
 
-        Ensures that unsaved layout data is checked before letting the user 
+        Ensures that unsaved layout data is checked before letting the user
         terminate the execution loop runtime.
         """
         if self.controller.check_unsaved_changes():
@@ -385,13 +504,17 @@ class MainWindow:
         Returns:
             Optional[str]: 'save' to confirm, 'discard' to ignore or 'cancel' to halt termination.
         """
-        result = messagebox.askyesnocancel("Unsaved Changes", "You have unsaved changes. Do you want to save them?", parent=self.root)
+        result = messagebox.askyesnocancel(
+            "Unsaved Changes",
+            "You have unsaved changes. Do you want to save them?",
+            parent=self.root,
+        )
         if result is True:
-            return 'save'
+            return "save"
         elif result is False:
-            return 'discard'
+            return "discard"
         else:
-            return 'cancel'
+            return "cancel"
 
     def ask_file_path(self, save=True, file_types=None) -> Optional[str]:
         """
@@ -407,8 +530,14 @@ class MainWindow:
         if file_types is None:
             file_types = [("JSON files", "*.json"), ("All files", "*.*")]
         if save:
-            default_ext = ".zip" if any("*.zip" in pattern for _, pattern in file_types) else ".json"
-            return filedialog.asksaveasfilename(defaultextension=default_ext, filetypes=file_types)
+            default_ext = (
+                ".zip"
+                if any("*.zip" in pattern for _, pattern in file_types)
+                else ".json"
+            )
+            return filedialog.asksaveasfilename(
+                defaultextension=default_ext, filetypes=file_types
+            )
         return filedialog.askopenfilename(filetypes=file_types)
 
     def show_error(self, title: str, message: str):
@@ -430,12 +559,16 @@ class MainWindow:
             message (str): Core notice text description details.
         """
         self.set_status(f"Info: {message}", FeedbackType.INFO)
-    
+
     def update_snap_button(self, snap_enabled: bool):
         if snap_enabled:
-            self.snap_btn.config(text="Snap to Grid: ON", relief=tk.SUNKEN, bg="#e0e0e0")
+            self.snap_btn.config(
+                text="Snap to Grid: ON", relief=tk.SUNKEN, bg="#e0e0e0"
+            )
         else:
-            self.snap_btn.config(text="Snap to Grid: OFF", relief=tk.RAISED, bg="#f0f0f0")
+            self.snap_btn.config(
+                text="Snap to Grid: OFF", relief=tk.RAISED, bg="#f0f0f0"
+            )
 
     def show_shape_context_menu(self, event, edit, duplicate, delete):
         menu = tk.Menu(self.root, tearoff=0)
@@ -456,12 +589,21 @@ class MainWindow:
             from .manage_colors_dialog import ManageColorsDialog
             from .manage_materials_dialog import ManageMaterialsDialog
             from .manage_tools_dialog import ManageToolsDialog
-            dialogs = {'color': ManageColorsDialog, 'material': ManageMaterialsDialog,
-                       'tool': ManageToolsDialog}
+
+            dialogs = {
+                "color": ManageColorsDialog,
+                "material": ManageMaterialsDialog,
+                "tool": ManageToolsDialog,
+            }
             dialogs[kind](self.root, controller)
             return None
         from .add_color_dialog import AddColorDialog
         from .add_material_dialog import AddMaterialDialog
         from .add_tool_dialog import AddToolDialog
-        dialogs = {'color': AddColorDialog, 'material': AddMaterialDialog, 'tool': AddToolDialog}
+
+        dialogs = {
+            "color": AddColorDialog,
+            "material": AddMaterialDialog,
+            "tool": AddToolDialog,
+        }
         return dialogs[kind](self.root, controller).result

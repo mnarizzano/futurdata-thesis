@@ -1,2 +1,3 @@
-from .json_repository import JsonRepository, DuplicateValueError, get_repository
+from .json_repository import DuplicateValueError, JsonRepository, get_repository
+
 __all__ = ["JsonRepository", "DuplicateValueError", "get_repository"]

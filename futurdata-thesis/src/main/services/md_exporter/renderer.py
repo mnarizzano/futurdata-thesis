@@ -33,24 +33,21 @@ drawn to the risk.
 from __future__ import annotations
 
 import re
-from ...utils.material_display import material_text
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Optional
 
 from ...loader_se.disassembly_loader import Component, Guide, Severity, Step
-
-from . import md_utils as md
+from ...utils.material_display import material_text
 from ...utils.text_layout import normalize_export_titles
+from . import md_utils as md
 
-if TYPE_CHECKING:  #Imported for type hints only and avoids a circular import
+if TYPE_CHECKING:  # Imported for type hints only and avoids a circular import
     from .exporter import ExportOptions
 
 
-#Danger keywords that flag a safety-relevant action (case-insensitive).
-#English only: input models are English-only going forward.
-_SAFETY_RE = re.compile(
-    r"\b(WARNING|CAUTION|DANGER)\b", re.IGNORECASE
-)
+# Danger keywords that flag a safety-relevant action (case-insensitive).
+# English only: input models are English-only going forward.
+_SAFETY_RE = re.compile(r"\b(WARNING|CAUTION|DANGER)\b", re.IGNORECASE)
 
 # Icon per warning severity — icons sort the eye faster than words, and the
 # textual severity is still printed for grep-ability.
@@ -82,6 +79,7 @@ class PageInfo:
 # =============================================================================
 # ENTRY POINT
 # =============================================================================
+
 
 def render_document(
     guide: Guide,
@@ -119,8 +117,8 @@ def render_document(
         for step in page_steps:
             lines += _render_step(step, options, targets=targets, step_links=step_links)
     elif page.page_number == 1:
-        #Empty guide (best-effort on a malformed model, FR 2.3): say so
-        #explicitly, an empty document would look like an export bug.
+        # Empty guide (best-effort on a malformed model, FR 2.3): say so
+        # explicitly, an empty document would look like an export bug.
         lines += [
             "> **No disassembly steps could be generated from this model.**",
             "> See the validation warnings above for the reason.",
@@ -128,19 +126,18 @@ def render_document(
         ]
 
     lines += _render_navigation(page)
-    #Drop a possible trailing blank line, then close with exactly one newline.
+    # Drop a possible trailing blank line, then close with exactly one newline.
     while lines and lines[-1] == "":
         lines.pop()
     return "\n".join(lines) + "\n"
 
 
 # =============================================================================
-# SECTIONS 
+# SECTIONS
 # =============================================================================
 
-def _render_header(
-    guide: Guide, options: "ExportOptions", page: PageInfo
-) -> list[str]:
+
+def _render_header(guide: Guide, options: "ExportOptions", page: PageInfo) -> list[str]:
     """Title; on page 1 also the product card (weight, image — FR 4.0/4.1)."""
     title = f"Disassembly Guide — {md.escape_md(guide.product.name)}"
     if page.page_count > 1:
@@ -153,9 +150,13 @@ def _render_header(
     product = guide.product
     facts: list[str] = []
     if product.weight is not None:
-        facts.append(f"**Total weight:** {md.format_weight(product.weight, product.weight_unit)}")
+        facts.append(
+            f"**Total weight:** {md.format_weight(product.weight, product.weight_unit)}"
+        )
     if product.material:
-        facts.append(f"**Material:** {md.escape_md(material_text(product.material, product.material_details))}")
+        facts.append(
+            f"**Material:** {md.escape_md(material_text(product.material, product.material_details))}"
+        )
     if guide.depth is not None:
         facts.append(f"**Disassembly depth:** `{guide.depth.mode.value}`")
     facts.append(f"**Steps:** {len(guide.steps)}")
@@ -208,12 +209,14 @@ def _render_bom(guide: Guide) -> list[str]:
         name = md.escape_cell(c.name)
         if c.kept_whole:
             name += " 📦"
-        rows.append([
-            name,
-            md.format_weight(c.weight, c.weight_unit),
-            md.escape_cell(material_text(c.material, c.material_details)) or "—",
-            md.escape_cell(c.color) or "—",
-        ])
+        rows.append(
+            [
+                name,
+                md.format_weight(c.weight, c.weight_unit),
+                md.escape_cell(material_text(c.material, c.material_details)) or "—",
+                md.escape_cell(c.color) or "—",
+            ]
+        )
     lines += md.table(["Component", "Weight", "Material", "Color"], rows)
     if any(c.kept_whole for c in guide.bill_of_materials):
         lines += ["", "📦 = assembly kept whole (not disassembled further)"]
@@ -233,7 +236,11 @@ def _render_toc(page_steps: tuple[Step, ...]) -> list[str]:
 
 
 def _render_step(
-    step: Step, options: "ExportOptions", link_prefix: str = "", targets=None, step_links=None
+    step: Step,
+    options: "ExportOptions",
+    link_prefix: str = "",
+    targets=None,
+    step_links=None,
 ) -> list[str]:
     """
     One disassembly operation (= one diamond, FR 10.0) as one grouped section:
@@ -251,7 +258,11 @@ def _render_step(
     if options.include_images and step.input.image_path:
         lines += [md.image(step.input.name, step.input.image_path), ""]
     if options.include_images and step.image_path:
-        lines += ["Operation illustration", md.image(step.operation, step.image_path), ""]
+        lines += [
+            "Operation illustration",
+            md.image(step.operation, step.image_path),
+            "",
+        ]
 
     if step.tools_required:
         tools = ", ".join(md.escape_md(t) for t in step.tools_required)
@@ -296,7 +307,9 @@ def _render_part_line(part: Component) -> str:
     if part.weight is not None:
         details.append(md.format_weight(part.weight, part.weight_unit))
     if part.material:
-        details.append(md.escape_md(material_text(part.material, part.material_details)))
+        details.append(
+            md.escape_md(material_text(part.material, part.material_details))
+        )
     if part.color:
         details.append(md.escape_md(part.color))
     if details:
@@ -304,7 +317,8 @@ def _render_part_line(part: Component) -> str:
     if part.kept_whole:
         contained = (
             f" — contains {part.contained_leaf_count} parts"
-            if part.contained_leaf_count is not None else ""
+            if part.contained_leaf_count is not None
+            else ""
         )
         bits.append(f"📦 *kept whole{contained}*")
     return " ".join(bits)

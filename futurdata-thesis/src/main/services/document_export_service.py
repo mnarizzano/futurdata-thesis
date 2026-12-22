@@ -1,14 +1,16 @@
 """Unified exports for the active diagram: PPTX, DOCX, Markdown, TXT and HTML."""
 
 from __future__ import annotations
+
 import json
 import shutil
 import tempfile
 from pathlib import Path
-from ..utils.material_display import material_text
-from ..utils.image_handler import get_image_handler
-from ..utils.text_layout import normalize_export_titles
+
 from ..loader_se.disassembly_loader import build_guide, write_json
+from ..utils.image_handler import get_image_handler
+from ..utils.material_display import material_text
+from ..utils.text_layout import normalize_export_titles
 
 
 class DocumentExportService:
@@ -20,10 +22,18 @@ class DocumentExportService:
         "html": ("HTML/Web", ".html"),
     }
 
-    def __init__(self, diagram_exporter):
+    def __init__(self, diagram_exporter=None):
         self.diagram_exporter = diagram_exporter
 
-    def export(self, diagram, output_path: str, format_id: str) -> str:
+    def export(self, diagram, output_path: str, format_id: str, **options) -> str:
+        from ..domain import SeparationTree
+
+        if isinstance(diagram, SeparationTree):
+            from ..exporters.document import TreeDocumentExportService
+
+            return TreeDocumentExportService().export(
+                diagram, output_path, format_id, **options
+            )
         fmt = format_id.lower()
         if fmt not in self.FORMATS:
             raise ValueError(f"Unsupported export format: {fmt}")
@@ -39,8 +49,13 @@ class DocumentExportService:
         with tempfile.TemporaryDirectory(prefix=f"ariadne_{fmt}_") as td:
             root = Path(td)
             from .image_staging import stage_images
-            stage_images(snapshot, root, get_image_handler(),
-                         Path(diagram.file_path).parent if diagram.file_path else None)
+
+            stage_images(
+                snapshot,
+                root,
+                get_image_handler(),
+                Path(diagram.file_path).parent if diagram.file_path else None,
+            )
             source = root / "diagram.json"
             source.write_text(
                 json.dumps(snapshot, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -62,7 +77,7 @@ class DocumentExportService:
 
                 TXTExporter().export(str(ir), str(dest))
             elif fmt == "md":
-                from .md_exporter.exporter import MDExporter, ExportOptions
+                from .md_exporter.exporter import ExportOptions, MDExporter
 
                 MDExporter().export(guide, str(dest), ExportOptions())
             elif fmt == "docx":
@@ -72,6 +87,7 @@ class DocumentExportService:
     @staticmethod
     def _stage_images(snapshot, root):
         from .image_staging import stage_images
+
         stage_images(snapshot, root, get_image_handler())
 
     @staticmethod
@@ -128,7 +144,9 @@ class DocumentExportService:
                     if item.weight is not None
                     else "—"
                 )
-                cells[2].text = material_text(item.material, item.material_details) or "Unknown"
+                cells[2].text = (
+                    material_text(item.material, item.material_details) or "Unknown"
+                )
                 cells[3].text = str(item.color or "—")
         for step in guide.steps:
             doc.add_heading(f"Step {step.index}: {step.operation}", 1)
@@ -150,12 +168,17 @@ class DocumentExportService:
                 doc.add_paragraph(
                     "Continue with: " + ", ".join(x.name for x in step.continues_as)
                 )
+        from docx.enum.table import WD_ROW_HEIGHT_RULE
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
-        from docx.enum.table import WD_ROW_HEIGHT_RULE
+
         # Permit breaking Latin words/URLs without inserting data characters.
         paragraphs = list(doc.paragraphs)
-        usable_width = doc.sections[0].page_width - doc.sections[0].left_margin - doc.sections[0].right_margin
+        usable_width = (
+            doc.sections[0].page_width
+            - doc.sections[0].left_margin
+            - doc.sections[0].right_margin
+        )
         for table in doc.tables:
             table.autofit = False
             width = int(usable_width / len(table.columns))
@@ -167,7 +190,7 @@ class DocumentExportService:
                     cell.width = width
                     paragraphs.extend(cell.paragraphs)
         for paragraph in paragraphs:
-            wrap = OxmlElement('w:wordWrap')
-            wrap.set(qn('w:val'), '0')
+            wrap = OxmlElement("w:wordWrap")
+            wrap.set(qn("w:val"), "0")
             paragraph._p.get_or_add_pPr().append(wrap)
         doc.save(str(dest))

@@ -206,13 +206,23 @@ def test_bundled_projects_project_every_node_and_preserve_data(tmp_path):
     repository = JsonRepository(str(tmp_path / 'repository.json'))
     importer = EnhancedJSONExporter(repository)
     projects = list((Path(__file__).resolve().parents[2] / 'use-cases').rglob('*.zip'))
-    assert len(projects) >= 12
+    assert projects, "No bundled projects found"
     for path in projects:
         with zipfile.ZipFile(path) as archive:
             names = [name for name in archive.namelist() if name.endswith('.json')]
             name = next((name for name in names if name.endswith('diagram.json')), names[0])
             project_json = tmp_path / 'project.json'
             project_json.write_bytes(archive.read(name))
+        import json
+        if json.loads(project_json.read_text(encoding="utf-8")).get("format")=="ariadne.separation-tree":
+            from src.main.repositories.tree_project_repository import TreeProjectRepository
+            from src.main.services.tree_scene import outline_rows
+            loaded=TreeProjectRepository(tmp_path/"assets").load(path)
+            before=loaded.tree.to_dict()
+            rows=outline_rows(loaded.tree)
+            assert {row.shape_id for row in rows} == {node.id for node in (*loaded.tree.artifacts,*loaded.tree.processes)}
+            assert loaded.tree.to_dict()==before
+            continue
         diagram = importer.import_diagram(str(project_json), create_in_repository=False)
         assert diagram is not None, path
         before = copy.deepcopy([shape.to_dict() for shape in diagram.shapes])

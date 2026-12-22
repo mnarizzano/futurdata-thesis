@@ -1,39 +1,74 @@
-from ..utils.feedback import FeedbackType
-from typing import Tuple
-import os
-
-from ..models import Diagram, ActionCircle, DiamondStep, ComponentBox, ArrowShape, Connection
 import copy
+import os
+from typing import Tuple
 from uuid import uuid4
-from ..repositories import get_repository, DuplicateValueError
-from ..services import ProjectArchiveService
-from .catalog_controller import CatalogController
-from .navigator import topology_snapshot, build_outline
-from ..utils import (
-    CommandHistory, AddShapeCommand, RemoveShapeCommand, MoveShapeCommand,
-    AddConnectionCommand, EditShapePropertiesCommand, MultiCommand, snap_to_grid,
-    find_alignment_guides, DiagramSerializer
+
+from ..models import (
+    ActionCircle,
+    ArrowShape,
+    ComponentBox,
+    Connection,
+    Diagram,
+    DiamondStep,
 )
-from ..utils.json_exporter import EnhancedJSONExporter
+from ..repositories import DuplicateValueError, get_repository
+from ..services import ProjectArchiveService
 from ..services.document_export_service import DocumentExportService
 from ..services.project_persistence import ProjectPersistence
 from ..services.workflow_validation import connection_error
+from ..utils import (
+    AddConnectionCommand,
+    AddShapeCommand,
+    CommandHistory,
+    DiagramSerializer,
+    EditShapePropertiesCommand,
+    MoveShapeCommand,
+    MultiCommand,
+    RemoveShapeCommand,
+    find_alignment_guides,
+    snap_to_grid,
+)
+from ..utils.feedback import FeedbackType
 from ..utils.image_handler import get_image_handler
+from ..utils.json_exporter import EnhancedJSONExporter
+from .catalog_controller import CatalogController
+from .navigator import build_outline, topology_snapshot
 
 
 class AppController:
-
-    def __init__(self, repository=None, catalog=None, json_exporter=None,
-                 archive_service=None, document_export_service=None, persistence_factory=ProjectPersistence, image_handler=None):
+    def __init__(
+        self,
+        repository=None,
+        catalog=None,
+        json_exporter=None,
+        archive_service=None,
+        document_export_service=None,
+        persistence_factory=ProjectPersistence,
+        image_handler=None,
+    ):
         """Initialize controller state, models and helper services."""
         self.diagram = Diagram()
         self.command_history = CommandHistory()
         self.view = None
         self.repository = repository if repository is not None else get_repository()
-        self.catalog = catalog if catalog is not None else CatalogController(self.repository)
-        self.json_exporter = json_exporter if json_exporter is not None else EnhancedJSONExporter(self.repository)
-        self.archive_service = archive_service if archive_service is not None else ProjectArchiveService(self.json_exporter)
-        self.document_export_service = document_export_service if document_export_service is not None else DocumentExportService(self.json_exporter)
+        self.catalog = (
+            catalog if catalog is not None else CatalogController(self.repository)
+        )
+        self.json_exporter = (
+            json_exporter
+            if json_exporter is not None
+            else EnhancedJSONExporter(self.repository)
+        )
+        self.archive_service = (
+            archive_service
+            if archive_service is not None
+            else ProjectArchiveService(self.json_exporter)
+        )
+        self.document_export_service = (
+            document_export_service
+            if document_export_service is not None
+            else DocumentExportService(self.json_exporter)
+        )
         self.image_handler = image_handler
         self.persistence_factory = persistence_factory
         self.current_product_id = None  # Track currently loaded product
@@ -44,7 +79,7 @@ class AppController:
         self.connect_mode = False
         self.arrow_mode = False
         self.connecting_from = None
-        self.auto_save_timer = None  
+        self.auto_save_timer = None
 
     def set_view(self, view):
         """Attach the view and wire up canvas event bindings."""
@@ -65,15 +100,22 @@ class AppController:
         canvas.bind("<Button-4>", self.on_mouse_wheel)
         canvas.bind("<Button-5>", self.on_mouse_wheel)
         canvas.bind("<Shift-MouseWheel>", self.on_shift_mouse_wheel)
-        for sequence in ("<Control-MouseWheel>", "<Control-Button-4>", "<Control-Button-5>"):
+        for sequence in (
+            "<Control-MouseWheel>",
+            "<Control-Button-4>",
+            "<Control-Button-5>",
+        ):
             canvas.bind(sequence, self.on_zoom_wheel)
 
     def on_zoom_wheel(self, event):
-        direction = 1 if getattr(event, 'num', None) == 4 or getattr(event, 'delta', 0) > 0 else -1
-        self.view.canvas._apply_zoom(1.1 ** direction, event.x, event.y)
+        direction = (
+            1
+            if getattr(event, "num", None) == 4 or getattr(event, "delta", 0) > 0
+            else -1
+        )
+        self.view.canvas._apply_zoom(1.1**direction, event.x, event.y)
         self.view.set_status(f"Zoom: {self.view.canvas.zoom_factor:.0%}")
         return "break"
-
 
     def on_mouse_wheel(self, event):
         """Scroll the canvas vertically with the mouse wheel."""
@@ -132,7 +174,9 @@ class AppController:
             self.dragging = True
             self.drag_start = (x, y)
             self.drag_shapes = list(self.diagram.selected_shapes)
-            self.drag_initial_positions = {shape: (shape.x, shape.y) for shape in self.drag_shapes}
+            self.drag_initial_positions = {
+                shape: (shape.x, shape.y) for shape in self.drag_shapes
+            }
         else:
             if not multi_select:
                 self.diagram.clear_selection()
@@ -177,7 +221,7 @@ class AppController:
         if len(self.drag_shapes) == 1:
             guides = find_alignment_guides(
                 self.drag_shapes[0],
-                [s for s in self.diagram.shapes if s not in self.drag_shapes]
+                [s for s in self.diagram.shapes if s not in self.drag_shapes],
             )
             self.view.canvas.draw_alignment_guides(guides)
 
@@ -203,7 +247,11 @@ class AppController:
                 # before committing the final translation through normal commands.
                 for shape in self.drag_shapes:
                     shape.x, shape.y = self.drag_initial_positions[shape]
-                command = moves[0] if len(moves) == 1 else MultiCommand(moves, "Move selected shapes")
+                command = (
+                    moves[0]
+                    if len(moves) == 1
+                    else MultiCommand(moves, "Move selected shapes")
+                )
                 self.command_history.execute(command)
 
         self.dragging = False
@@ -229,8 +277,11 @@ class AppController:
 
     def _show_context_menu(self, event, shape):
         self.view.show_shape_context_menu(
-            event, lambda: self._edit_shape_properties(shape),
-            lambda: self._duplicate_shape(shape), lambda: self._delete_shape(shape))
+            event,
+            lambda: self._edit_shape_properties(shape),
+            lambda: self._duplicate_shape(shape),
+            lambda: self._delete_shape(shape),
+        )
 
     def _handle_arrow_connection_click(self, shape):
         """Pick source then target shape to create an arrow in arrow mode."""
@@ -242,7 +293,9 @@ class AppController:
             self.connecting_from = shape
             # Draw initial preview line from shape center (draw AFTER update_view)
             self.view.canvas.preview_connection_from(shape)
-            self.view.set_status(f"Arrow started from {self._shape_display_name(shape)}. Click target shape or press Delete to remove.")
+            self.view.set_status(
+                f"Arrow started from {self._shape_display_name(shape)}. Click target shape or press Delete to remove."
+            )
         else:
             self._clear_preview_line()
             if self.connecting_from != shape:
@@ -259,7 +312,9 @@ class AppController:
         """Pick source then target shape to create a connection in connect mode."""
         if self.connecting_from is None:
             self.connecting_from = shape
-            self.view.set_status(f"Connection started from {self._shape_display_name(shape)}. Click target shape or press ESC to cancel.")
+            self.view.set_status(
+                f"Connection started from {self._shape_display_name(shape)}. Click target shape or press ESC to cancel."
+            )
         else:
             self._clear_preview_line()
             if self.connecting_from != shape:
@@ -306,13 +361,13 @@ class AppController:
         return True
 
     def _ensure_component_id(self, shape):
-        return self._storage_operation('_ensure_component_id', shape)
+        return self._storage_operation("_ensure_component_id", shape)
 
     def _ensure_step_id(self, shape, input_shape=None):
-        return self._storage_operation('_ensure_step_id', shape, input_shape)
+        return self._storage_operation("_ensure_step_id", shape, input_shape)
 
     def _ensure_action_id(self, shape):
-        return self._storage_operation('_ensure_action_id', shape)
+        return self._storage_operation("_ensure_action_id", shape)
 
     def _edit_shape_properties(self, shape):
         """Select a shape so its properties show in the panel."""
@@ -320,23 +375,30 @@ class AppController:
         self._update_view()
 
     def _allow_new_root(self):
-        if any(isinstance(shape, ComponentBox) and
-               str(shape.properties.get('node_type', '')).strip().lower() == 'root'
-               for shape in self.diagram.shapes):
+        if any(
+            isinstance(shape, ComponentBox)
+            and str(shape.properties.get("node_type", "")).strip().lower() == "root"
+            for shape in self.diagram.shapes
+        ):
             self.view.show_error(
                 "Root component already exists",
                 "This diagram already has a Root Component. Only one root is allowed.\n\n"
-                "Add a Leaf or Composite Component, or create a new diagram for another root.")
+                "Add a Leaf or Composite Component, or create a new diagram for another root.",
+            )
             return False
         return True
 
     def _duplicate_shape(self, shape):
         """Create a copy of a shape offset from the original."""
-        if (isinstance(shape, ComponentBox) and
-                str(shape.properties.get('node_type', '')).strip().lower() == 'root' and
-                not self._allow_new_root()):
+        if (
+            isinstance(shape, ComponentBox)
+            and str(shape.properties.get("node_type", "")).strip().lower() == "root"
+            and not self._allow_new_root()
+        ):
             return
-        new_shape = self._create_shape_instance(shape.shape_type, shape.x + 50, shape.y + 50)
+        new_shape = self._create_shape_instance(
+            shape.shape_type, shape.x + 50, shape.y + 50
+        )
         new_shape.text = shape.text
 
         if isinstance(shape, ActionCircle):
@@ -353,40 +415,57 @@ class AppController:
         command = AddShapeCommand(self.diagram, new_shape)
         self.command_history.execute(command)
         self._update_view()
-        self.view.set_status(f"Duplicated {self._shape_display_name(shape)}", FeedbackType.SUCCESS)
+        self.view.set_status(
+            f"Duplicated {self._shape_display_name(shape)}", FeedbackType.SUCCESS
+        )
 
     def _delete_shape(self, shape):
         """Delete a shape, removing any arrows/connections attached to it."""
-        commands = [RemoveShapeCommand(self.diagram, arrow)
-                    for arrow in self._get_attached_arrows(shape)]
+        commands = [
+            RemoveShapeCommand(self.diagram, arrow)
+            for arrow in self._get_attached_arrows(shape)
+        ]
         commands.append(RemoveShapeCommand(self.diagram, shape))
         if len(commands) == 1:
             self.command_history.execute(commands[0])
         else:
-            self.command_history.execute(MultiCommand(commands, f"Remove {self._shape_display_name(shape)}"))
+            self.command_history.execute(
+                MultiCommand(commands, f"Remove {self._shape_display_name(shape)}")
+            )
         self._update_view()
-        self.view.set_status(f"Deleted {self._shape_display_name(shape)}", FeedbackType.SUCCESS)
+        self.view.set_status(
+            f"Deleted {self._shape_display_name(shape)}", FeedbackType.SUCCESS
+        )
 
     def _get_attached_arrows(self, shape) -> list:
         """Return the arrow shapes whose endpoints reference the given shape."""
         if isinstance(shape, ArrowShape):
             return []
-        return [s for s in self.diagram.shapes
-                if isinstance(s, ArrowShape) and (s.from_shape == shape or s.to_shape == shape)]
+        return [
+            s
+            for s in self.diagram.shapes
+            if isinstance(s, ArrowShape)
+            and (s.from_shape == shape or s.to_shape == shape)
+        ]
 
     def _start_connection_from(self, shape):
         """Enter connect mode starting from the given shape."""
         self.connect_mode = True
         self.connecting_from = shape
-        self.view.set_status(f"Connection started from {self._shape_display_name(shape)}. Click target shape.")
+        self.view.set_status(
+            f"Connection started from {self._shape_display_name(shape)}. Click target shape."
+        )
 
     @staticmethod
     def _shape_display_name(shape):
         """Translate internal model types into the palette's user-facing terms."""
         if isinstance(shape, ComponentBox):
             subtype = str(shape.properties.get("node_type", "")).lower()
-            return {"root": "Root Component", "leaf": "Leaf Component",
-                    "intermediate": "Composite Component"}.get(subtype, "Component")
+            return {
+                "root": "Root Component",
+                "leaf": "Leaf Component",
+                "intermediate": "Composite Component",
+            }.get(subtype, "Component")
         if isinstance(shape, ActionCircle):
             return "Step"
         if isinstance(shape, DiamondStep):
@@ -417,7 +496,9 @@ class AppController:
             self.arrow_mode = True
             self.connecting_from = None
             self.view.canvas.config(cursor="")
-            self.view.set_status("⚡ ARROW MODE: Click source shape, then target shape (Press ESC to cancel)")
+            self.view.set_status(
+                "⚡ ARROW MODE: Click source shape, then target shape (Press ESC to cancel)"
+            )
             return
 
         self._reset_interaction()
@@ -426,14 +507,14 @@ class AppController:
 
         # Handle specialized component types
         if shape_type.startswith("component_"):
-            requested = shape_type.split('_')[1].lower()
+            requested = shape_type.split("_")[1].lower()
             node_type_map = {
                 "root": "Root",
                 "leaf": "Leaf",
                 "composite": "Intermediate",
             }
             node_type = node_type_map.get(requested, "Intermediate")
-            shape.properties['node_type'] = node_type
+            shape.properties["node_type"] = node_type
             if requested == "root":
                 shape.properties.setdefault("name", "Root Component")
                 shape.text = shape.properties.get("name") or "Root Component"
@@ -442,7 +523,9 @@ class AppController:
         self.command_history.execute(command)
         self.diagram.select_shape(shape, multi_select=False)
         self._update_view()
-        self.view.set_status(f"Added {self._shape_display_name(shape)}", FeedbackType.SUCCESS)
+        self.view.set_status(
+            f"Added {self._shape_display_name(shape)}", FeedbackType.SUCCESS
+        )
 
     def _get_next_shape_position(self, shape=None) -> Tuple[float, float]:
         """Ask the View for initial document coordinates; creation stays undoable."""
@@ -486,7 +569,9 @@ class AppController:
         if len(commands) == 1:
             self.command_history.execute(commands[0])
         else:
-            self.command_history.execute(MultiCommand(commands, "Remove selected shapes"))
+            self.command_history.execute(
+                MultiCommand(commands, "Remove selected shapes")
+            )
 
         self._update_view()
         self.view.set_status("Deleted selected shapes", FeedbackType.SUCCESS)
@@ -504,7 +589,9 @@ class AppController:
         self.connecting_from = None
 
         if self.connect_mode:
-            self.view.set_status("⚡ CONNECTION MODE ACTIVE: Click source shape, then target shape (Press C or ESC to exit)")
+            self.view.set_status(
+                "⚡ CONNECTION MODE ACTIVE: Click source shape, then target shape (Press C or ESC to exit)"
+            )
             self.view.canvas.config(cursor="")
         else:
             self.view.set_status("Connection mode disabled")
@@ -512,25 +599,49 @@ class AppController:
 
     def apply_properties(self, shape, old_properties, new_properties):
         """Apply model edits; only explicit Save persists project changes."""
-        structural = {'id', 'db_id', 'db_step_id', 'db_action_id', 'db_step_action_id',
-                      'db_action_order', 'node_type', 'root_component_id', 'diagram_id', 'parent_id'}
-        new_properties = {key: value for key, value in new_properties.items() if key not in structural}
+        structural = {
+            "id",
+            "db_id",
+            "db_step_id",
+            "db_action_id",
+            "db_step_action_id",
+            "db_action_order",
+            "node_type",
+            "root_component_id",
+            "diagram_id",
+            "parent_id",
+        }
+        new_properties = {
+            key: value for key, value in new_properties.items() if key not in structural
+        }
         old_properties = {
-            key: copy.deepcopy(shape.properties[key] if isinstance(shape, ComponentBox) and key in shape.properties
-                               else getattr(shape, key, None))
+            key: copy.deepcopy(
+                shape.properties[key]
+                if isinstance(shape, ComponentBox) and key in shape.properties
+                else getattr(shape, key, None)
+            )
             for key in new_properties
         }
-        new_properties = {key: value for key, value in new_properties.items()
-                          if old_properties[key] != value}
+        new_properties = {
+            key: value
+            for key, value in new_properties.items()
+            if old_properties[key] != value
+        }
         old_properties = {key: old_properties[key] for key in new_properties}
-        command = EditShapePropertiesCommand(shape, old_properties, new_properties, self.diagram)
+        command = EditShapePropertiesCommand(
+            shape, old_properties, new_properties, self.diagram
+        )
         try:
             if isinstance(shape, ComponentBox):
-                for field, getter in (("material_id", self.repository.get_material),
-                                      ("color_id", self.repository.get_color)):
+                for field, getter in (
+                    ("material_id", self.repository.get_material),
+                    ("color_id", self.repository.get_color),
+                ):
                     value = new_properties.get(field)
                     if value not in (None, "") and not getter(int(value)):
-                        raise ValueError(f"Unknown {field.replace('_id', '')} selection")
+                        raise ValueError(
+                            f"Unknown {field.replace('_id', '')} selection"
+                        )
                 weight = new_properties.get("weight")
                 if weight not in (None, ""):
                     float(weight)
@@ -540,47 +651,78 @@ class AppController:
         except (ValueError, TypeError) as exc:
             self.view.show_error("Cannot apply changes", str(exc))
             return False
-        source = new_properties.get('image_path')
-        if source and not str(source).replace('\\', '/').startswith('images/') and os.path.isfile(source):
-            handler = getattr(self, 'image_handler', None) or get_image_handler()
-            kind = 'component' if isinstance(shape, ComponentBox) else 'step' if isinstance(shape, ActionCircle) else 'action'
-            product = next((s.properties.get('name') or s.text for s in self.diagram.shapes
-                            if isinstance(s, ComponentBox) and str(s.properties.get('node_type', '')).lower() == 'root'), 'Product')
+        source = new_properties.get("image_path")
+        if (
+            source
+            and not str(source).replace("\\", "/").startswith("images/")
+            and os.path.isfile(source)
+        ):
+            handler = getattr(self, "image_handler", None) or get_image_handler()
+            kind = (
+                "component"
+                if isinstance(shape, ComponentBox)
+                else "step"
+                if isinstance(shape, ActionCircle)
+                else "action"
+            )
+            product = next(
+                (
+                    s.properties.get("name") or s.text
+                    for s in self.diagram.shapes
+                    if isinstance(s, ComponentBox)
+                    and str(s.properties.get("node_type", "")).lower() == "root"
+                ),
+                "Product",
+            )
             try:
-                stored = handler.upload_image(source, entity_type=kind, product_name=product)
+                stored = handler.upload_image(
+                    source, entity_type=kind, product_name=product
+                )
             except (OSError, ValueError) as exc:
-                self.view.show_error("Cannot apply changes", f"Failed to store the selected image: {exc}")
+                self.view.show_error(
+                    "Cannot apply changes", f"Failed to store the selected image: {exc}"
+                )
                 return False
             if not stored:
-                self.view.show_error("Cannot apply changes", "Failed to store the selected image.")
+                self.view.show_error(
+                    "Cannot apply changes", "Failed to store the selected image."
+                )
                 return False
             new_properties = dict(new_properties, image_path=stored)
-            command = EditShapePropertiesCommand(shape, old_properties, new_properties, self.diagram)
+            command = EditShapePropertiesCommand(
+                shape, old_properties, new_properties, self.diagram
+            )
         if new_properties:
             self.command_history.execute(command)
         self.diagram.select_shape(shape, multi_select=False)
         self._update_view()
-        self.view.set_status("Properties updated. Save to keep project changes.", FeedbackType.SUCCESS)
+        self.view.set_status(
+            "Properties updated. Save to keep project changes.", FeedbackType.SUCCESS
+        )
         return True
 
     def _storage_operation(self, method, *args):
-        factory = getattr(self, 'persistence_factory', ProjectPersistence)
-        storage = factory(self.repository, self.diagram, getattr(self, 'current_product_id', None))
+        factory = getattr(self, "persistence_factory", ProjectPersistence)
+        storage = factory(
+            self.repository, self.diagram, getattr(self, "current_product_id", None)
+        )
         result = getattr(storage, method)(*args)
         self.current_product_id = storage.current_product_id
         return result
 
     def _persist_diagram(self):
-        self._storage_operation('save')
+        self._storage_operation("save")
 
     def _persist_shape_properties(self, shape):
-        return self._storage_operation('_persist_shape_properties', shape)
+        return self._storage_operation("_persist_shape_properties", shape)
 
     def undo(self):
         """Undo the last command."""
         if self.command_history.undo():
             self._update_view()
-            self.view.set_status(f"Undone: {self.command_history.get_redo_description()}")
+            self.view.set_status(
+                f"Undone: {self.command_history.get_redo_description()}"
+            )
         else:
             self.view.set_status("Nothing to undo")
 
@@ -588,7 +730,9 @@ class AppController:
         """Redo the last undone command."""
         if self.command_history.redo():
             self._update_view()
-            self.view.set_status(f"Redone: {self.command_history.get_undo_description()}")
+            self.view.set_status(
+                f"Redone: {self.command_history.get_undo_description()}"
+            )
         else:
             self.view.set_status("Nothing to redo")
 
@@ -608,7 +752,7 @@ class AppController:
     def toggle_snap_mode(self):
         self.diagram.snap_to_grid = not self.diagram.snap_to_grid
 
-        if hasattr(self.view.canvas, 'snap_to_grid'):
+        if hasattr(self.view.canvas, "snap_to_grid"):
             self.view.canvas.snap_to_grid = self.diagram.snap_to_grid
 
         self.view.update_snap_button(snap_enabled=self.diagram.snap_to_grid)
@@ -617,28 +761,30 @@ class AppController:
             self.view.set_status("Snap to grid: on")
         else:
             self.view.set_status("Snap to grid: off")
-            
+
         self._update_view()
 
     def toggle_snap(self):
         """Toggle snap-to-grid for shape positioning."""
         self.diagram.snap_to_grid = not self.diagram.snap_to_grid
-        self.view.set_status(f"Snap to grid: {'on' if self.diagram.snap_to_grid else 'off'}")
+        self.view.set_status(
+            f"Snap to grid: {'on' if self.diagram.snap_to_grid else 'off'}"
+        )
 
     def zoom_in(self):
         """
         Event handler triggered by the 'Zoom In' action shortcut.
-        Instructs the view canvas component to perform the upscale algorithm 
+        Instructs the view canvas component to perform the upscale algorithm
         and updates the status bar message with the live zoom percentage.
         """
-        
+
         self.view.canvas.zoom_in()
         self.view.set_status(f"Zoom: {int(self.view.canvas.zoom_factor * 100)}%")
 
     def zoom_out(self):
         """
         Event handler triggered by the 'Zoom Out' action shortcut.
-        Instructs the view canvas component to perform the downscale algorithm 
+        Instructs the view canvas component to perform the downscale algorithm
         and updates the status bar message with the live zoom percentage.
         """
         self.view.canvas.zoom_out()
@@ -651,7 +797,6 @@ class AppController:
         """
         self.view.canvas.reset_zoom()
         self.view.set_status("Zoom: 100%")
-
 
     def new_diagram(self):
         """Create a new diagram. Existing JSON storage entries are preserved."""
@@ -671,15 +816,17 @@ class AppController:
         try:
             # Save to JSON storage
             self._persist_diagram()
-            
+
             # Get product name for status message
             product_name = "Diagram"
             if self.current_product_id:
                 product = self.repository.get_product(self.current_product_id)
                 if product:
-                    product_name = product.get('name', 'Diagram')
-            
-            self.view.set_status(f"💾 Saved to JSON storage: {product_name}", FeedbackType.SUCCESS)
+                    product_name = product.get("name", "Diagram")
+
+            self.view.set_status(
+                f"💾 Saved to JSON storage: {product_name}", FeedbackType.SUCCESS
+            )
             return True
         except Exception as e:
             self.view.show_error("Save Error", f"Failed to save to JSON storage: {e}")
@@ -697,7 +844,10 @@ class AppController:
         try:
             # Save to JSON file (legacy format)
             if DiagramSerializer.save_to_file(self.diagram, file_path):
-                self.view.set_status(f"💾 Saved JSON: {os.path.basename(file_path)} (Legacy format)", FeedbackType.SUCCESS)
+                self.view.set_status(
+                    f"💾 Saved JSON: {os.path.basename(file_path)} (Legacy format)",
+                    FeedbackType.SUCCESS,
+                )
                 return True
             else:
                 self.view.show_error("Error", "Failed to save file")
@@ -716,7 +866,9 @@ class AppController:
             self.view.set_status("Canvas is already empty")
             return
 
-        if not self.view.ask_confirmation("Clear Canvas", "Are you sure you want to clear the canvas?"):
+        if not self.view.ask_confirmation(
+            "Clear Canvas", "Are you sure you want to clear the canvas?"
+        ):
             return
 
         self.diagram.clear_selection()
@@ -737,9 +889,9 @@ class AppController:
 
         result = self.view.ask_save_changes()
 
-        if result == 'save':
+        if result == "save":
             return self.save_diagram()
-        elif result == 'discard':
+        elif result == "discard":
             return True
         else:
             self.view.set_status("Operation cancelled.", FeedbackType.INFO)
@@ -747,36 +899,41 @@ class AppController:
 
     def show_add_color_dialog(self):
         """Open the dialog for adding a new color."""
-        return self.view.show_catalog_dialog('color', self)
-
-   
+        return self.view.show_catalog_dialog("color", self)
 
     def show_manage_colors_dialog(self):
         """Open the dialog for managing colors."""
-        self.view.show_catalog_dialog('color', self, manage=True)
-
+        self.view.show_catalog_dialog("color", self, manage=True)
 
     def show_manage_materials_dialog(self):
         """Open the dialog for managing materials."""
-        self.view.show_catalog_dialog('material', self, manage=True)
+        self.view.show_catalog_dialog("material", self, manage=True)
 
     def show_add_catalog_dialog(self, kind):
-        return {'color': self.show_add_color_dialog,
-                'material': self.show_add_material_dialog,
-                'tool': self.show_add_tool_dialog}[kind]()
+        return {
+            "color": self.show_add_color_dialog,
+            "material": self.show_add_material_dialog,
+            "tool": self.show_add_tool_dialog,
+        }[kind]()
 
     def show_manage_tools_dialog(self):
-        self.view.show_catalog_dialog('tool', self, manage=True)
+        self.view.show_catalog_dialog("tool", self, manage=True)
 
     def delete_tool(self, tool_id):
         # Protect unsaved diagrams as well as references in repository records.
-        if any(isinstance(shape, DiamondStep) and shape.tool_id == tool_id
-               for shape in getattr(getattr(self, 'diagram', None), 'shapes', [])):
-            raise ValueError("The tool cannot be deleted because it is assigned to an action.")
+        if any(
+            isinstance(shape, DiamondStep) and shape.tool_id == tool_id
+            for shape in getattr(getattr(self, "diagram", None), "shapes", [])
+        ):
+            raise ValueError(
+                "The tool cannot be deleted because it is assigned to an action."
+            )
         try:
             success = self.repository.delete_tool(tool_id)
         except ValueError as exc:
-            raise ValueError("The tool cannot be deleted because it is assigned to an action.") from exc
+            raise ValueError(
+                "The tool cannot be deleted because it is assigned to an action."
+            ) from exc
         if success:
             self.view.refresh_properties_panel()
         if success:
@@ -790,60 +947,89 @@ class AppController:
             self.view.set_status(f"Added new color: {name}", FeedbackType.SUCCESS)
             return color_id
         except DuplicateValueError as exc:
-            raise ValueError("Color already exists or violates a JSON storage rule.") from exc
+            raise ValueError(
+                "Color already exists or violates a JSON storage rule."
+            ) from exc
 
     def delete_color(self, color_id: int) -> bool:
         """Deletes a color and refreshes the properties panel if needed."""
-        if any(isinstance(shape, ComponentBox) and shape.properties.get("color_id") == color_id
-               for shape in self.diagram.shapes):
-            raise ValueError("The color cannot be deleted because it is assigned to a component.")
+        if any(
+            isinstance(shape, ComponentBox)
+            and shape.properties.get("color_id") == color_id
+            for shape in self.diagram.shapes
+        ):
+            raise ValueError(
+                "The color cannot be deleted because it is assigned to a component."
+            )
         try:
             success = self.repository.delete_color(color_id)
             if success:
                 # If the property panel is open, we refresh it
-                if hasattr(self.view, 'refresh_properties_panel'):
+                if hasattr(self.view, "refresh_properties_panel"):
                     self.view.refresh_properties_panel()
             if success:
-                self.view.set_status("Color deleted successfully.", FeedbackType.SUCCESS)
+                self.view.set_status(
+                    "Color deleted successfully.", FeedbackType.SUCCESS
+                )
             return success
         except ValueError:
-            raise ValueError("The color cannot be deleted because it is already assigned to a component.")
+            raise ValueError(
+                "The color cannot be deleted because it is already assigned to a component."
+            )
         except Exception as e:
             raise Exception(f"Error when deleting the color: {e}")
 
     def show_add_material_dialog(self):
         """Open the dialog for adding a new material."""
-        return self.view.show_catalog_dialog('material', self)
+        return self.view.show_catalog_dialog("material", self)
 
     def add_new_material_category(self, name):
         try:
             category_id = self.repository.create_material_category(name)
             self.view.refresh_properties_panel()
-            self.view.set_status(f"Added new material category: {name}", FeedbackType.SUCCESS)
+            self.view.set_status(
+                f"Added new material category: {name}", FeedbackType.SUCCESS
+            )
             return category_id
         except DuplicateValueError as exc:
             raise ValueError("Material category already exists.") from exc
 
     def add_new_material_subcategory(self, category_id, name):
         try:
-            subcategory_id = self.repository.create_material_subcategory(category_id, name)
+            subcategory_id = self.repository.create_material_subcategory(
+                category_id, name
+            )
             self.view.refresh_properties_panel()
-            self.view.set_status(f"Added new material subcategory: {name}", FeedbackType.SUCCESS)
+            self.view.set_status(
+                f"Added new material subcategory: {name}", FeedbackType.SUCCESS
+            )
             return subcategory_id
         except DuplicateValueError as exc:
-            raise ValueError("Material subcategory already exists or is invalid.") from exc
+            raise ValueError(
+                "Material subcategory already exists or is invalid."
+            ) from exc
 
     def add_new_material_type(self, category_id, name, subcategory_id=None):
         try:
-            type_id = self.repository.create_material_type(category_id, name, subcategory_id)
+            type_id = self.repository.create_material_type(
+                category_id, name, subcategory_id
+            )
             self.view.refresh_properties_panel()
-            self.view.set_status(f"Added new material type: {name}", FeedbackType.SUCCESS)
+            self.view.set_status(
+                f"Added new material type: {name}", FeedbackType.SUCCESS
+            )
             return type_id
         except DuplicateValueError as exc:
             raise ValueError("Material type already exists or is invalid.") from exc
 
-    def add_new_material(self, name, category_id=None, subcategory_id=None, type_id=None,
-                         technical_name=""):
+    def add_new_material(
+        self,
+        name,
+        category_id=None,
+        subcategory_id=None,
+        type_id=None,
+        technical_name="",
+    ):
         try:
             material_id = self.repository.create_material(
                 name=name,
@@ -856,29 +1042,40 @@ class AppController:
             self.view.set_status(f"Added new material: {name}", FeedbackType.SUCCESS)
             return material_id
         except DuplicateValueError as exc:
-            raise ValueError("Material could not be saved because the selection is already in use or invalid.") from exc
+            raise ValueError(
+                "Material could not be saved because the selection is already in use or invalid."
+            ) from exc
 
     def delete_material(self, material_id: int) -> bool:
         """Deletes a material and refreshes the view."""
-        if any(isinstance(shape, ComponentBox) and shape.properties.get("material_id") == material_id
-               for shape in self.diagram.shapes):
-            raise ValueError("The material cannot be deleted because it is assigned to a component.")
+        if any(
+            isinstance(shape, ComponentBox)
+            and shape.properties.get("material_id") == material_id
+            for shape in self.diagram.shapes
+        ):
+            raise ValueError(
+                "The material cannot be deleted because it is assigned to a component."
+            )
         try:
             success = self.repository.delete_material(material_id)
             if success:
-                if hasattr(self.view, 'refresh_properties_panel'):
+                if hasattr(self.view, "refresh_properties_panel"):
                     self.view.refresh_properties_panel()
             if success:
-                self.view.set_status("Material deleted successfully.", FeedbackType.SUCCESS)
+                self.view.set_status(
+                    "Material deleted successfully.", FeedbackType.SUCCESS
+                )
             return success
         except ValueError:
-            raise ValueError("The material cannot be deleted because it is already assigned to a component.")
+            raise ValueError(
+                "The material cannot be deleted because it is already assigned to a component."
+            )
         except Exception as e:
             raise Exception(f"Error when deleting a material: {e}")
 
     def show_add_tool_dialog(self):
         """Open the dialog for adding a new tool."""
-        return self.view.show_catalog_dialog('tool', self)
+        return self.view.show_catalog_dialog("tool", self)
 
     def add_new_tool(self, name, category):
         try:
@@ -887,7 +1084,9 @@ class AppController:
             self.view.set_status(f"Added new tool: {name}", FeedbackType.SUCCESS)
             return tool_id
         except DuplicateValueError as exc:
-            raise ValueError("Tool already exists or violates a JSON storage rule.") from exc
+            raise ValueError(
+                "Tool already exists or violates a JSON storage rule."
+            ) from exc
 
     def _cancel_auto_save(self):
         """Cancel legacy pending callbacks before prompting or replacing a project."""
@@ -896,13 +1095,13 @@ class AppController:
             self.auto_save_timer = None
 
     def _sync_navigator(self):
-        navigator = getattr(self.view, 'navigator', None)
+        navigator = getattr(self.view, "navigator", None)
         if navigator is None:
             return
         snapshot = topology_snapshot(self.diagram)
         owner = (id(self.diagram), self.diagram.diagram_id)
-        changed_owner = getattr(self, '_navigator_owner', None) != owner
-        if changed_owner or getattr(self, '_navigator_snapshot', None) != snapshot:
+        changed_owner = getattr(self, "_navigator_owner", None) != owner
+        if changed_owner or getattr(self, "_navigator_snapshot", None) != snapshot:
             navigator.show_rows(build_outline(snapshot), reset=changed_owner)
             self._navigator_owner = owner
             self._navigator_snapshot = snapshot
@@ -942,7 +1141,7 @@ class AppController:
 
         self._sync_navigator()
         self.view.update_ui_state()
-    
+
     def export_diagram_enhanced(self):
         """Export a portable ZIP containing diagram.json and all referenced images."""
         file_path = self.view.ask_file_path(
@@ -960,17 +1159,22 @@ class AppController:
             if warnings:
                 self.view.set_status(
                     f"Exported {os.path.basename(file_path)}; "
-                    f"skipped {len(warnings)} missing image(s)", FeedbackType.WARNING
+                    f"skipped {len(warnings)} missing image(s)",
+                    FeedbackType.WARNING,
                 )
             else:
-                self.view.set_status(f"Exported project: {os.path.basename(file_path)}", FeedbackType.SUCCESS)
+                self.view.set_status(
+                    f"Exported project: {os.path.basename(file_path)}",
+                    FeedbackType.SUCCESS,
+                )
         except Exception as exc:
             # Do not hide the real filesystem/serialization/ZIP error.
             self.view.show_error(
                 "Export failed",
-                f"Could not export project ZIP:\n\n{type(exc).__name__}: {exc}"
+                f"Could not export project ZIP:\n\n{type(exc).__name__}: {exc}",
             )
             import traceback
+
             traceback.print_exc()
 
     def export_document(self, format_id: str):
@@ -980,11 +1184,19 @@ class AppController:
         if not file_path:
             return
         try:
-            result = self.document_export_service.export(self.diagram, file_path, format_id)
-            self.view.set_status(f"Exported {label}: {os.path.basename(result)}", FeedbackType.SUCCESS)
+            result = self.document_export_service.export(
+                self.diagram, file_path, format_id
+            )
+            self.view.set_status(
+                f"Exported {label}: {os.path.basename(result)}", FeedbackType.SUCCESS
+            )
         except Exception as exc:
-            self.view.show_error(f"{label} export failed", f"Could not export {label}:\n\n{type(exc).__name__}: {exc}")
+            self.view.show_error(
+                f"{label} export failed",
+                f"Could not export {label}:\n\n{type(exc).__name__}: {exc}",
+            )
             import traceback
+
             traceback.print_exc()
 
     def export_presentation(self):
@@ -998,7 +1210,12 @@ class AppController:
             if isinstance(shape, ComponentBox):
                 shape.properties["db_id"] = None
             else:
-                for key in ("db_step_id", "db_action_id", "db_step_action_id", "db_action_order"):
+                for key in (
+                    "db_step_id",
+                    "db_action_id",
+                    "db_step_action_id",
+                    "db_action_order",
+                ):
                     if hasattr(shape, key):
                         setattr(shape, key, None)
 
@@ -1007,7 +1224,12 @@ class AppController:
         if not self.check_unsaved_changes():
             return
         file_path = self.view.ask_file_path(
-            save=False, file_types=[("ARIADNE project", "*.zip"), ("ZIP files", "*.zip"), ("JSON files", "*.json")]
+            save=False,
+            file_types=[
+                ("ARIADNE project", "*.zip"),
+                ("ZIP files", "*.zip"),
+                ("JSON files", "*.json"),
+            ],
         )
         if not file_path:
             return
@@ -1015,7 +1237,9 @@ class AppController:
             if file_path.lower().endswith(".zip"):
                 diagram = self.archive_service.import_zip(file_path)
             else:
-                diagram = self.json_exporter.import_diagram(file_path, create_in_repository=False)
+                diagram = self.json_exporter.import_diagram(
+                    file_path, create_in_repository=False
+                )
             if not diagram:
                 self.view.show_error("Error", "Failed to import project")
                 return
@@ -1031,9 +1255,14 @@ class AppController:
             self._update_view()
             notices = getattr(diagram, "import_warnings", [])
             if notices:
-                self.view.set_status("Imported with warnings: " + "; ".join(notices), FeedbackType.WARNING)
+                self.view.set_status(
+                    "Imported with warnings: " + "; ".join(notices),
+                    FeedbackType.WARNING,
+                )
             else:
-                self.view.set_status(f"Imported project: {os.path.basename(file_path)}", FeedbackType.SUCCESS)
+                self.view.set_status(
+                    f"Imported project: {os.path.basename(file_path)}",
+                    FeedbackType.SUCCESS,
+                )
         except Exception as exc:
             self.view.show_error("Error", f"Import failed: {exc}")
-

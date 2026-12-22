@@ -52,10 +52,10 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-
 # =============================================================================
 # EXCEPTIONS
 # =============================================================================
+
 
 class UnparsableModelError(Exception):
     """
@@ -83,6 +83,7 @@ class UnparsableModelError(Exception):
 # VALIDATION WARNINGS
 # =============================================================================
 
+
 class Severity(str, Enum):
     """
     Severity of a validation finding.
@@ -97,9 +98,9 @@ class Severity(str, Enum):
     without violating FR 2.3 (always allow proceeding).
     """
 
-    INFO = "info"        # cosmetic / advisory, e.g. mass imbalance (FR 2.4)
+    INFO = "info"  # cosmetic / advisory, e.g. mass imbalance (FR 2.4)
     WARNING = "warning"  # real anomaly, guide still usable, e.g. a cycle
-    ERROR = "error"      # serious malformation, e.g. edge to a non-existent id
+    ERROR = "error"  # serious malformation, e.g. edge to a non-existent id
 
 
 @dataclass(frozen=True)
@@ -135,6 +136,7 @@ class ValidationWarning:
 # =============================================================================
 # GRAPH LEVEL  (internal; produced by the adapter, consumed by the loader)
 # =============================================================================
+
 
 class NodeType(str, Enum):
     """
@@ -289,6 +291,7 @@ class DisassemblyGraph:
 # CONTROL PARAMETERS  (loader input)
 # =============================================================================
 
+
 class TraversalMode(str, Enum):
     """
     How the linearizer treats a graph that violates the disassembly grammar
@@ -371,6 +374,7 @@ class DepthSpec:
 # IR LEVEL  (output; produced by the loader, serialized by the emitter,
 #            consumed by all 7 generators)
 # =============================================================================
+
 
 @dataclass(frozen=True)
 class Component:

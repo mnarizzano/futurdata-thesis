@@ -87,7 +87,9 @@ class PPTXExportEngine:
         # pipeline, and only when the caller explicitly requests strict mode.
         if stop_on_error and any(issue.severity.lower() == "error" for issue in issues):
             details = "\n".join(str(issue) for issue in issues)
-            raise ValueError(f"The JSON contains blocking validation errors:\n{details}")
+            raise ValueError(
+                f"The JSON contains blocking validation errors:\n{details}"
+            )
 
         result = self.export(document, output_path, options)
         return result, issues

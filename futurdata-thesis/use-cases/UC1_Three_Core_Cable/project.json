@@ -1,0 +1,2167 @@
+{
+  "project_id": "UC1_Three_Core_Cable",
+  "metadata": {
+    "name": "UC1_Three_Core_Cable",
+    "fixture": true,
+    "example_kind": "source-based",
+    "recovery_pathway_complete": false
+  },
+  "artifacts": [
+    {
+      "id": "a-cable",
+      "name": "H05VV-F 3G1.0 mm² three-core cable",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "e62b3ac3-2955-486a-b7bc-e7435684511a",
+          "name": "Copper conductors",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "Copper",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "321efda9-36a3-419a-a8be-473f18454484",
+          "name": "PVC internal insulation",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "c6bef677-3263-4ba1-838a-e61b6a8c9b28",
+          "name": "PVC external sheath",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": "PVC",
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P0-sheath",
+      "name": "PVC outer sheath",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "0ee913af-b2af-47d2-9db2-6d99c5e00846",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P0-conductors",
+      "name": "Insulated copper conductors",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "c01a16a6-b8bd-4eb9-9555-cdba8fe4c021",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "6a050792-89f9-4c10-9e7b-0c0feca42659",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P1-sheath",
+      "name": "PVC outer sheath",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "bc943647-75f0-4c3e-ae0c-a706cb06945d",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P1-conductors",
+      "name": "Insulated copper conductors",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "73b25b5c-1cef-4b76-b173-88a14d03c989",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "b9fdee28-f933-4ae5-a9d6-2837204a8abc",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P2-sheath",
+      "name": "PVC outer sheath",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "cbbc65f0-6d35-4482-90db-1e0b1091d478",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P2-conductors",
+      "name": "Insulated copper conductors",
+      "artifact_type_id": null,
+      "recovery_classification": "unprocessed",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "8e2fe6a4-4046-49dd-b51a-eb225f0e5c03",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "46e0f246-38aa-4177-b78d-1cccf94cf21f",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    },
+    {
+      "id": "P3-mixed",
+      "name": "Mixed shredded fraction",
+      "artifact_type_id": null,
+      "recovery_classification": "mixed_fraction",
+      "mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "materials": [
+        {
+          "id": "25b7f705-8393-4441-8418-069b64626750",
+          "name": "Copper",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        },
+        {
+          "id": "6989c8a8-ca3c-4bac-8e1c-f481ebd0d9a1",
+          "name": "PVC",
+          "catalog_id": null,
+          "category": null,
+          "subcategory": null,
+          "material_type": null,
+          "identification_method": null,
+          "classification_level": null,
+          "mass": {
+            "value": null,
+            "unit": "g",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          }
+        }
+      ],
+      "unidentified_material_mass": {
+        "value": null,
+        "unit": "g",
+        "status": "unknown",
+        "method": null,
+        "uncertainty": null,
+        "origin": "reported",
+        "source": null,
+        "calculation_basis": null
+      },
+      "physical": {
+        "characteristics": "",
+        "constituent_components": "",
+        "assembly": "",
+        "connections": "",
+        "notes": ""
+      },
+      "visuals": [],
+      "color": null,
+      "quantity": null,
+      "brand": null,
+      "model": null,
+      "extensions": {}
+    }
+  ],
+  "processes": [
+    {
+      "id": "P0",
+      "code": "P0",
+      "execution_order": null,
+      "name": "Manual stripping",
+      "version": null,
+      "method": "manual",
+      "description": "Manually incise and remove the common outer PVC sheath using a compatible stripping tool.",
+      "purpose": "Separate the outer sheath",
+      "expected_result": "PVC sheath and insulated copper conductors",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "P0-A1",
+          "target": null,
+          "text": "Prepare and adjust the stripping tool for the outer sheath diameter (the source gives approximately 6.7-8 mm).",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P0-A2",
+          "target": null,
+          "text": "Incise the external sheath.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P0-A3",
+          "target": null,
+          "text": "Pull off the incised sheath while holding the other part of the cable steady.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Outer-sheath stripping tool",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        },
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Cable support or clamp where required",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        }
+      ],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 6,
+          "unit": "kg/h",
+          "status": "estimated",
+          "method": "Reported source estimate",
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [],
+      "safety": {
+        "risks": [
+          "Cuts or punctures during incision and handling",
+          "Possible damage to inner insulation"
+        ],
+        "precautions": [
+          "Follow the equipment manufacturer's instructions and workplace risk assessment.",
+          "Stop and isolate equipment before adjustment, cleaning or clearing a blockage where applicable."
+        ],
+        "ppe": [
+          "As defined by the laboratory/workplace risk assessment and equipment instructions."
+        ],
+        "equipment": [],
+        "preconditions": [
+          "Cable disconnected from its power source and verified not energized where applicable.",
+          "Cable and material compatible with the configured equipment.",
+          "Equipment stable and guards/required safeguards in place."
+        ]
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 4365,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Per tonne of input cable"
+          }
+        },
+        {
+          "category": "labor",
+          "basis": null,
+          "amount": {
+            "value": 4300,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "consumables",
+          "basis": null,
+          "amount": {
+            "value": 50,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "energy",
+          "basis": null,
+          "amount": {
+            "value": 0,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "ordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 15,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "extraordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 0,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": null,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": null,
+        "electricity_factor": null,
+        "cost_breakdown_complete": true
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": null,
+      "extensions": {
+        "source_pages": [
+          3,
+          4
+        ],
+        "source_discrepancies": "Reported values and calculation assumptions are retained without automatic reconciliation. Reported total costs are not additional cost categories to sum with the breakdown. 26 EUR/h divided by 6 kg/h implies 4333.333 EUR/t labor, versus reported 4300.",
+        "source_review": "UCI Cavo Tripolare.pdf pages [3, 4]"
+      }
+    },
+    {
+      "id": "P1",
+      "code": "P1",
+      "execution_order": null,
+      "name": "Hand-cranked stripping",
+      "version": null,
+      "method": "hand_cranked",
+      "description": "Feed the cable through a bench-mounted, hand-cranked stripping machine with an adjusted blade.",
+      "purpose": "Separate the outer sheath",
+      "expected_result": "PVC sheath and insulated copper conductors",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "P1-A1",
+          "target": null,
+          "text": "Secure the machine to the bench and check the blade and rollers.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P1-A2",
+          "target": null,
+          "text": "Adjust the cable guide and blade depth; verify the setting on a trial section.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P1-A3",
+          "target": null,
+          "text": "Insert the cable and align it with the guide.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P1-A4",
+          "target": null,
+          "text": "Turn the crank to advance the cable and incise the outer sheath without damaging internal insulation.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P1-A5",
+          "target": null,
+          "text": "Remove the incised sheath, inspect the cable and adjust the setting if necessary.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Bench-mounted hand-cranked cable stripper with adjustable blade and feed rollers",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        },
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Caliper where needed to verify cable diameter",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        }
+      ],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 25,
+          "unit": "kg/h",
+          "status": "estimated",
+          "method": "Reported source estimate",
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [],
+      "safety": {
+        "risks": [
+          "Blade cuts",
+          "Crushing or entrapment at rollers/feed points",
+          "Contact with the rotating crank"
+        ],
+        "precautions": [
+          "Follow the equipment manufacturer's instructions and workplace risk assessment.",
+          "Stop and isolate equipment before adjustment, cleaning or clearing a blockage where applicable."
+        ],
+        "ppe": [
+          "As defined by the laboratory/workplace risk assessment and equipment instructions."
+        ],
+        "equipment": [],
+        "preconditions": [
+          "Cable disconnected from its power source and verified not energized where applicable.",
+          "Cable and material compatible with the configured equipment.",
+          "Equipment stable and guards/required safeguards in place."
+        ]
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 1060,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Per tonne of input cable"
+          }
+        },
+        {
+          "category": "labor",
+          "basis": null,
+          "amount": {
+            "value": 1025,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "consumables",
+          "basis": null,
+          "amount": {
+            "value": 20,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "energy",
+          "basis": null,
+          "amount": {
+            "value": 0,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "ordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 10,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "extraordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 5,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": null,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": null,
+        "electricity_factor": null,
+        "cost_breakdown_complete": true
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": null,
+      "extensions": {
+        "source_pages": [
+          4,
+          5
+        ],
+        "source_discrepancies": "Reported values and calculation assumptions are retained without automatic reconciliation. Reported total costs are not additional cost categories to sum with the breakdown. The source labor-rate assumption and reported labor entry differ. 26 EUR/h divided by 25 kg/h implies 1040 EUR/t labor, versus reported 1025.",
+        "source_review": "UCI Cavo Tripolare.pdf pages [4, 5]"
+      }
+    },
+    {
+      "id": "P2",
+      "code": "P2",
+      "execution_order": null,
+      "name": "Motorized stripping",
+      "version": null,
+      "method": "motorized",
+      "description": "Remove the outer sheath using a motorized cable stripping machine.",
+      "purpose": "Separate the outer sheath",
+      "expected_result": "PVC sheath and insulated copper conductors",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "P2-A1",
+          "target": null,
+          "text": "Secure and inspect the machine, including the blade, rollers and guards.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P2-A2",
+          "target": null,
+          "text": "Adjust roller opening and cutting depth for the cable diameter and sheath.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P2-A3",
+          "target": null,
+          "text": "Test a cable section and correct the adjustment if necessary.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P2-A4",
+          "target": null,
+          "text": "Feed the cable and start motorized advance, keeping hands away from the intake.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P2-A5",
+          "target": null,
+          "text": "Verify that only the sheath was cut and internal conductors were not damaged.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Motorized cable stripping machine with blade and feed rollers",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        },
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Cable support/guide where required",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        }
+      ],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 80,
+          "unit": "kg/h",
+          "status": "estimated",
+          "method": "Reported source estimate",
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": null,
+          "unit": "kWh/t",
+          "status": "unknown",
+          "method": "Reported range 6-12 kWh/t, not a single measured value",
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": null
+        }
+      ],
+      "safety": {
+        "risks": [
+          "Cuts, crushing and drawing-in at blade/rollers",
+          "Electrical risk"
+        ],
+        "precautions": [
+          "Follow the equipment manufacturer's instructions and workplace risk assessment.",
+          "Stop and isolate equipment before adjustment, cleaning or clearing a blockage where applicable."
+        ],
+        "ppe": [
+          "As defined by the laboratory/workplace risk assessment and equipment instructions."
+        ],
+        "equipment": [],
+        "preconditions": [
+          "Cable disconnected from its power source and verified not energized where applicable.",
+          "Cable and material compatible with the configured equipment.",
+          "Equipment stable and guards/required safeguards in place."
+        ]
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 415,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Per tonne of input cable"
+          }
+        },
+        {
+          "category": "labor",
+          "basis": null,
+          "amount": {
+            "value": 325,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "consumables",
+          "basis": null,
+          "amount": {
+            "value": 30,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "energy",
+          "basis": null,
+          "amount": {
+            "value": 5,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "ordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 20,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "extraordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 35,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": null,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": true
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": null,
+      "extensions": {
+        "source_pages": [
+          6,
+          7
+        ],
+        "source_discrepancies": "Reported values and calculation assumptions are retained without automatic reconciliation. Reported total costs are not additional cost categories to sum with the breakdown. The source narrative and tabulated energy-cost figures differ.",
+        "reported_energy_range": {
+          "lower": 6,
+          "upper": 12,
+          "unit": "kWh/t"
+        },
+        "source_review": "UCI Cavo Tripolare.pdf pages [6, 7]"
+      }
+    },
+    {
+      "id": "P3",
+      "code": "P3",
+      "execution_order": null,
+      "name": "Primary shredding",
+      "version": null,
+      "method": "shredding",
+      "description": "Primary coarse size reduction of cable in an industrial single-shaft shredder; the output is a mixed fraction.",
+      "purpose": "Reduce cable size before further separation",
+      "expected_result": "Mixed shredded cable fraction",
+      "visuals": [],
+      "instructions": [
+        {
+          "id": "P3-A1",
+          "target": null,
+          "text": "Check that the shredder, guards and emergency-stop devices are operational.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P3-A2",
+          "target": null,
+          "text": "Check that the feed is compatible with the machine and contains no prohibited objects.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P3-A3",
+          "target": null,
+          "text": "Feed cable into the hopper using the provided feeding system.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P3-A4",
+          "target": null,
+          "text": "Start shredding and monitor the rotor and feeding system.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        },
+        {
+          "id": "P3-A5",
+          "target": null,
+          "text": "Direct the shredded fraction to the next processing stage; stop for anomalies or blockages.",
+          "visuals": [],
+          "tools": [],
+          "repetitions": null,
+          "continue_when": null,
+          "notes": "Paraphrased from UCI Cavo Tripolare.pdf",
+          "duration": {
+            "value": null,
+            "unit": "s",
+            "status": "unknown",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": null,
+            "calculation_basis": null
+          },
+          "extensions": {}
+        }
+      ],
+      "resources": [
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Industrial single-shaft shredder (source example: CAMEC GSR480)",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        },
+        {
+          "kind": "equipment",
+          "reference": {
+            "name": "Configured hopper, feeding and collection systems",
+            "catalog_id": null
+          },
+          "quantity": null,
+          "notes": "Source-described equipment, not a universal equipment prescription"
+        }
+      ],
+      "timing": {
+        "total": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "effective": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "waiting": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        }
+      },
+      "productivity": [
+        {
+          "value": 10,
+          "unit": "t/h",
+          "status": "estimated",
+          "method": "Reported source estimate",
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": null
+        }
+      ],
+      "energy": [
+        {
+          "value": 5,
+          "unit": "kWh/t",
+          "status": "estimated",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": "UCI Cavo Tripolare.pdf",
+          "calculation_basis": "Source hypothesis for primary shredding"
+        }
+      ],
+      "safety": {
+        "risks": [
+          "Drawing-in, crushing and cuts at feed/shredding areas",
+          "Possible ejected fragments, noise and dust"
+        ],
+        "precautions": [
+          "Follow the equipment manufacturer's instructions and workplace risk assessment.",
+          "Stop and isolate equipment before adjustment, cleaning or clearing a blockage where applicable."
+        ],
+        "ppe": [
+          "As defined by the laboratory/workplace risk assessment and equipment instructions."
+        ],
+        "equipment": [],
+        "preconditions": [
+          "Cable disconnected from its power source and verified not energized where applicable.",
+          "Cable and material compatible with the configured equipment.",
+          "Equipment stable and guards/required safeguards in place."
+        ]
+      },
+      "costs": [
+        {
+          "category": "total",
+          "basis": null,
+          "amount": {
+            "value": 18,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Per tonne of input cable"
+          }
+        },
+        {
+          "category": "labor",
+          "basis": null,
+          "amount": {
+            "value": 2.6,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "consumables",
+          "basis": null,
+          "amount": {
+            "value": 5,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "energy",
+          "basis": null,
+          "amount": {
+            "value": 1.13,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        },
+        {
+          "category": "ordinary maintenance",
+          "basis": null,
+          "amount": {
+            "value": 4,
+            "unit": "EUR/t",
+            "status": "estimated",
+            "method": null,
+            "uncertainty": null,
+            "origin": "reported",
+            "source": "UCI Cavo Tripolare.pdf",
+            "calculation_basis": "Reported category cost per tonne of input cable; total is a separate reported value"
+          }
+        }
+      ],
+      "analysis": {
+        "setup": {
+          "value": null,
+          "unit": "s",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_mass": {
+          "value": null,
+          "unit": "g",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "batch_constrained": null,
+        "power": {
+          "value": null,
+          "unit": "W",
+          "status": "unknown",
+          "method": null,
+          "uncertainty": null,
+          "origin": "reported",
+          "source": null,
+          "calculation_basis": null
+        },
+        "energy_range": null,
+        "energy_method": null,
+        "energy_carrier": "electricity",
+        "electricity_factor": null,
+        "cost_breakdown_complete": false
+      },
+      "calculated_results": [],
+      "corrective_actions": [],
+      "environment": {
+        "emissions": [],
+        "consumables": [],
+        "waste": [],
+        "calculation_method": null,
+        "notes": null
+      },
+      "mass_losses": null,
+      "extensions": {
+        "source_pages": [
+          7,
+          8
+        ],
+        "source_discrepancies": "Reported values and calculation assumptions are retained without automatic reconciliation. Reported total costs are not additional cost categories to sum with the breakdown. The available breakdown is retained without inventing a residual category. Listed categories sum to 12.73 EUR/t versus reported total 18 EUR/t; residual unspecified.",
+        "source_review": "UCI Cavo Tripolare.pdf pages [7, 8]"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "source": "a-cable",
+      "target": "P0",
+      "id": "input-P0"
+    },
+    {
+      "source": "P0",
+      "target": "P0-sheath",
+      "id": "output-P0-sheath"
+    },
+    {
+      "source": "P0",
+      "target": "P0-conductors",
+      "id": "output-P0-conductors"
+    },
+    {
+      "source": "a-cable",
+      "target": "P1",
+      "id": "input-P1"
+    },
+    {
+      "source": "P1",
+      "target": "P1-sheath",
+      "id": "output-P1-sheath"
+    },
+    {
+      "source": "P1",
+      "target": "P1-conductors",
+      "id": "output-P1-conductors"
+    },
+    {
+      "source": "a-cable",
+      "target": "P2",
+      "id": "input-P2"
+    },
+    {
+      "source": "P2",
+      "target": "P2-sheath",
+      "id": "output-P2-sheath"
+    },
+    {
+      "source": "P2",
+      "target": "P2-conductors",
+      "id": "output-P2-conductors"
+    },
+    {
+      "source": "a-cable",
+      "target": "P3",
+      "id": "input-P3"
+    },
+    {
+      "source": "P3",
+      "target": "P3-mixed",
+      "id": "output-P3-mixed"
+    }
+  ],
+  "pathways": [
+    {
+      "id": "route-manual",
+      "name": "Manual separation pathway",
+      "choices": {
+        "a-cable": "P0"
+      },
+      "invalidations": {}
+    },
+    {
+      "id": "route-semi",
+      "name": "Semi-manual separation pathway",
+      "choices": {
+        "a-cable": "P1"
+      },
+      "invalidations": {}
+    },
+    {
+      "id": "route-motorized",
+      "name": "Motorized separation pathway",
+      "choices": {
+        "a-cable": "P2"
+      },
+      "invalidations": {}
+    },
+    {
+      "id": "route-shredding",
+      "name": "Industrial shredding pathway",
+      "choices": {
+        "a-cable": "P3"
+      },
+      "invalidations": {}
+    }
+  ],
+  "presentation": {
+    "nodes": {
+      "a-cable": {
+        "x": 975.0,
+        "y": 137.5,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P0": {
+        "x": 322.5,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P0-sheath": {
+        "x": 195.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P0-conductors": {
+        "x": 450.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P1": {
+        "x": 832.5,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P1-sheath": {
+        "x": 705.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P1-conductors": {
+        "x": 960.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P2": {
+        "x": 1342.5,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P2-sheath": {
+        "x": 1215.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P2-conductors": {
+        "x": 1470.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P3": {
+        "x": 1740.0,
+        "y": 402.6744186046512,
+        "width": null,
+        "height": null,
+        "fill": null
+      },
+      "P3-mixed": {
+        "x": 1740.0,
+        "y": 667.8488372093024,
+        "width": null,
+        "height": null,
+        "fill": null
+      }
+    },
+    "edges": {},
+    "canvas_size": null,
+    "zoom_level": 1.0,
+    "grid_enabled": true,
+    "snap_to_grid": true,
+    "sibling_order": {}
+  },
+  "catalogs": {},
+  "provenance": {
+    "source": "UCI Cavo Tripolare.pdf",
+    "uncertainty": "Page 2 nested labels not reliably readable",
+    "source_review": "Scanned original pages 1-8 visually rechecked during Phase 8.",
+    "downstream_uncertainty": "Page 2 labels and arrows cannot be reliably transcribed; downstream recovery not claimed."
+  },
+  "format": "ariadne.separation-tree",
+  "schema_version": "3.0"
+}

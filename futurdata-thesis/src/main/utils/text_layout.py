@@ -1,6 +1,8 @@
 """Presentation-only title normalization and lossless measured text wrapping."""
+
 from dataclasses import fields, is_dataclass, replace
 from functools import lru_cache
+
 from PIL import ImageFont
 
 
@@ -9,7 +11,7 @@ def normalize_title(value):
     text = str(value) if value is not None else ""
     for index, char in enumerate(text):
         if char.isalpha():
-            return text[:index] + char.upper() + text[index + 1:]
+            return text[:index] + char.upper() + text[index + 1 :]
     return text
 
 
@@ -17,13 +19,21 @@ def normalize_export_titles(value):
     """Copy guide objects/IR; normalize semantic titles, never paths or prose."""
     title_fields = {"name", "title", "operation"}
     opaque_fields = {"metadata", "extra", "lookups", "tools", "tools_required"}
+
     def field_value(key, item):
         if key in title_fields and isinstance(item, str):
             return normalize_title(item)
         return item if key in opaque_fields else normalize_export_titles(item)
+
     if is_dataclass(value) and not isinstance(value, type):
-        return replace(value, **{f.name: field_value(f.name, getattr(value, f.name))
-                                 for f in fields(value) if f.init})
+        return replace(
+            value,
+            **{
+                f.name: field_value(f.name, getattr(value, f.name))
+                for f in fields(value)
+                if f.init
+            },
+        )
     if isinstance(value, dict):
         return {key: field_value(key, item) for key, item in value.items()}
     if isinstance(value, (list, tuple)):
@@ -58,8 +68,11 @@ def wrap_measured(value, width, measure):
 @lru_cache(maxsize=64)
 def _font(size, bold=False):
     # Use the same Arial face as Office output, with portable metric fallbacks.
-    for name in (("arialbd.ttf", "DejaVuSans-Bold.ttf") if bold else
-                 ("arial.ttf", "DejaVuSans.ttf")):
+    for name in (
+        ("arialbd.ttf", "DejaVuSans-Bold.ttf")
+        if bold
+        else ("arial.ttf", "DejaVuSans.ttf")
+    ):
         try:
             return ImageFont.truetype(name, size * 4)
         except OSError:
@@ -69,8 +82,9 @@ def _font(size, bold=False):
 
 def office_lines(value, width_points, size, bold=False):
     font = _font(size, bold)
-    return wrap_measured(value, max(1, width_points),
-                         lambda text: font.getlength(text) / 4 * 1.08)
+    return wrap_measured(
+        value, max(1, width_points), lambda text: font.getlength(text) / 4 * 1.08
+    )
 
 
 def fit_office_text(value, width_points, height_points, size, bold=False):

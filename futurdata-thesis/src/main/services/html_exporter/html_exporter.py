@@ -2,10 +2,11 @@ import json
 import shutil
 from html import escape
 from pathlib import Path
+
+from ...utils.text_layout import normalize_export_titles
 from .renderer import render_main_content, render_sidebar
 from .scripts import get_scripts
 from .styles import get_styles
-from ...utils.text_layout import normalize_export_titles
 
 
 class HTMLExporter:

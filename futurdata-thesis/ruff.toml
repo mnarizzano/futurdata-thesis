@@ -1,0 +1,9 @@
+# These source-reference factories are protected by recorded SHA256 tests.
+# Keep their original bytes; format the application implementation normally.
+[format]
+exclude = ["src/main/examples/**"]
+
+[lint.per-file-ignores]
+"src/main/examples/__init__.py" = ["I"]
+"src/main/examples/cable.py" = ["I"]
+"src/main/examples/engineering_examples.py" = ["I"]

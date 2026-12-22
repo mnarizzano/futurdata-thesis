@@ -106,7 +106,9 @@ def export_to_pptx(
     """
 
     if guide is None and json_path is None:
-        raise ValueError("Either 'json_path' or an already-built 'guide' must be provided.")
+        raise ValueError(
+            "Either 'json_path' or an already-built 'guide' must be provided."
+        )
 
     destination = (
         Path(output_path).expanduser().resolve()
@@ -153,7 +155,9 @@ def export_to_pptx(
 
         if stop_on_error and any(issue.severity.lower() == "error" for issue in issues):
             details = "\n".join(str(issue) for issue in issues)
-            raise ValueError(f"The guide contains blocking validation errors:\n{details}")
+            raise ValueError(
+                f"The guide contains blocking validation errors:\n{details}"
+            )
 
         result = engine.export(document, destination, options)
     else:
@@ -181,12 +185,16 @@ def _build_argument_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("json_path", help="Path of the source JSON file.")
     parser.add_argument("output_path", nargs="?", help="Optional .pptx destination.")
-    parser.add_argument("--no-bom", action="store_true", help="Do not add Bill of Materials slides.")
+    parser.add_argument(
+        "--no-bom", action="store_true", help="Do not add Bill of Materials slides."
+    )
     parser.add_argument("--start-step", type=int, default=None)
     parser.add_argument("--end-step", type=int, default=None)
     parser.add_argument("--max-action-groups", type=int, default=None)
     parser.add_argument("--groups-per-slide", type=int, default=1, choices=(1, 2, 3, 4))
-    parser.add_argument("--no-images", action="store_true", help="Do not insert model images.")
+    parser.add_argument(
+        "--no-images", action="store_true", help="Do not insert model images."
+    )
     return parser
 
 

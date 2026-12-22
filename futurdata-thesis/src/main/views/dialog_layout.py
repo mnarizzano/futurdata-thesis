@@ -8,5 +8,8 @@ def center_on_workspace(dialog, parent):
     dialog.update_idletasks()
     workspace.update_idletasks()
     x = workspace.winfo_rootx() + (workspace.winfo_width() - dialog.winfo_width()) // 2
-    y = workspace.winfo_rooty() + (workspace.winfo_height() - dialog.winfo_height()) // 2
+    y = (
+        workspace.winfo_rooty()
+        + (workspace.winfo_height() - dialog.winfo_height()) // 2
+    )
     dialog.geometry(f"+{x}+{y}")

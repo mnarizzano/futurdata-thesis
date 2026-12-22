@@ -17,9 +17,17 @@ class Exporter(ABC):
     extension: str
 
     @abstractmethod
-    def export(self, document: WizardDocument, output_path: Path, options: ExportOptions) -> Path:
+    def export(
+        self, document: WizardDocument, output_path: Path, options: ExportOptions
+    ) -> Path:
         raise NotImplementedError
 
     def ensure_extension(self, output_path: Path) -> Path:
-        extension = self.extension if self.extension.startswith(".") else f".{self.extension}"
-        return output_path if output_path.suffix.lower() == extension.lower() else output_path.with_suffix(extension)
+        extension = (
+            self.extension if self.extension.startswith(".") else f".{self.extension}"
+        )
+        return (
+            output_path
+            if output_path.suffix.lower() == extension.lower()
+            else output_path.with_suffix(extension)
+        )

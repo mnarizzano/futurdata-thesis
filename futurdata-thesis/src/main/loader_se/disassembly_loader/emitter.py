@@ -59,7 +59,8 @@ def guide_to_dict(guide: Guide) -> dict[str, Any]:
         "warnings": [_warning_to_dict(w) for w in guide.warnings],
         # Always present (explicit-null policy): null if not requested, else a list.
         "bill_of_materials": (
-            None if guide.bill_of_materials is None
+            None
+            if guide.bill_of_materials is None
             else [_component_to_dict(c) for c in guide.bill_of_materials]
         ),
     }
@@ -88,6 +89,7 @@ def write_json(guide: Guide, out_path: str, indent: int = 2) -> None:
 # =============================================================================
 # Per-object serializers (each produces an explicit, fixed-order dict)
 # =============================================================================
+
 
 def _component_to_dict(c: Component) -> dict[str, Any]:
     """Serialize a Component with all optional fields explicit (null if unset)."""

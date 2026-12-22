@@ -44,7 +44,8 @@ def build_guide(
     depth: DepthSpec | None = None,
     traversal: TraversalMode = TraversalMode.STRICT,
     include_bom: bool = False,
-    *, ordering: str = "bfs",
+    *,
+    ordering: str = "bfs",
 ) -> Guide:
     """
     Run the full load pipeline on a Builder JSON file and return the Guide.
@@ -85,6 +86,7 @@ def build_guide(
 # =============================================================================
 # Helpers
 # =============================================================================
+
 
 def _build_product(graph: DisassemblyGraph) -> Component:
     """
@@ -158,3 +160,10 @@ def _parse_weight(weight: str | None) -> float | None:
         return float(weight)
     except (TypeError, ValueError):
         return None
+
+
+def build_tree_report(source, **options):
+    """Legacy loader door retained for existing canonical report consumers."""
+    from ...exporters.preparation import build_tree_report as prepare
+
+    return prepare(source, **options)

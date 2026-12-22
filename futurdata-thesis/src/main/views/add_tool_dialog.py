@@ -1,19 +1,21 @@
-from .dialog_layout import center_on_workspace
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import messagebox, ttk
+
+from .dialog_layout import center_on_workspace
+
 
 class AddToolDialog(tk.Toplevel):
     """
-    A modal dialog window that allows users to register a new mechanical tool 
+    A modal dialog window that allows users to register a new mechanical tool
     or equipment asset into the global system catalog.
-    
-    Provides simple form layout entries to collect a tool name and its 
+
+    Provides simple form layout entries to collect a tool name and its
     associated operational category classification.
     """
 
     def __init__(self, parent, controller):
         """
-        Initializes the top-level dialog, maps internal controller pointers, 
+        Initializes the top-level dialog, maps internal controller pointers,
         constructs the component input fields and locks UI input focus.
 
         Args:
@@ -43,7 +45,9 @@ class AddToolDialog(tk.Toplevel):
 
         button_frame = ttk.Frame(frame)
         button_frame.grid(row=2, column=0, columnspan=2, sticky="e", pady=(10, 0))
-        ttk.Button(button_frame, text="Save", command=self.on_save).pack(side="left", padx=5)
+        ttk.Button(button_frame, text="Save", command=self.on_save).pack(
+            side="left", padx=5
+        )
         ttk.Button(button_frame, text="Cancel", command=self.destroy).pack(side="left")
 
         center_on_workspace(self, parent)

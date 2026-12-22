@@ -5,9 +5,9 @@ cannot create malformed slide layouts."""
 
 from __future__ import annotations
 
+import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
-import json
 
 
 @dataclass(slots=True)
@@ -33,7 +33,11 @@ class ExportOptions:
         end = int(self.end_step) if self.end_step not in (None, "") else None
         if start is not None and end is not None and start > end:
             start, end = end, start
-        maximum = int(self.max_action_groups) if self.max_action_groups not in (None, "", 0) else None
+        maximum = (
+            int(self.max_action_groups)
+            if self.max_action_groups not in (None, "", 0)
+            else None
+        )
         return ExportOptions(
             start_step=start,
             end_step=end,
@@ -54,7 +58,9 @@ class ExportOptions:
     def save(self, path: str | Path) -> Path:
         destination = Path(path).expanduser().resolve()
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(asdict(self.normalized()), indent=2), encoding="utf-8")
+        destination.write_text(
+            json.dumps(asdict(self.normalized()), indent=2), encoding="utf-8"
+        )
         return destination
 
     @classmethod

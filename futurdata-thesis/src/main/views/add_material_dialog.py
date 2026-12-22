@@ -1,7 +1,8 @@
-from .selector_wheel import create_combobox
-from .dialog_layout import center_on_workspace
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import messagebox, ttk
+
+from .dialog_layout import center_on_workspace
+from .selector_wheel import create_combobox
 
 
 class _SimpleNameDialog(tk.Toplevel):
@@ -24,7 +25,9 @@ class _SimpleNameDialog(tk.Toplevel):
 
         button_frame = ttk.Frame(frame)
         button_frame.grid(row=2, column=0, sticky="e", pady=(10, 0))
-        ttk.Button(button_frame, text="Add", command=self._submit).pack(side="left", padx=(0, 6))
+        ttk.Button(button_frame, text="Add", command=self._submit).pack(
+            side="left", padx=(0, 6)
+        )
         ttk.Button(button_frame, text="Cancel", command=self.destroy).pack(side="left")
 
         center_on_workspace(self, parent)
@@ -46,7 +49,7 @@ class _SimpleNameDialog(tk.Toplevel):
 class AddMaterialDialog(tk.Toplevel):
     """
     A modal dialog window that allows users to register a new material entry.
-    
+
     Provides name and technical-name fields plus category, subcategory, and
     type selectors loaded through the catalog controller.
     """
@@ -98,9 +101,21 @@ class AddMaterialDialog(tk.Toplevel):
             )
             style.map(
                 self.combo_style_name,
-                fieldbackground=[("readonly", "white"), ("active", "white"), ("focus", "white")],
-                background=[("readonly", "white"), ("active", "white"), ("focus", "white")],
-                foreground=[("readonly", "black"), ("active", "black"), ("focus", "black")],
+                fieldbackground=[
+                    ("readonly", "white"),
+                    ("active", "white"),
+                    ("focus", "white"),
+                ],
+                background=[
+                    ("readonly", "white"),
+                    ("active", "white"),
+                    ("focus", "white"),
+                ],
+                foreground=[
+                    ("readonly", "black"),
+                    ("active", "black"),
+                    ("focus", "black"),
+                ],
             )
         except Exception:
             pass
@@ -122,9 +137,16 @@ class AddMaterialDialog(tk.Toplevel):
         category_frame = ttk.Frame(frame)
         category_frame.grid(row=row, column=1, sticky="ew", pady=4)
         category_frame.columnconfigure(0, weight=1)
-        self.category_combo = create_combobox(category_frame, textvariable=self.category_var, state="readonly", style=self.combo_style_name)
+        self.category_combo = create_combobox(
+            category_frame,
+            textvariable=self.category_var,
+            state="readonly",
+            style=self.combo_style_name,
+        )
         self.category_combo.grid(row=0, column=0, sticky="ew")
-        ttk.Button(category_frame, text="+", width=3, command=self._add_category).grid(row=0, column=1, padx=(6, 0))
+        ttk.Button(category_frame, text="+", width=3, command=self._add_category).grid(
+            row=0, column=1, padx=(6, 0)
+        )
 
         row += 1
         self.subcategory_label = ttk.Label(frame, text="Sub Category:")
@@ -132,9 +154,16 @@ class AddMaterialDialog(tk.Toplevel):
         self.subcategory_frame = ttk.Frame(frame)
         self.subcategory_frame.grid(row=row, column=1, sticky="ew", pady=4)
         self.subcategory_frame.columnconfigure(0, weight=1)
-        self.subcategory_combo = create_combobox(self.subcategory_frame, textvariable=self.subcategory_var, state="readonly", style=self.combo_style_name)
+        self.subcategory_combo = create_combobox(
+            self.subcategory_frame,
+            textvariable=self.subcategory_var,
+            state="readonly",
+            style=self.combo_style_name,
+        )
         self.subcategory_combo.grid(row=0, column=0, sticky="ew")
-        ttk.Button(self.subcategory_frame, text="+", width=3, command=self._add_subcategory).grid(row=0, column=1, padx=(6, 0))
+        ttk.Button(
+            self.subcategory_frame, text="+", width=3, command=self._add_subcategory
+        ).grid(row=0, column=1, padx=(6, 0))
 
         row += 1
         self.type_label = ttk.Label(frame, text="Type:")
@@ -142,27 +171,48 @@ class AddMaterialDialog(tk.Toplevel):
         self.type_frame = ttk.Frame(frame)
         self.type_frame.grid(row=row, column=1, sticky="ew", pady=4)
         self.type_frame.columnconfigure(0, weight=1)
-        self.type_combo = create_combobox(self.type_frame, textvariable=self.type_var, state="readonly", style=self.combo_style_name)
+        self.type_combo = create_combobox(
+            self.type_frame,
+            textvariable=self.type_var,
+            state="readonly",
+            style=self.combo_style_name,
+        )
         self.type_combo.grid(row=0, column=0, sticky="ew")
-        ttk.Button(self.type_frame, text="+", width=3, command=self._add_type).grid(row=0, column=1, padx=(6, 0))
+        ttk.Button(self.type_frame, text="+", width=3, command=self._add_type).grid(
+            row=0, column=1, padx=(6, 0)
+        )
 
         row += 1
-        ttk.Label(frame, text="Material Name:").grid(row=row, column=0, sticky="w", pady=4)
-        ttk.Entry(frame, textvariable=self.name_var, width=34).grid(row=row, column=1, sticky="ew", pady=4)
+        ttk.Label(frame, text="Material Name:").grid(
+            row=row, column=0, sticky="w", pady=4
+        )
+        ttk.Entry(frame, textvariable=self.name_var, width=34).grid(
+            row=row, column=1, sticky="ew", pady=4
+        )
 
         row += 1
-        ttk.Label(frame, text="Technical Name:").grid(row=row, column=0, sticky="w", pady=4)
-        ttk.Entry(frame, textvariable=self.technical_name_var, width=34).grid(row=row, column=1, sticky="ew", pady=4)
+        ttk.Label(frame, text="Technical Name:").grid(
+            row=row, column=0, sticky="w", pady=4
+        )
+        ttk.Entry(frame, textvariable=self.technical_name_var, width=34).grid(
+            row=row, column=1, sticky="ew", pady=4
+        )
 
         row += 1
         button_frame = ttk.Frame(frame)
         button_frame.grid(row=row, column=0, columnspan=2, sticky="e", pady=(12, 0))
-        ttk.Button(button_frame, text="Save", command=self.on_save).pack(side="left", padx=5)
+        ttk.Button(button_frame, text="Save", command=self.on_save).pack(
+            side="left", padx=5
+        )
         ttk.Button(button_frame, text="Cancel", command=self.destroy).pack(side="left")
 
     def _bind_events(self):
-        self.category_combo.bind("<<ComboboxSelected>>", lambda e: self._on_category_change())
-        self.subcategory_combo.bind("<<ComboboxSelected>>", lambda e: self._on_subcategory_change())
+        self.category_combo.bind(
+            "<<ComboboxSelected>>", lambda e: self._on_category_change()
+        )
+        self.subcategory_combo.bind(
+            "<<ComboboxSelected>>", lambda e: self._on_subcategory_change()
+        )
 
     def _load_categories(self, select_id=None):
         categories = self.repository.get_all_material_categories()
@@ -178,7 +228,11 @@ class AddMaterialDialog(tk.Toplevel):
 
     def _load_subcategories(self, select_id=None):
         category_id = self.category_map.get(self.category_var.get())
-        subcategories = self.repository.get_subcategories_by_category(category_id) if category_id else []
+        subcategories = (
+            self.repository.get_subcategories_by_category(category_id)
+            if category_id
+            else []
+        )
         self.subcategory_map = {s["name"]: s["id"] for s in subcategories}
         self.subcategory_map_reverse = {s["id"]: s["name"] for s in subcategories}
         names = [""] + [s["name"] for s in subcategories]
@@ -191,8 +245,16 @@ class AddMaterialDialog(tk.Toplevel):
 
     def _load_types(self, select_id=None):
         category_id = self.category_map.get(self.category_var.get())
-        subcategory_id = self.subcategory_map.get(self.subcategory_var.get()) if self.subcategory_var.get() else None
-        types = self.repository.get_types_by_category(category_id, subcategory_id) if category_id else []
+        subcategory_id = (
+            self.subcategory_map.get(self.subcategory_var.get())
+            if self.subcategory_var.get()
+            else None
+        )
+        types = (
+            self.repository.get_types_by_category(category_id, subcategory_id)
+            if category_id
+            else []
+        )
         self.type_map = {t["name"]: t["id"] for t in types}
         self.type_map_reverse = {t["id"]: t["name"] for t in types}
         names = [""] + [t["name"] for t in types]
@@ -232,12 +294,16 @@ class AddMaterialDialog(tk.Toplevel):
             return
 
         def submit(name):
-            subcategory_id = self.controller.add_new_material_subcategory(category_id, name)
+            subcategory_id = self.controller.add_new_material_subcategory(
+                category_id, name
+            )
             self._load_subcategories(select_id=subcategory_id)
             self.subcategory_var.set(name)
             self._load_types()
 
-        _SimpleNameDialog(self, "Add Material Sub Category", "Sub Category Name:", submit)
+        _SimpleNameDialog(
+            self, "Add Material Sub Category", "Sub Category Name:", submit
+        )
 
     def _add_type(self):
         category_id = self.category_map.get(self.category_var.get())
@@ -245,10 +311,16 @@ class AddMaterialDialog(tk.Toplevel):
             messagebox.showerror("Error", "Please select a category first.")
             return
 
-        subcategory_id = self.subcategory_map.get(self.subcategory_var.get()) if self.subcategory_var.get() else None
+        subcategory_id = (
+            self.subcategory_map.get(self.subcategory_var.get())
+            if self.subcategory_var.get()
+            else None
+        )
 
         def submit(name):
-            type_id = self.controller.add_new_material_type(category_id, name, subcategory_id)
+            type_id = self.controller.add_new_material_type(
+                category_id, name, subcategory_id
+            )
             self._load_types(select_id=type_id)
             self.type_var.set(name)
 
@@ -261,8 +333,14 @@ class AddMaterialDialog(tk.Toplevel):
             return
 
         category_id = self.category_map.get(self.category_var.get())
-        subcategory_id = self.subcategory_map.get(self.subcategory_var.get()) if self.subcategory_var.get() else None
-        type_id = self.type_map.get(self.type_var.get()) if self.type_var.get() else None
+        subcategory_id = (
+            self.subcategory_map.get(self.subcategory_var.get())
+            if self.subcategory_var.get()
+            else None
+        )
+        type_id = (
+            self.type_map.get(self.type_var.get()) if self.type_var.get() else None
+        )
         technical_name = self.technical_name_var.get().strip()
         try:
             self.result = self.controller.add_new_material(

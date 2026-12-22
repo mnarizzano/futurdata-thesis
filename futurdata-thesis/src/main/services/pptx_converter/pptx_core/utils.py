@@ -21,7 +21,7 @@ def chunks(items: list[T], size: int) -> Iterator[list[T]]:
 
     size = max(1, int(size))
     for index in range(0, len(items), size):
-        yield items[index:index + size]
+        yield items[index : index + size]
 
 
 def normalize_text(value: Any) -> str:

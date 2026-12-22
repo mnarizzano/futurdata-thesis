@@ -217,7 +217,7 @@ def test_negative_imported_geometry_survives_zoom(root):
 @pytest.mark.parametrize("target", [ComponentBox, ActionCircle, DiamondStep, ArrowShape])
 def test_workflow_characterizes_existing_rules(source, target):
     from src.main.services.workflow_validation import connection_error
-    rejected = (source, target) in {(ComponentBox, ActionCircle), (DiamondStep, DiamondStep)}
+    rejected = (source, target) in {(ComponentBox, ActionCircle), (ActionCircle, ComponentBox), (DiamondStep, DiamondStep)}
     assert (connection_error(source(0, 0), target(0, 0)) is not None) == rejected
 
 
@@ -270,6 +270,22 @@ def test_available_bundled_project_import_and_redraw(root, tmp_path, project):
         selected = next((name for name in files if name.endswith("diagram.json")), files[0])
         source = tmp_path / "project.json"
         source.write_bytes(archive.read(selected))
+    import json
+    if json.loads(source.read_text(encoding="utf-8")).get("format") == "ariadne.separation-tree":
+        from src.main.repositories.tree_project_repository import TreeProjectRepository
+        from src.main.views.tree_canvas import TreeCanvas
+        from src.main.services.tree_scene import outline_rows
+        from src.main.domain import SeparationTree
+        loaded = TreeProjectRepository(tmp_path / "assets").load(project)
+        before = loaded.tree.to_dict()
+        canvas = TreeCanvas(root)
+        canvas.asset_root = loaded.asset_root
+        canvas.redraw(loaded.tree)
+        assert loaded.tree.to_dict() == before
+        assert {row.shape_id for row in outline_rows(loaded.tree)} == {
+            node.id for node in (*loaded.tree.artifacts, *loaded.tree.processes)}
+        assert SeparationTree.from_dict(before).to_dict() == before
+        return
     importer = EnhancedJSONExporter(JsonRepository(str(tmp_path / "store.json")))
     diagram = importer.import_diagram(str(source), create_in_repository=False)
     assert diagram is not None

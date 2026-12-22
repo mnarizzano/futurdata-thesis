@@ -1,6 +1,8 @@
-from .dialog_layout import center_on_workspace
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import messagebox, ttk
+
+from .dialog_layout import center_on_workspace
+
 
 class ManageToolsDialog(tk.Toplevel):
     """
@@ -24,26 +26,28 @@ class ManageToolsDialog(tk.Toplevel):
         self.title("Manage Tools")
         self.geometry("350x300")
         self.controller = controller
-        
+
         frame = ttk.Frame(self, padding="10")
         frame.pack(fill="both", expand=True)
-        
+
         self.listbox = tk.Listbox(frame, width=30, height=10)
         self.listbox.pack(side="left", fill="both", expand=True, padx=(0, 5))
-        
+
         scrollbar = ttk.Scrollbar(frame, orient="vertical", command=self.listbox.yview)
         scrollbar.pack(side="left", fill="y")
         self.listbox.configure(yscrollcommand=scrollbar.set)
-        
+
         btn_frame = ttk.Frame(frame)
         btn_frame.pack(side="right", fill="y", padx=(5, 0))
-        
-        ttk.Button(btn_frame, text="Delete", command=self.on_delete).pack(pady=5, fill="x")
+
+        ttk.Button(btn_frame, text="Delete", command=self.on_delete).pack(
+            pady=5, fill="x"
+        )
         ttk.Button(btn_frame, text="Close", command=self.destroy).pack(pady=5, fill="x")
-        
+
         self.tool_records = {}
         self.load_tools()
-        
+
         center_on_workspace(self, parent)
         self.grab_set()
         self.wait_window(self)
@@ -54,10 +58,10 @@ class ManageToolsDialog(tk.Toplevel):
         self.tool_records.clear()
         tools = self.controller.catalog.get_all_tools()
         for m in tools:
-            category = m.get('category') or ''
-            display_text = f"{m['name']} ({category})" if category else m['name']
+            category = m.get("category") or ""
+            display_text = f"{m['name']} ({category})" if category else m["name"]
             self.listbox.insert(tk.END, display_text)
-            self.tool_records[display_text] = m['id']
+            self.tool_records[display_text] = m["id"]
 
     def refresh_catalogs(self):
         self.load_tools()
@@ -71,11 +75,15 @@ class ManageToolsDialog(tk.Toplevel):
         if not selection:
             messagebox.showwarning("Warning", "Select a tool to delete.", parent=self)
             return
-            
+
         selected_text = self.listbox.get(selection[0])
         tool_id = self.tool_records[selected_text]
-        
-        if messagebox.askyesno("Confirm", f"Are you sure you want to delete '{selected_text}'?", parent=self):
+
+        if messagebox.askyesno(
+            "Confirm",
+            f"Are you sure you want to delete '{selected_text}'?",
+            parent=self,
+        ):
             try:
                 self.controller.delete_tool(tool_id)
                 self.load_tools()
